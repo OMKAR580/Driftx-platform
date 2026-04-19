@@ -156,6 +156,21 @@ function hashIp(ip: string) {
 
 type ActionState = { ok: true } | { ok: false; error: string };
 
+const recentSubmissionCache = new Map<string, number>();
+const DUPLICATE_WINDOW_MS = 90_000;
+
+function cleanText(value: string | undefined) {
+  return value?.replace(/\s+/g, " ").trim();
+}
+
+function isLikelyDuplicate(key: string) {
+  const now = Date.now();
+  const existing = recentSubmissionCache.get(key);
+  if (existing && now - existing < DUPLICATE_WINDOW_MS) return true;
+  recentSubmissionCache.set(key, now);
+  return false;
+}
+
 export async function createInquiryAction(
   _prev: ActionState | null,
   formData: FormData,
@@ -176,6 +191,9 @@ export async function createInquiryAction(
   if (!parsed.success) return { ok: false, error: "Please check your details and try again." };
   if (parsed.data.website) return { ok: true }; // bot likely
 
+  const dedupeKey = `inq:${parsed.data.email.toLowerCase()}:${cleanText(parsed.data.message)}`;
+  if (isLikelyDuplicate(dedupeKey)) return { ok: true };
+
   const ip = await getClientIp();
   const rl = rateLimit({ key: `inquiry:${ip}`, limit: 10, windowMs: 10 * 60_000 });
   if (!rl.ok) return { ok: false, error: "Too many submissions. Try again later." };
@@ -192,7 +210,7 @@ export async function createInquiryAction(
       eventType: parsed.data.eventType,
       audienceSize: parsed.data.audienceSize as unknown as number | undefined,
       eventDate: parsed.data.eventDate,
-      message: parsed.data.message,
+      message: cleanText(parsed.data.message) ?? parsed.data.message,
       ipHash: ip === "unknown" ? null : hashIp(ip),
       userAgent: h.get("user-agent"),
     },
@@ -217,6 +235,9 @@ export async function createRegistrationAction(
   });
   if (!parsed.success) return { ok: false, error: "Please check your details and try again." };
   if (parsed.data.website) return { ok: true };
+
+  const dedupeKey = `reg:${parsed.data.email.toLowerCase()}:${parsed.data.selectedEvent ?? "general"}`;
+  if (isLikelyDuplicate(dedupeKey)) return { ok: true };
 
   const ip = await getClientIp();
   const rl = rateLimit({ key: `registration:${ip}`, limit: 8, windowMs: 10 * 60_000 });
@@ -282,6 +303,9 @@ export async function createBookingAction(
   });
   if (!parsed.success) return { ok: false, error: "Please check your details and try again." };
   if (parsed.data.website) return { ok: true };
+
+  const dedupeKey = `book:${parsed.data.email.toLowerCase()}:${parsed.data.organization}:${parsed.data.eventType}`;
+  if (isLikelyDuplicate(dedupeKey)) return { ok: true };
 
   const ip = await getClientIp();
   const rl = rateLimit({ key: `booking:${ip}`, limit: 6, windowMs: 10 * 60_000 });

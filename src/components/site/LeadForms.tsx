@@ -82,19 +82,20 @@ export function LeadForms() {
 
       <div className="mt-5">
         {state?.ok ? (
-          <div className="rounded-2xl border border-[rgba(65,230,255,0.20)] bg-[rgba(65,230,255,0.06)] px-4 py-4 text-sm text-white/85">
+          <div aria-live="polite" className="rounded-2xl border border-[rgba(65,230,255,0.20)] bg-[rgba(65,230,255,0.06)] px-4 py-4 text-sm text-white/85">
             Locked. We’ve received your details. Our team will reach out shortly.
           </div>
         ) : null}
         {state && !state.ok ? (
-          <div className="mt-3 rounded-2xl border border-[rgba(255,59,107,0.22)] bg-[rgba(255,59,107,0.06)] px-4 py-4 text-sm text-[rgba(255,170,188,0.95)]">
+          <div aria-live="polite" className="mt-3 rounded-2xl border border-[rgba(255,59,107,0.22)] bg-[rgba(255,59,107,0.06)] px-4 py-4 text-sm text-[rgba(255,170,188,0.95)]">
             {state.error}
           </div>
         ) : null}
       </div>
 
       {tab === "register" ? (
-        <form action={regAction} className="mt-5 grid gap-4 sm:grid-cols-2">
+        <form action={regAction} aria-busy={pending} className="mt-5 grid gap-4 sm:grid-cols-2">
+          <fieldset disabled={pending} className="contents">
           <input className="hidden" name="website" tabIndex={-1} autoComplete="off" />
           <Field label="Name">
             <input name="name" required className={input} placeholder="Your full name" />
@@ -124,11 +125,13 @@ export function LeadForms() {
               {pending ? "Sending…" : "Register Interest"}
             </Button>
           </div>
+          </fieldset>
         </form>
       ) : null}
 
       {tab === "book" ? (
-        <form action={bookAction} className="mt-5 grid gap-4 sm:grid-cols-2">
+        <form action={bookAction} aria-busy={pending} className="mt-5 grid gap-4 sm:grid-cols-2">
+          <fieldset disabled={pending} className="contents">
           <input className="hidden" name="website" tabIndex={-1} autoComplete="off" />
           <Field label="Contact name">
             <input name="contactName" required className={input} placeholder="Point of contact" />
@@ -167,11 +170,13 @@ export function LeadForms() {
               {pending ? "Sending…" : "Request a Booking Call"}
             </Button>
           </div>
+          </fieldset>
         </form>
       ) : null}
 
       {tab === "inquiry" ? (
-        <form action={inqAction} className="mt-5 grid gap-4 sm:grid-cols-2">
+        <form action={inqAction} aria-busy={pending} className="mt-5 grid gap-4 sm:grid-cols-2">
+          <fieldset disabled={pending} className="contents">
           <input className="hidden" name="website" tabIndex={-1} autoComplete="off" />
           <input type="hidden" name="type" value="SPONSOR" />
           <Field label="Name">
@@ -208,6 +213,7 @@ export function LeadForms() {
               {pending ? "Sending…" : "Send Inquiry"}
             </Button>
           </div>
+          </fieldset>
         </form>
       ) : null}
     </div>

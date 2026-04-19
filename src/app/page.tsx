@@ -1,10 +1,8 @@
 import Image from "next/image";
-import { Suspense } from "react";
 
 import { Navbar } from "@/components/site/Navbar";
 import { Reveal } from "@/components/motion/Reveal";
 import { CountUp } from "@/components/motion/CountUp";
-import { Tilt } from "@/components/motion/Tilt";
 import { HeroOrb3D } from "@/components/three/HeroOrb";
 import { HeroCinematicMedia } from "@/components/site/HeroCinematicMedia";
 import { HeroStoryBeats } from "@/components/site/HeroStoryBeats";
@@ -129,13 +127,7 @@ export default function Home() {
             <Reveal delay={0.12} y={26}>
               <div className="relative">
                 <div className="absolute -inset-6 -z-10 opacity-60 blur-2xl [background:radial-gradient(55%_45%_at_55%_35%,rgba(65,230,255,0.22),transparent_60%),radial-gradient(45%_40%_at_20%_80%,rgba(255,59,107,0.14),transparent_60%)]" />
-                <Suspense
-                  fallback={
-                    <div className="h-[320px] w-full rounded-[28px] border border-white/10 bg-white/[0.03] sm:h-[420px]" />
-                  }
-                >
-                  <HeroOrb3D />
-                </Suspense>
+                <HeroOrb3D />
 
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   <div className="dx-hover-card rounded-[20px] border border-white/10 bg-white/[0.04] p-4">
@@ -219,7 +211,7 @@ export default function Home() {
           <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {advantages.map((a, i) => (
               <Reveal key={a.title} delay={i * 0.03} variant={i % 2 ? "up" : "zoom"}>
-                <Tilt className="group">
+                <div className="group">
                   <div className="dx-hover-card dx-sweep relative overflow-hidden rounded-[26px] border border-white/10 bg-white/[0.04] p-6 transition-transform duration-300 hover:-translate-y-[2px]">
                   <div
                     className={cn(
@@ -243,7 +235,7 @@ export default function Home() {
                     </div>
                   </div>
                   </div>
-                </Tilt>
+                </div>
               </Reveal>
             ))}
           </div>

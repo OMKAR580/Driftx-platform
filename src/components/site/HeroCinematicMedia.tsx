@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 
 export function HeroCinematicMedia({
@@ -13,6 +13,7 @@ export function HeroCinematicMedia({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(true);
+  const [inView, setInView] = useState(true);
 
   const telemetry = useMemo(
     () => [
@@ -22,6 +23,30 @@ export function HeroCinematicMedia({
     ],
     [],
   );
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const active = entries.some((e) => e.isIntersecting);
+        setInView(active);
+      },
+      { threshold: 0.18 },
+    );
+    io.observe(video);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (inView) {
+      void video.play().catch(() => null);
+    } else {
+      video.pause();
+    }
+  }, [inView]);
 
   return (
     <div className="absolute inset-0">
@@ -34,7 +59,7 @@ export function HeroCinematicMedia({
         muted={muted}
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />

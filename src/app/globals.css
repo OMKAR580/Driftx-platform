@@ -89,7 +89,7 @@ body {
 }
 
 .dx-drift {
-  animation: dxGlowDrift 10.5s ease-in-out infinite;
+  animation: dxGlowDrift 14s ease-in-out infinite;
   will-change: transform, filter, opacity;
 }
 
@@ -139,10 +139,10 @@ body {
   position: relative;
   transform-origin: center;
   transition:
-    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 260ms ease,
-    box-shadow 320ms ease,
-    background-color 260ms ease;
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 240ms ease,
+    background-color 200ms ease;
 }
 
 .dx-hover-card::before {
@@ -172,19 +172,19 @@ body {
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 320ms ease;
+  transition: opacity 220ms ease;
   background:
     radial-gradient(45% 35% at 20% 18%, rgba(65, 230, 255, 0.18), transparent 70%),
     radial-gradient(40% 30% at 80% 82%, rgba(255, 59, 107, 0.14), transparent 72%);
 }
 
 .dx-hover-card:hover {
-  transform: translateY(-5px) scale(1.018);
+  transform: translateY(-2px) scale(1.006);
   border-color: rgba(255, 255, 255, 0.24);
   box-shadow:
-    0 28px 90px rgba(0, 0, 0, 0.56),
-    0 0 0 1px rgba(65, 230, 255, 0.22) inset,
-    0 0 35px rgba(65, 230, 255, 0.24);
+    0 14px 40px rgba(0, 0, 0, 0.44),
+    0 0 0 1px rgba(65, 230, 255, 0.14) inset,
+    0 0 14px rgba(65, 230, 255, 0.12);
 }
 
 .dx-hover-card:hover::before,
@@ -246,8 +246,27 @@ body {
   bottom: 0;
   width: 38%;
   background: linear-gradient(90deg, transparent, rgba(65, 230, 255, 0.09), transparent);
-  animation: dxAccentSweep 3.8s ease-in-out infinite;
+  animation: dxAccentSweep 2.2s ease-out 1;
+  animation-play-state: paused;
   pointer-events: none;
+}
+.dx-sweep:hover::before {
+  animation-play-state: running;
+}
+
+/* Only run expensive hover treatment on precise pointers. */
+@media (hover: none), (pointer: coarse) {
+  .dx-hover-card,
+  .dx-hover-card:hover,
+  .dx-hover-card:focus-visible {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .dx-hover-card::before,
+  .dx-hover-card::after,
+  .dx-sweep::before {
+    display: none !important;
+  }
 }
 
 /* Reduce motion support */

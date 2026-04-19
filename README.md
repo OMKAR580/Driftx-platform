@@ -1,5 +1,7 @@
 ## DriftX India — Website + Platform (Full-stack)
 
+Live site: https://driftx-chi.vercel.app
+
 Premium, cinematic, futuristic motorsport-event platform for DriftX India:
 
 - **Public site**: hero + narrative sections, GSAP reveals, smooth scroll, selective 3D (R3F)

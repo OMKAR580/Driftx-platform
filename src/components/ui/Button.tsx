@@ -45,6 +45,7 @@ export function Button({
   return (
     <button
       type={type ?? "button"}
+      suppressHydrationWarning
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
     />
