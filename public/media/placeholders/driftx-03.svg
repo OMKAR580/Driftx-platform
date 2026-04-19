@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#05060a"/>
+      <stop offset="1" stop-color="#060a16"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="55%" cy="45%" r="65%">
+      <stop offset="0" stop-color="#ff3b6b" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ff3b6b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <g opacity="0.34" fill="none" stroke="#41e6ff" stroke-opacity="0.35">
+    <path d="M140 830 C 480 640, 650 910, 960 730 S 1370 560, 1480 640" stroke-width="2"/>
+    <circle cx="980" cy="730" r="7" fill="#41e6ff"/>
+    <circle cx="960" cy="730" r="18" fill="none" stroke-width="2"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#eef2ff">
+    <text x="70" y="120" font-size="40" opacity="0.9">DRIFTX  PLACEHOLDER 03</text>
+    <text x="70" y="170" font-size="18" opacity="0.6">Use as video poster / highlight frame</text>
+  </g>
+</svg>
+

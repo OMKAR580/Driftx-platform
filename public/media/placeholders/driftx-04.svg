@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="bg" x1="1" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#05060a"/>
+      <stop offset="1" stop-color="#070b1a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="25%" cy="20%" r="70%">
+      <stop offset="0" stop-color="#41e6ff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#41e6ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <g opacity="0.30" stroke="#ffffff" stroke-opacity="0.25" fill="none">
+    <path d="M260 210 L 1300 210" stroke-width="1"/>
+    <path d="M260 210 L 260 790" stroke-width="1"/>
+    <path d="M260 790 L 1300 790" stroke-width="1"/>
+    <path d="M1300 210 L 1300 790" stroke-width="1"/>
+    <path d="M260 430 L 1300 430" stroke-width="1"/>
+    <path d="M260 590 L 1300 590" stroke-width="1"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#eef2ff">
+    <text x="70" y="120" font-size="40" opacity="0.9">DRIFTX  PLACEHOLDER 04</text>
+    <text x="70" y="170" font-size="18" opacity="0.6">Operations / track setup proof image goes here</text>
+  </g>
+</svg>
+

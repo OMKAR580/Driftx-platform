@@ -1,0 +1,217 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AdminRole {
+  SUPERADMIN
+  ADMIN
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  CLOSED
+  SPAM
+}
+
+enum InquiryType {
+  GENERAL
+  CONTACT
+  PROPOSAL
+  SPONSOR
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  CANCELLED
+  EXPIRED
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  email        String    @unique
+  passwordHash String
+  role         AdminRole @default(ADMIN)
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+
+  auditLogs AuditLog[]
+}
+
+model Inquiry {
+  id           String      @id @default(cuid())
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  status       LeadStatus  @default(NEW)
+  type         InquiryType @default(GENERAL)
+
+  name         String
+  email        String
+  phone        String?
+  organization String?
+  city         String?
+  eventType    String?
+  audienceSize Int?
+  eventDate    DateTime?
+  message      String
+
+  source    String?
+  utm       Json?
+  ipHash    String?
+  userAgent String?
+  spamScore Int      @default(0)
+
+  @@index([status, createdAt])
+  @@index([email])
+  @@index([type, createdAt])
+}
+
+model BookingLead {
+  id              String     @id @default(cuid())
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  status          LeadStatus @default(NEW)
+
+  contactName     String
+  email           String
+  phone           String?
+  organization    String
+  eventType       String
+  city            String
+  preferredDate   DateTime?
+  expectedAudience Int?
+  approximateBudget String?
+  notes           String?
+
+  source    String?
+  utm       Json?
+  ipHash    String?
+  userAgent String?
+  spamScore Int      @default(0)
+
+  @@index([status, createdAt])
+  @@index([email])
+  @@index([organization])
+}
+
+model Registration {
+  id          String     @id @default(cuid())
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  status      LeadStatus @default(NEW)
+
+  name        String
+  email       String
+  phone       String
+  college     String?
+  city        String?
+  selectedEvent String?
+  note        String?
+
+  source    String?
+  utm       Json?
+  ipHash    String?
+  userAgent String?
+  spamScore Int      @default(0)
+
+  @@index([status, createdAt])
+  @@index([email])
+  @@index([email, selectedEvent])
+}
+
+model PaymentOrder {
+  id              String        @id @default(cuid())
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  status          PaymentStatus @default(PENDING)
+
+  purpose         String
+  amountPaise     Int
+  currency        String        @default("INR")
+  customerName    String?
+  customerEmail   String?
+  customerPhone   String?
+
+  provider        String?
+  providerOrderId String?       @unique
+  metadata        Json?
+  expiresAt       DateTime?
+
+  transactions PaymentTransaction[]
+
+  @@index([status, createdAt])
+}
+
+model PaymentTransaction {
+  id                String        @id @default(cuid())
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  status            PaymentStatus @default(PENDING)
+
+  orderId           String
+  order             PaymentOrder  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  provider          String?
+  providerPaymentId String?
+  providerSignature String?
+  rawPayload        Json?
+  verifiedAt        DateTime?
+
+  @@index([orderId, createdAt])
+  @@index([status, createdAt])
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  kind      String   // image | video
+  src       String
+  alt       String?
+  width     Int?
+  height    Int?
+  blurData  String?
+  tags      String[]
+  isActive  Boolean  @default(true)
+
+  @@index([kind, isActive])
+}
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  key       String   @unique
+  value     Json
+}
+
+model AuditLog {
+  id          String    @id @default(cuid())
+  createdAt   DateTime  @default(now())
+
+  actorAdminId String?
+  actorAdmin   AdminUser? @relation(fields: [actorAdminId], references: [id], onDelete: SetNull)
+
+  action      String
+  targetType  String?
+  targetId    String?
+  detail      Json?
+
+  ipHash      String?
+  userAgent   String?
+
+  @@index([actorAdminId, createdAt])
+  @@index([action, createdAt])
+}
+
