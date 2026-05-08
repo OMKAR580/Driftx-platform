@@ -3,11 +3,15 @@ import Link from 'next/link';
 import { prisma } from '@/server/db';
 import { CheckCircle, Calendar, MapPin, Ticket } from 'lucide-react';
 import { notFound } from 'next/navigation';
+import { cookies } from 'next/headers';
+
 
 export const dynamic = 'force-dynamic';
 
 export default async function PaymentSuccessPage({ searchParams }: { searchParams: Promise<{ orderId?: string }> }) {
+  await cookies();
   const resolvedParams = await searchParams;
+
   const orderId = resolvedParams.orderId;
 
   if (!orderId) {

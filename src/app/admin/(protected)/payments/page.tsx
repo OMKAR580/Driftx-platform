@@ -1,5 +1,10 @@
 import { prisma } from "@/server/db";
+import { cookies } from "next/headers";
+
 import { requireAdmin } from "@/server/auth/requireAdmin";
+
+export const dynamic = 'force-dynamic';
+
 
 export default async function AdminPaymentsPage() {
   await requireAdmin();

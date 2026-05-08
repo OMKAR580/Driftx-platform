@@ -2,11 +2,15 @@ import React from 'react';
 import Link from 'next/link';
 import { prisma } from '@/server/db';
 import { ArrowRight, Calendar, MapPin } from 'lucide-react';
+import { cookies } from 'next/headers';
+
 
 export const dynamic = 'force-dynamic';
 
 export default async function EventsPage() {
+  await cookies();
   const events = await prisma.event.findMany({
+
     where: { isActive: true },
     orderBy: { date: 'asc' },
     include: { ticketTypes: true },

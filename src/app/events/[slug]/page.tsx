@@ -2,13 +2,17 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { prisma } from '@/server/db';
+import { cookies } from 'next/headers';
+
 import { Calendar, MapPin, Users, Info, ChevronRight, Check } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
 export default async function EventDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  await cookies();
   const resolvedParams = await params;
   const event = await prisma.event.findUnique({
+
     where: { slug: resolvedParams.slug, isActive: true },
     include: { ticketTypes: true },
   });

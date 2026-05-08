@@ -1,12 +1,16 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/server/db';
+import { cookies } from 'next/headers';
 import CheckoutForm from './CheckoutForm';
+
 
 export const dynamic = 'force-dynamic';
 
 export default async function CheckoutPage({ params }: { params: Promise<{ eventId: string }> }) {
+  await cookies();
   const resolvedParams = await params;
+
   
   const event = await prisma.event.findUnique({
     where: { id: resolvedParams.eventId, isActive: true },

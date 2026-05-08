@@ -1,6 +1,8 @@
 import React from 'react';
 import { prisma } from '@/server/db';
 import { redirect } from 'next/navigation';
+import { cookies } from 'next/headers';
+
 
 export const dynamic = 'force-dynamic';
 
@@ -10,9 +12,11 @@ export const dynamic = 'force-dynamic';
 const isAdmin = true;
 
 export default async function AdminTicketsPage() {
+  await cookies();
   if (!isAdmin) {
     redirect('/admin/login');
   }
+
 
   const bookings = await prisma.ticketBooking.findMany({
     orderBy: { createdAt: 'desc' },

@@ -1,6 +1,11 @@
 import { prisma } from "@/server/db";
+import { cookies } from "next/headers";
+
 import { requireAdmin } from "@/server/auth/requireAdmin";
 import { updateBookingStatusAction } from "@/server/actions/admin";
+
+export const dynamic = 'force-dynamic';
+
 
 const statuses = ["NEW", "CONTACTED", "QUALIFIED", "CLOSED", "SPAM"] as const;
 
