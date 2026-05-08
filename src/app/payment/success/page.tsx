@@ -4,6 +4,8 @@ import { prisma } from '@/server/db';
 import { CheckCircle, Calendar, MapPin, Ticket } from 'lucide-react';
 import { notFound } from 'next/navigation';
 
+export const dynamic = 'force-dynamic';
+
 export default async function PaymentSuccessPage({ searchParams }: { searchParams: Promise<{ orderId?: string }> }) {
   const resolvedParams = await searchParams;
   const orderId = resolvedParams.orderId;

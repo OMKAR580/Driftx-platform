@@ -2,6 +2,9 @@ import React from 'react';
 import { prisma } from '@/server/db';
 import { redirect } from 'next/navigation';
 
+export const dynamic = 'force-dynamic';
+
+
 // Mock authentication check for admin route
 // In a real app, use iron-session or next-auth to verify admin role
 const isAdmin = true;

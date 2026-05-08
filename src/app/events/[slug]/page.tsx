@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { prisma } from '@/server/db';
 import { Calendar, MapPin, Users, Info, ChevronRight, Check } from 'lucide-react';
 
+export const dynamic = 'force-dynamic';
+
 export default async function EventDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
   const event = await prisma.event.findUnique({

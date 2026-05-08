@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { prisma } from '@/server/db';
 import { ArrowRight, Calendar, MapPin } from 'lucide-react';
 
+export const dynamic = 'force-dynamic';
+
 export default async function EventsPage() {
   const events = await prisma.event.findMany({
     where: { isActive: true },
