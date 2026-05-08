@@ -98,22 +98,22 @@ export function LeadForms() {
           <fieldset disabled={pending} className="contents">
           <input className="hidden" name="website" tabIndex={-1} autoComplete="off" />
           <Field label="Name">
-            <input name="name" required className={input} placeholder="Your full name" />
+            <input suppressHydrationWarning name="name" required className={input} placeholder="Your full name" />
           </Field>
           <Field label="Phone">
             <input name="phone" required className={input} placeholder="+91…" />
           </Field>
           <Field label="Email">
-            <input name="email" type="email" required className={input} placeholder="you@college.edu" />
+            <input suppressHydrationWarning name="email" type="email" required className={input} placeholder="you@college.edu" />
           </Field>
           <Field label="College">
             <input name="college" className={input} placeholder="College / organization" />
           </Field>
           <Field label="City">
-            <input name="city" className={input} placeholder="City" />
+            <input suppressHydrationWarning name="city" className={input} placeholder="City" />
           </Field>
           <Field label="Selected event (optional)">
-            <input name="selectedEvent" className={input} placeholder="Fest / date window / campus" />
+            <input suppressHydrationWarning name="selectedEvent" className={input} placeholder="Fest / date window / campus" />
           </Field>
           <div className="sm:col-span-2">
             <Field label="Note (optional)">

@@ -75,7 +75,7 @@ export function Navbar() {
           className="group flex items-center gap-3 rounded-full px-3 py-2"
         >
           <div className="relative h-8 w-8 overflow-hidden rounded-full border border-white/12 bg-white/5">
-            <div className="absolute inset-0 opacity-80 [background:radial-gradient(60%_60%_at_30%_30%,rgba(65,230,255,0.45),transparent_55%),radial-gradient(60%_60%_at_70%_70%,rgba(255,59,107,0.25),transparent_60%)]" />
+            <div className="absolute inset-0 opacity-80 [background:radial-gradient(60%_60%_at_30%_30%,rgba(230,0,0,0.45),transparent_55%),radial-gradient(60%_60%_at_70%_70%,rgba(140,0,0,0.25),transparent_60%)]" />
           </div>
           <div className="leading-none">
             <div className="font-mono text-sm tracking-tight text-white">
@@ -109,13 +109,12 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Button
-            className="hidden lg:inline-flex"
-            size="sm"
-            onClick={() => scrollToId("register")}
+          <Link
+            href="/events"
+            className="hidden lg:inline-flex h-9 items-center justify-center rounded-md bg-[#e60000] px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[#cc0000] transition-colors"
           >
-            Register / Book
-          </Button>
+            Events & Tickets
+          </Link>
 
           <button
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-white/85 transition hover:bg-white/[0.07] lg:hidden"
@@ -152,17 +151,13 @@ export function Navbar() {
                   <span className="dx-hover-text">{l.label}</span>
                 </a>
               ))}
-              <a
-                href="#register"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setOpen(false);
-                  scrollToId("register");
-                }}
-                className="dx-hover-card col-span-2 rounded-2xl bg-white px-4 py-3 text-left text-sm font-semibold text-black transition hover:opacity-95"
+              <Link
+                href="/events"
+                onClick={() => setOpen(false)}
+                className="dx-hover-card col-span-2 rounded-2xl bg-[#e60000] hover:bg-[#cc0000] px-4 py-3 text-left text-sm font-semibold text-white transition-colors"
               >
-                Register / Book
-              </a>
+                Events & Tickets
+              </Link>
             </div>
           </motion.div>
         ) : null}

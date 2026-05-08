@@ -285,6 +285,7 @@ export type PaymentOrderWhereInput = {
   metadata?: Prisma.JsonNullableFilter<"PaymentOrder">
   expiresAt?: Prisma.DateTimeNullableFilter<"PaymentOrder"> | Date | string | null
   transactions?: Prisma.PaymentTransactionListRelationFilter
+  bookings?: Prisma.TicketBookingListRelationFilter
 }
 
 export type PaymentOrderOrderByWithRelationInput = {
@@ -303,6 +304,7 @@ export type PaymentOrderOrderByWithRelationInput = {
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   transactions?: Prisma.PaymentTransactionOrderByRelationAggregateInput
+  bookings?: Prisma.TicketBookingOrderByRelationAggregateInput
 }
 
 export type PaymentOrderWhereUniqueInput = Prisma.AtLeast<{
@@ -324,6 +326,7 @@ export type PaymentOrderWhereUniqueInput = Prisma.AtLeast<{
   metadata?: Prisma.JsonNullableFilter<"PaymentOrder">
   expiresAt?: Prisma.DateTimeNullableFilter<"PaymentOrder"> | Date | string | null
   transactions?: Prisma.PaymentTransactionListRelationFilter
+  bookings?: Prisma.TicketBookingListRelationFilter
 }, "id" | "providerOrderId">
 
 export type PaymentOrderOrderByWithAggregationInput = {
@@ -384,6 +387,7 @@ export type PaymentOrderCreateInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiresAt?: Date | string | null
   transactions?: Prisma.PaymentTransactionCreateNestedManyWithoutOrderInput
+  bookings?: Prisma.TicketBookingCreateNestedManyWithoutPaymentOrderInput
 }
 
 export type PaymentOrderUncheckedCreateInput = {
@@ -402,6 +406,7 @@ export type PaymentOrderUncheckedCreateInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiresAt?: Date | string | null
   transactions?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutOrderInput
+  bookings?: Prisma.TicketBookingUncheckedCreateNestedManyWithoutPaymentOrderInput
 }
 
 export type PaymentOrderUpdateInput = {
@@ -420,6 +425,7 @@ export type PaymentOrderUpdateInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   transactions?: Prisma.PaymentTransactionUpdateManyWithoutOrderNestedInput
+  bookings?: Prisma.TicketBookingUpdateManyWithoutPaymentOrderNestedInput
 }
 
 export type PaymentOrderUncheckedUpdateInput = {
@@ -438,6 +444,7 @@ export type PaymentOrderUncheckedUpdateInput = {
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   transactions?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutOrderNestedInput
+  bookings?: Prisma.TicketBookingUncheckedUpdateManyWithoutPaymentOrderNestedInput
 }
 
 export type PaymentOrderCreateManyInput = {
@@ -553,6 +560,11 @@ export type PaymentOrderScalarRelationFilter = {
   isNot?: Prisma.PaymentOrderWhereInput
 }
 
+export type PaymentOrderNullableScalarRelationFilter = {
+  is?: Prisma.PaymentOrderWhereInput | null
+  isNot?: Prisma.PaymentOrderWhereInput | null
+}
+
 export type EnumPaymentStatusFieldUpdateOperationsInput = {
   set?: $Enums.PaymentStatus
 }
@@ -571,6 +583,22 @@ export type PaymentOrderUpdateOneRequiredWithoutTransactionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PaymentOrderUpdateToOneWithWhereWithoutTransactionsInput, Prisma.PaymentOrderUpdateWithoutTransactionsInput>, Prisma.PaymentOrderUncheckedUpdateWithoutTransactionsInput>
 }
 
+export type PaymentOrderCreateNestedOneWithoutBookingsInput = {
+  create?: Prisma.XOR<Prisma.PaymentOrderCreateWithoutBookingsInput, Prisma.PaymentOrderUncheckedCreateWithoutBookingsInput>
+  connectOrCreate?: Prisma.PaymentOrderCreateOrConnectWithoutBookingsInput
+  connect?: Prisma.PaymentOrderWhereUniqueInput
+}
+
+export type PaymentOrderUpdateOneWithoutBookingsNestedInput = {
+  create?: Prisma.XOR<Prisma.PaymentOrderCreateWithoutBookingsInput, Prisma.PaymentOrderUncheckedCreateWithoutBookingsInput>
+  connectOrCreate?: Prisma.PaymentOrderCreateOrConnectWithoutBookingsInput
+  upsert?: Prisma.PaymentOrderUpsertWithoutBookingsInput
+  disconnect?: Prisma.PaymentOrderWhereInput | boolean
+  delete?: Prisma.PaymentOrderWhereInput | boolean
+  connect?: Prisma.PaymentOrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PaymentOrderUpdateToOneWithWhereWithoutBookingsInput, Prisma.PaymentOrderUpdateWithoutBookingsInput>, Prisma.PaymentOrderUncheckedUpdateWithoutBookingsInput>
+}
+
 export type PaymentOrderCreateWithoutTransactionsInput = {
   id?: string
   createdAt?: Date | string
@@ -586,6 +614,7 @@ export type PaymentOrderCreateWithoutTransactionsInput = {
   providerOrderId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiresAt?: Date | string | null
+  bookings?: Prisma.TicketBookingCreateNestedManyWithoutPaymentOrderInput
 }
 
 export type PaymentOrderUncheckedCreateWithoutTransactionsInput = {
@@ -603,6 +632,7 @@ export type PaymentOrderUncheckedCreateWithoutTransactionsInput = {
   providerOrderId?: string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiresAt?: Date | string | null
+  bookings?: Prisma.TicketBookingUncheckedCreateNestedManyWithoutPaymentOrderInput
 }
 
 export type PaymentOrderCreateOrConnectWithoutTransactionsInput = {
@@ -636,6 +666,7 @@ export type PaymentOrderUpdateWithoutTransactionsInput = {
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bookings?: Prisma.TicketBookingUpdateManyWithoutPaymentOrderNestedInput
 }
 
 export type PaymentOrderUncheckedUpdateWithoutTransactionsInput = {
@@ -653,6 +684,95 @@ export type PaymentOrderUncheckedUpdateWithoutTransactionsInput = {
   providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bookings?: Prisma.TicketBookingUncheckedUpdateManyWithoutPaymentOrderNestedInput
+}
+
+export type PaymentOrderCreateWithoutBookingsInput = {
+  id?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  status?: $Enums.PaymentStatus
+  purpose: string
+  amountPaise: number
+  currency?: string
+  customerName?: string | null
+  customerEmail?: string | null
+  customerPhone?: string | null
+  provider?: string | null
+  providerOrderId?: string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  expiresAt?: Date | string | null
+  transactions?: Prisma.PaymentTransactionCreateNestedManyWithoutOrderInput
+}
+
+export type PaymentOrderUncheckedCreateWithoutBookingsInput = {
+  id?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  status?: $Enums.PaymentStatus
+  purpose: string
+  amountPaise: number
+  currency?: string
+  customerName?: string | null
+  customerEmail?: string | null
+  customerPhone?: string | null
+  provider?: string | null
+  providerOrderId?: string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  expiresAt?: Date | string | null
+  transactions?: Prisma.PaymentTransactionUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type PaymentOrderCreateOrConnectWithoutBookingsInput = {
+  where: Prisma.PaymentOrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.PaymentOrderCreateWithoutBookingsInput, Prisma.PaymentOrderUncheckedCreateWithoutBookingsInput>
+}
+
+export type PaymentOrderUpsertWithoutBookingsInput = {
+  update: Prisma.XOR<Prisma.PaymentOrderUpdateWithoutBookingsInput, Prisma.PaymentOrderUncheckedUpdateWithoutBookingsInput>
+  create: Prisma.XOR<Prisma.PaymentOrderCreateWithoutBookingsInput, Prisma.PaymentOrderUncheckedCreateWithoutBookingsInput>
+  where?: Prisma.PaymentOrderWhereInput
+}
+
+export type PaymentOrderUpdateToOneWithWhereWithoutBookingsInput = {
+  where?: Prisma.PaymentOrderWhereInput
+  data: Prisma.XOR<Prisma.PaymentOrderUpdateWithoutBookingsInput, Prisma.PaymentOrderUncheckedUpdateWithoutBookingsInput>
+}
+
+export type PaymentOrderUpdateWithoutBookingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  amountPaise?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  customerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transactions?: Prisma.PaymentTransactionUpdateManyWithoutOrderNestedInput
+}
+
+export type PaymentOrderUncheckedUpdateWithoutBookingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  amountPaise?: Prisma.IntFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  customerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  transactions?: Prisma.PaymentTransactionUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 
@@ -662,10 +782,12 @@ export type PaymentOrderUncheckedUpdateWithoutTransactionsInput = {
 
 export type PaymentOrderCountOutputType = {
   transactions: number
+  bookings: number
 }
 
 export type PaymentOrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transactions?: boolean | PaymentOrderCountOutputTypeCountTransactionsArgs
+  bookings?: boolean | PaymentOrderCountOutputTypeCountBookingsArgs
 }
 
 /**
@@ -685,6 +807,13 @@ export type PaymentOrderCountOutputTypeCountTransactionsArgs<ExtArgs extends run
   where?: Prisma.PaymentTransactionWhereInput
 }
 
+/**
+ * PaymentOrderCountOutputType without action
+ */
+export type PaymentOrderCountOutputTypeCountBookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TicketBookingWhereInput
+}
+
 
 export type PaymentOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -702,6 +831,7 @@ export type PaymentOrderSelect<ExtArgs extends runtime.Types.Extensions.Internal
   metadata?: boolean
   expiresAt?: boolean
   transactions?: boolean | Prisma.PaymentOrder$transactionsArgs<ExtArgs>
+  bookings?: boolean | Prisma.PaymentOrder$bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.PaymentOrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["paymentOrder"]>
 
@@ -759,6 +889,7 @@ export type PaymentOrderSelectScalar = {
 export type PaymentOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "status" | "purpose" | "amountPaise" | "currency" | "customerName" | "customerEmail" | "customerPhone" | "provider" | "providerOrderId" | "metadata" | "expiresAt", ExtArgs["result"]["paymentOrder"]>
 export type PaymentOrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transactions?: boolean | Prisma.PaymentOrder$transactionsArgs<ExtArgs>
+  bookings?: boolean | Prisma.PaymentOrder$bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.PaymentOrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PaymentOrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -768,6 +899,7 @@ export type $PaymentOrderPayload<ExtArgs extends runtime.Types.Extensions.Intern
   name: "PaymentOrder"
   objects: {
     transactions: Prisma.$PaymentTransactionPayload<ExtArgs>[]
+    bookings: Prisma.$TicketBookingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1179,6 +1311,7 @@ readonly fields: PaymentOrderFieldRefs;
 export interface Prisma__PaymentOrderClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   transactions<T extends Prisma.PaymentOrder$transactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PaymentOrder$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bookings<T extends Prisma.PaymentOrder$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PaymentOrder$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketBookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1636,6 +1769,30 @@ export type PaymentOrder$transactionsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.PaymentTransactionScalarFieldEnum | Prisma.PaymentTransactionScalarFieldEnum[]
+}
+
+/**
+ * PaymentOrder.bookings
+ */
+export type PaymentOrder$bookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TicketBooking
+   */
+  select?: Prisma.TicketBookingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TicketBooking
+   */
+  omit?: Prisma.TicketBookingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketBookingInclude<ExtArgs> | null
+  where?: Prisma.TicketBookingWhereInput
+  orderBy?: Prisma.TicketBookingOrderByWithRelationInput | Prisma.TicketBookingOrderByWithRelationInput[]
+  cursor?: Prisma.TicketBookingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TicketBookingScalarFieldEnum | Prisma.TicketBookingScalarFieldEnum[]
 }
 
 /**

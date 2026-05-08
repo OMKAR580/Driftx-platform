@@ -33,6 +33,13 @@ enum PaymentStatus {
   FAILED
   CANCELLED
   EXPIRED
+  REFUNDED
+}
+
+enum BookingStatus {
+  INITIATED
+  CONFIRMED
+  CANCELLED
 }
 
 model AdminUser {
@@ -114,9 +121,11 @@ model Registration {
   email       String
   phone       String
   college     String?
-  city        String?
+  city          String?
   selectedEvent String?
-  note        String?
+  eventId       String?
+  event         Event?     @relation(fields: [eventId], references: [id])
+  note          String?
 
   source    String?
   utm       Json?
@@ -147,7 +156,8 @@ model PaymentOrder {
   metadata        Json?
   expiresAt       DateTime?
 
-  transactions PaymentTransaction[]
+  transactions    PaymentTransaction[]
+  bookings        TicketBooking[]
 
   @@index([status, createdAt])
 }
@@ -215,3 +225,107 @@ model AuditLog {
   @@index([action, createdAt])
 }
 
+model Event {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  title       String
+  slug        String   @unique
+  description String?  @db.Text
+  date        DateTime
+  location    String
+  coverImage  String?
+  isActive    Boolean  @default(true)
+
+  ticketTypes   TicketType[]
+  bookings      TicketBooking[]
+  registrations Registration[]
+
+  @@index([slug])
+  @@index([date])
+}
+
+model TicketType {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  eventId     String
+  event       Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  name        String
+  description String?
+  price       Int      // in smaller currency unit like paise
+  capacity    Int      @default(0) // 0 means unlimited
+  sold        Int      @default(0)
+
+  bookings    TicketBooking[]
+
+  @@index([eventId])
+}
+
+model TicketBooking {
+  id              String        @id @default(cuid())
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  eventId         String
+  event           Event         @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  ticketTypeId    String
+  ticketType      TicketType    @relation(fields: [ticketTypeId], references: [id], onDelete: Cascade)
+
+  userId          String?
+  userName        String
+  email           String
+  phone           String
+  college         String?
+  city            String?
+
+  quantity        Int           @default(1)
+  amount          Int           // total amount in paise
+  bookingStatus   BookingStatus @default(INITIATED)
+  paymentStatus   PaymentStatus @default(PENDING)
+  bookingRefId    String        @unique
+
+  paymentOrderId  String?
+  paymentOrder    PaymentOrder? @relation(fields: [paymentOrderId], references: [id])
+
+  attendees       Attendee[]
+
+  @@index([eventId, bookingStatus])
+  @@index([email])
+  @@index([bookingRefId])
+}
+
+model Attendee {
+  id              String        @id @default(cuid())
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  bookingId       String
+  booking         TicketBooking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  name            String
+  email           String?
+  phone           String?
+
+  @@index([bookingId])
+}
+
+model OrganizerRegistration {
+  id              String        @id @default(cuid())
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  name            String
+  email           String
+  phone           String
+  organization    String
+  city            String
+  eventDetails    String        @db.Text
+  status          LeadStatus    @default(NEW)
+
+  @@index([email])
+  @@index([status, createdAt])
+}

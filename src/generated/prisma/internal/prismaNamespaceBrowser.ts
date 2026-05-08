@@ -59,7 +59,12 @@ export const ModelName = {
   PaymentTransaction: 'PaymentTransaction',
   MediaAsset: 'MediaAsset',
   SiteSetting: 'SiteSetting',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  Event: 'Event',
+  TicketType: 'TicketType',
+  TicketBooking: 'TicketBooking',
+  Attendee: 'Attendee',
+  OrganizerRegistration: 'OrganizerRegistration'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -153,6 +158,7 @@ export const RegistrationScalarFieldEnum = {
   college: 'college',
   city: 'city',
   selectedEvent: 'selectedEvent',
+  eventId: 'eventId',
   note: 'note',
   source: 'source',
   utm: 'utm',
@@ -241,6 +247,89 @@ export const AuditLogScalarFieldEnum = {
 } as const
 
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const EventScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  title: 'title',
+  slug: 'slug',
+  description: 'description',
+  date: 'date',
+  location: 'location',
+  coverImage: 'coverImage',
+  isActive: 'isActive'
+} as const
+
+export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
+
+
+export const TicketTypeScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  eventId: 'eventId',
+  name: 'name',
+  description: 'description',
+  price: 'price',
+  capacity: 'capacity',
+  sold: 'sold'
+} as const
+
+export type TicketTypeScalarFieldEnum = (typeof TicketTypeScalarFieldEnum)[keyof typeof TicketTypeScalarFieldEnum]
+
+
+export const TicketBookingScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  eventId: 'eventId',
+  ticketTypeId: 'ticketTypeId',
+  userId: 'userId',
+  userName: 'userName',
+  email: 'email',
+  phone: 'phone',
+  college: 'college',
+  city: 'city',
+  quantity: 'quantity',
+  amount: 'amount',
+  bookingStatus: 'bookingStatus',
+  paymentStatus: 'paymentStatus',
+  bookingRefId: 'bookingRefId',
+  paymentOrderId: 'paymentOrderId'
+} as const
+
+export type TicketBookingScalarFieldEnum = (typeof TicketBookingScalarFieldEnum)[keyof typeof TicketBookingScalarFieldEnum]
+
+
+export const AttendeeScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  bookingId: 'bookingId',
+  name: 'name',
+  email: 'email',
+  phone: 'phone'
+} as const
+
+export type AttendeeScalarFieldEnum = (typeof AttendeeScalarFieldEnum)[keyof typeof AttendeeScalarFieldEnum]
+
+
+export const OrganizerRegistrationScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  name: 'name',
+  email: 'email',
+  phone: 'phone',
+  organization: 'organization',
+  city: 'city',
+  eventDetails: 'eventDetails',
+  status: 'status'
+} as const
+
+export type OrganizerRegistrationScalarFieldEnum = (typeof OrganizerRegistrationScalarFieldEnum)[keyof typeof OrganizerRegistrationScalarFieldEnum]
 
 
 export const SortOrder = {

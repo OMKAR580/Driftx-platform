@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  /* DriftX premium cinematic palette */
-  --bg-0: #05060a; /* obsidian */
-  --bg-1: #060a16; /* midnight navy */
-  --fg-0: #eef2ff; /* soft-white */
-  --fg-1: #b8c0d4; /* cool gray */
+  /* DriftX premium cinematic palette - Motorsport Edition */
+  --bg-0: #020202; /* deep obsidian black */
+  --bg-1: #0a0a0a; /* soft carbon black */
+  --fg-0: #f8f9fa; /* crisp white */
+  --fg-1: #caced1; /* soft gray */
 
-  --cyan: #41e6ff;
-  --coral: #ff3b6b;
-  --violet: #8a5cff;
+  --cyan: #333333; /* minimal gray fallback */
+  --coral: #e60000; /* premium red / crimson */
+  --violet: #8c0000; /* dark red glow */
 
-  --card: rgba(255, 255, 255, 0.06);
-  --card-strong: rgba(255, 255, 255, 0.10);
-  --stroke: rgba(255, 255, 255, 0.10);
-  --stroke-strong: rgba(255, 255, 255, 0.18);
+  --card: rgba(255, 255, 255, 0.04);
+  --card-strong: rgba(255, 255, 255, 0.08);
+  --stroke: rgba(255, 255, 255, 0.08);
+  --stroke-strong: rgba(255, 255, 255, 0.15);
 
-  --shadow: 0 20px 70px rgba(0, 0, 0, 0.55);
-  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
+  --shadow: 0 20px 70px rgba(0, 0, 0, 0.7);
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.5);
 
-  --radius-lg: 20px;
-  --radius-md: 14px;
-  --radius-sm: 10px;
+  --radius-lg: 16px; /* slightly sharper for motorsport */
+  --radius-md: 10px;
+  --radius-sm: 6px;
 
   --background: var(--bg-0);
   --foreground: var(--fg-0);
@@ -40,7 +40,7 @@ body {
 }
 
 ::selection {
-  background: rgba(65, 230, 255, 0.25);
+  background: rgba(230, 0, 0, 0.25);
 }
 
 /* Cinematic layered background (subtle, premium) */
@@ -54,9 +54,9 @@ body {
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(1100px 600px at 20% 10%, rgba(65, 230, 255, 0.14), transparent 60%),
-    radial-gradient(900px 480px at 85% 15%, rgba(255, 59, 107, 0.10), transparent 62%),
-    radial-gradient(1000px 640px at 60% 90%, rgba(138, 92, 255, 0.10), transparent 65%),
+    radial-gradient(1100px 600px at 20% 10%, rgba(230, 0, 0, 0.08), transparent 60%),
+    radial-gradient(900px 480px at 85% 15%, rgba(140, 0, 0, 0.10), transparent 62%),
+    radial-gradient(1000px 640px at 60% 90%, rgba(200, 0, 0, 0.05), transparent 65%),
     linear-gradient(180deg, var(--bg-0), var(--bg-1));
 }
 .dx-bg::after {
@@ -108,8 +108,8 @@ body {
   background: linear-gradient(
     to bottom,
     transparent,
-    rgba(65, 230, 255, 0.09),
-    rgba(65, 230, 255, 0.03),
+    rgba(230, 0, 0, 0.08),
+    rgba(230, 0, 0, 0.03),
     transparent
   );
   mix-blend-mode: screen;
@@ -119,12 +119,12 @@ body {
 
 @keyframes dxTextGlowPulse {
   0%, 100% {
-    text-shadow: 0 0 0 rgba(65, 230, 255, 0);
+    text-shadow: 0 0 0 rgba(230, 0, 0, 0);
   }
   50% {
     text-shadow:
-      0 0 16px rgba(65, 230, 255, 0.28),
-      0 0 28px rgba(138, 92, 255, 0.14);
+      0 0 16px rgba(230, 0, 0, 0.35),
+      0 0 28px rgba(140, 0, 0, 0.20);
   }
 }
 
@@ -156,9 +156,9 @@ body {
   padding: 1px;
   background: linear-gradient(
     130deg,
-    rgba(65, 230, 255, 0.8),
-    rgba(138, 92, 255, 0.42) 45%,
-    rgba(255, 59, 107, 0.65)
+    rgba(255, 0, 0, 0.6),
+    rgba(140, 0, 0, 0.4) 45%,
+    rgba(200, 0, 0, 0.5)
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -174,17 +174,17 @@ body {
   opacity: 0;
   transition: opacity 220ms ease;
   background:
-    radial-gradient(45% 35% at 20% 18%, rgba(65, 230, 255, 0.18), transparent 70%),
-    radial-gradient(40% 30% at 80% 82%, rgba(255, 59, 107, 0.14), transparent 72%);
+    radial-gradient(45% 35% at 20% 18%, rgba(230, 0, 0, 0.15), transparent 70%),
+    radial-gradient(40% 30% at 80% 82%, rgba(140, 0, 0, 0.12), transparent 72%);
 }
 
 .dx-hover-card:hover {
   transform: translateY(-2px) scale(1.006);
-  border-color: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 0, 0, 0.25);
   box-shadow:
-    0 14px 40px rgba(0, 0, 0, 0.44),
-    0 0 0 1px rgba(65, 230, 255, 0.14) inset,
-    0 0 14px rgba(65, 230, 255, 0.12);
+    0 14px 40px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(230, 0, 0, 0.15) inset,
+    0 0 14px rgba(230, 0, 0, 0.15);
 }
 
 .dx-hover-card:hover::before,
@@ -213,7 +213,7 @@ body {
   bottom: -0.24em;
   width: 100%;
   height: 1px;
-  background: linear-gradient(90deg, rgba(65, 230, 255, 0), rgba(65, 230, 255, 0.85), rgba(255, 59, 107, 0));
+  background: linear-gradient(90deg, rgba(230, 0, 0, 0), rgba(230, 0, 0, 0.85), rgba(140, 0, 0, 0));
   transform: scaleX(0.18);
   transform-origin: left;
   opacity: 0;
@@ -221,8 +221,8 @@ body {
 }
 
 .dx-hover-text:hover {
-  color: #f8fbff;
-  text-shadow: 0 0 12px rgba(65, 230, 255, 0.22);
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(230, 0, 0, 0.35);
 }
 
 .dx-hover-text:hover::after {
@@ -245,7 +245,7 @@ body {
   top: 0;
   bottom: 0;
   width: 38%;
-  background: linear-gradient(90deg, transparent, rgba(65, 230, 255, 0.09), transparent);
+  background: linear-gradient(90deg, transparent, rgba(230, 0, 0, 0.12), transparent);
   animation: dxAccentSweep 2.2s ease-out 1;
   animation-play-state: paused;
   pointer-events: none;

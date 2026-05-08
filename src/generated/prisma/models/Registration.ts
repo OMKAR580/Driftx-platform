@@ -45,6 +45,7 @@ export type RegistrationMinAggregateOutputType = {
   college: string | null
   city: string | null
   selectedEvent: string | null
+  eventId: string | null
   note: string | null
   source: string | null
   ipHash: string | null
@@ -63,6 +64,7 @@ export type RegistrationMaxAggregateOutputType = {
   college: string | null
   city: string | null
   selectedEvent: string | null
+  eventId: string | null
   note: string | null
   source: string | null
   ipHash: string | null
@@ -81,6 +83,7 @@ export type RegistrationCountAggregateOutputType = {
   college: number
   city: number
   selectedEvent: number
+  eventId: number
   note: number
   source: number
   utm: number
@@ -110,6 +113,7 @@ export type RegistrationMinAggregateInputType = {
   college?: true
   city?: true
   selectedEvent?: true
+  eventId?: true
   note?: true
   source?: true
   ipHash?: true
@@ -128,6 +132,7 @@ export type RegistrationMaxAggregateInputType = {
   college?: true
   city?: true
   selectedEvent?: true
+  eventId?: true
   note?: true
   source?: true
   ipHash?: true
@@ -146,6 +151,7 @@ export type RegistrationCountAggregateInputType = {
   college?: true
   city?: true
   selectedEvent?: true
+  eventId?: true
   note?: true
   source?: true
   utm?: true
@@ -252,6 +258,7 @@ export type RegistrationGroupByOutputType = {
   college: string | null
   city: string | null
   selectedEvent: string | null
+  eventId: string | null
   note: string | null
   source: string | null
   utm: runtime.JsonValue | null
@@ -294,12 +301,14 @@ export type RegistrationWhereInput = {
   college?: Prisma.StringNullableFilter<"Registration"> | string | null
   city?: Prisma.StringNullableFilter<"Registration"> | string | null
   selectedEvent?: Prisma.StringNullableFilter<"Registration"> | string | null
+  eventId?: Prisma.StringNullableFilter<"Registration"> | string | null
   note?: Prisma.StringNullableFilter<"Registration"> | string | null
   source?: Prisma.StringNullableFilter<"Registration"> | string | null
   utm?: Prisma.JsonNullableFilter<"Registration">
   ipHash?: Prisma.StringNullableFilter<"Registration"> | string | null
   userAgent?: Prisma.StringNullableFilter<"Registration"> | string | null
   spamScore?: Prisma.IntFilter<"Registration"> | number
+  event?: Prisma.XOR<Prisma.EventNullableScalarRelationFilter, Prisma.EventWhereInput> | null
 }
 
 export type RegistrationOrderByWithRelationInput = {
@@ -313,12 +322,14 @@ export type RegistrationOrderByWithRelationInput = {
   college?: Prisma.SortOrderInput | Prisma.SortOrder
   city?: Prisma.SortOrderInput | Prisma.SortOrder
   selectedEvent?: Prisma.SortOrderInput | Prisma.SortOrder
+  eventId?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrderInput | Prisma.SortOrder
   utm?: Prisma.SortOrderInput | Prisma.SortOrder
   ipHash?: Prisma.SortOrderInput | Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   spamScore?: Prisma.SortOrder
+  event?: Prisma.EventOrderByWithRelationInput
 }
 
 export type RegistrationWhereUniqueInput = Prisma.AtLeast<{
@@ -335,12 +346,14 @@ export type RegistrationWhereUniqueInput = Prisma.AtLeast<{
   college?: Prisma.StringNullableFilter<"Registration"> | string | null
   city?: Prisma.StringNullableFilter<"Registration"> | string | null
   selectedEvent?: Prisma.StringNullableFilter<"Registration"> | string | null
+  eventId?: Prisma.StringNullableFilter<"Registration"> | string | null
   note?: Prisma.StringNullableFilter<"Registration"> | string | null
   source?: Prisma.StringNullableFilter<"Registration"> | string | null
   utm?: Prisma.JsonNullableFilter<"Registration">
   ipHash?: Prisma.StringNullableFilter<"Registration"> | string | null
   userAgent?: Prisma.StringNullableFilter<"Registration"> | string | null
   spamScore?: Prisma.IntFilter<"Registration"> | number
+  event?: Prisma.XOR<Prisma.EventNullableScalarRelationFilter, Prisma.EventWhereInput> | null
 }, "id">
 
 export type RegistrationOrderByWithAggregationInput = {
@@ -354,6 +367,7 @@ export type RegistrationOrderByWithAggregationInput = {
   college?: Prisma.SortOrderInput | Prisma.SortOrder
   city?: Prisma.SortOrderInput | Prisma.SortOrder
   selectedEvent?: Prisma.SortOrderInput | Prisma.SortOrder
+  eventId?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrderInput | Prisma.SortOrder
   utm?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -381,6 +395,7 @@ export type RegistrationScalarWhereWithAggregatesInput = {
   college?: Prisma.StringNullableWithAggregatesFilter<"Registration"> | string | null
   city?: Prisma.StringNullableWithAggregatesFilter<"Registration"> | string | null
   selectedEvent?: Prisma.StringNullableWithAggregatesFilter<"Registration"> | string | null
+  eventId?: Prisma.StringNullableWithAggregatesFilter<"Registration"> | string | null
   note?: Prisma.StringNullableWithAggregatesFilter<"Registration"> | string | null
   source?: Prisma.StringNullableWithAggregatesFilter<"Registration"> | string | null
   utm?: Prisma.JsonNullableWithAggregatesFilter<"Registration">
@@ -406,6 +421,7 @@ export type RegistrationCreateInput = {
   ipHash?: string | null
   userAgent?: string | null
   spamScore?: number
+  event?: Prisma.EventCreateNestedOneWithoutRegistrationsInput
 }
 
 export type RegistrationUncheckedCreateInput = {
@@ -419,6 +435,7 @@ export type RegistrationUncheckedCreateInput = {
   college?: string | null
   city?: string | null
   selectedEvent?: string | null
+  eventId?: string | null
   note?: string | null
   source?: string | null
   utm?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -444,6 +461,7 @@ export type RegistrationUpdateInput = {
   ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   spamScore?: Prisma.IntFieldUpdateOperationsInput | number
+  event?: Prisma.EventUpdateOneWithoutRegistrationsNestedInput
 }
 
 export type RegistrationUncheckedUpdateInput = {
@@ -457,6 +475,7 @@ export type RegistrationUncheckedUpdateInput = {
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedEvent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   utm?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -476,6 +495,7 @@ export type RegistrationCreateManyInput = {
   college?: string | null
   city?: string | null
   selectedEvent?: string | null
+  eventId?: string | null
   note?: string | null
   source?: string | null
   utm?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -514,6 +534,7 @@ export type RegistrationUncheckedUpdateManyInput = {
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   selectedEvent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   utm?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
@@ -533,6 +554,7 @@ export type RegistrationCountOrderByAggregateInput = {
   college?: Prisma.SortOrder
   city?: Prisma.SortOrder
   selectedEvent?: Prisma.SortOrder
+  eventId?: Prisma.SortOrder
   note?: Prisma.SortOrder
   source?: Prisma.SortOrder
   utm?: Prisma.SortOrder
@@ -556,6 +578,7 @@ export type RegistrationMaxOrderByAggregateInput = {
   college?: Prisma.SortOrder
   city?: Prisma.SortOrder
   selectedEvent?: Prisma.SortOrder
+  eventId?: Prisma.SortOrder
   note?: Prisma.SortOrder
   source?: Prisma.SortOrder
   ipHash?: Prisma.SortOrder
@@ -574,6 +597,7 @@ export type RegistrationMinOrderByAggregateInput = {
   college?: Prisma.SortOrder
   city?: Prisma.SortOrder
   selectedEvent?: Prisma.SortOrder
+  eventId?: Prisma.SortOrder
   note?: Prisma.SortOrder
   source?: Prisma.SortOrder
   ipHash?: Prisma.SortOrder
@@ -583,6 +607,221 @@ export type RegistrationMinOrderByAggregateInput = {
 
 export type RegistrationSumOrderByAggregateInput = {
   spamScore?: Prisma.SortOrder
+}
+
+export type RegistrationListRelationFilter = {
+  every?: Prisma.RegistrationWhereInput
+  some?: Prisma.RegistrationWhereInput
+  none?: Prisma.RegistrationWhereInput
+}
+
+export type RegistrationOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type RegistrationCreateNestedManyWithoutEventInput = {
+  create?: Prisma.XOR<Prisma.RegistrationCreateWithoutEventInput, Prisma.RegistrationUncheckedCreateWithoutEventInput> | Prisma.RegistrationCreateWithoutEventInput[] | Prisma.RegistrationUncheckedCreateWithoutEventInput[]
+  connectOrCreate?: Prisma.RegistrationCreateOrConnectWithoutEventInput | Prisma.RegistrationCreateOrConnectWithoutEventInput[]
+  createMany?: Prisma.RegistrationCreateManyEventInputEnvelope
+  connect?: Prisma.RegistrationWhereUniqueInput | Prisma.RegistrationWhereUniqueInput[]
+}
+
+export type RegistrationUncheckedCreateNestedManyWithoutEventInput = {
+  create?: Prisma.XOR<Prisma.RegistrationCreateWithoutEventInput, Prisma.RegistrationUncheckedCreateWithoutEventInput> | Prisma.RegistrationCreateWithoutEventInput[] | Prisma.RegistrationUncheckedCreateWithoutEventInput[]
+  connectOrCreate?: Prisma.RegistrationCreateOrConnectWithoutEventInput | Prisma.RegistrationCreateOrConnectWithoutEventInput[]
+  createMany?: Prisma.RegistrationCreateManyEventInputEnvelope
+  connect?: Prisma.RegistrationWhereUniqueInput | Prisma.RegistrationWhereUniqueInput[]
+}
+
+export type RegistrationUpdateManyWithoutEventNestedInput = {
+  create?: Prisma.XOR<Prisma.RegistrationCreateWithoutEventInput, Prisma.RegistrationUncheckedCreateWithoutEventInput> | Prisma.RegistrationCreateWithoutEventInput[] | Prisma.RegistrationUncheckedCreateWithoutEventInput[]
+  connectOrCreate?: Prisma.RegistrationCreateOrConnectWithoutEventInput | Prisma.RegistrationCreateOrConnectWithoutEventInput[]
+  upsert?: Prisma.RegistrationUpsertWithWhereUniqueWithoutEventInput | Prisma.RegistrationUpsertWithWhereUniqueWithoutEventInput[]
+  createMany?: Prisma.RegistrationCreateManyEventInputEnvelope
+  set?: Prisma.RegistrationWhereUniqueInput | Prisma.RegistrationWhereUniqueInput[]
+  disconnect?: Prisma.RegistrationWhereUniqueInput | Prisma.RegistrationWhereUniqueInput[]
+  delete?: Prisma.RegistrationWhereUniqueInput | Prisma.RegistrationWhereUniqueInput[]
+  connect?: Prisma.RegistrationWhereUniqueInput | Prisma.RegistrationWhereUniqueInput[]
+  update?: Prisma.RegistrationUpdateWithWhereUniqueWithoutEventInput | Prisma.RegistrationUpdateWithWhereUniqueWithoutEventInput[]
+  updateMany?: Prisma.RegistrationUpdateManyWithWhereWithoutEventInput | Prisma.RegistrationUpdateManyWithWhereWithoutEventInput[]
+  deleteMany?: Prisma.RegistrationScalarWhereInput | Prisma.RegistrationScalarWhereInput[]
+}
+
+export type RegistrationUncheckedUpdateManyWithoutEventNestedInput = {
+  create?: Prisma.XOR<Prisma.RegistrationCreateWithoutEventInput, Prisma.RegistrationUncheckedCreateWithoutEventInput> | Prisma.RegistrationCreateWithoutEventInput[] | Prisma.RegistrationUncheckedCreateWithoutEventInput[]
+  connectOrCreate?: Prisma.RegistrationCreateOrConnectWithoutEventInput | Prisma.RegistrationCreateOrConnectWithoutEventInput[]
+  upsert?: Prisma.RegistrationUpsertWithWhereUniqueWithoutEventInput | Prisma.RegistrationUpsertWithWhereUniqueWithoutEventInput[]
+  createMany?: Prisma.RegistrationCreateManyEventInputEnvelope
+  set?: Prisma.RegistrationWhereUniqueInput | Prisma.RegistrationWhereUniqueInput[]
+  disconnect?: Prisma.RegistrationWhereUniqueInput | Prisma.RegistrationWhereUniqueInput[]
+  delete?: Prisma.RegistrationWhereUniqueInput | Prisma.RegistrationWhereUniqueInput[]
+  connect?: Prisma.RegistrationWhereUniqueInput | Prisma.RegistrationWhereUniqueInput[]
+  update?: Prisma.RegistrationUpdateWithWhereUniqueWithoutEventInput | Prisma.RegistrationUpdateWithWhereUniqueWithoutEventInput[]
+  updateMany?: Prisma.RegistrationUpdateManyWithWhereWithoutEventInput | Prisma.RegistrationUpdateManyWithWhereWithoutEventInput[]
+  deleteMany?: Prisma.RegistrationScalarWhereInput | Prisma.RegistrationScalarWhereInput[]
+}
+
+export type RegistrationCreateWithoutEventInput = {
+  id?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  status?: $Enums.LeadStatus
+  name: string
+  email: string
+  phone: string
+  college?: string | null
+  city?: string | null
+  selectedEvent?: string | null
+  note?: string | null
+  source?: string | null
+  utm?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipHash?: string | null
+  userAgent?: string | null
+  spamScore?: number
+}
+
+export type RegistrationUncheckedCreateWithoutEventInput = {
+  id?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  status?: $Enums.LeadStatus
+  name: string
+  email: string
+  phone: string
+  college?: string | null
+  city?: string | null
+  selectedEvent?: string | null
+  note?: string | null
+  source?: string | null
+  utm?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipHash?: string | null
+  userAgent?: string | null
+  spamScore?: number
+}
+
+export type RegistrationCreateOrConnectWithoutEventInput = {
+  where: Prisma.RegistrationWhereUniqueInput
+  create: Prisma.XOR<Prisma.RegistrationCreateWithoutEventInput, Prisma.RegistrationUncheckedCreateWithoutEventInput>
+}
+
+export type RegistrationCreateManyEventInputEnvelope = {
+  data: Prisma.RegistrationCreateManyEventInput | Prisma.RegistrationCreateManyEventInput[]
+  skipDuplicates?: boolean
+}
+
+export type RegistrationUpsertWithWhereUniqueWithoutEventInput = {
+  where: Prisma.RegistrationWhereUniqueInput
+  update: Prisma.XOR<Prisma.RegistrationUpdateWithoutEventInput, Prisma.RegistrationUncheckedUpdateWithoutEventInput>
+  create: Prisma.XOR<Prisma.RegistrationCreateWithoutEventInput, Prisma.RegistrationUncheckedCreateWithoutEventInput>
+}
+
+export type RegistrationUpdateWithWhereUniqueWithoutEventInput = {
+  where: Prisma.RegistrationWhereUniqueInput
+  data: Prisma.XOR<Prisma.RegistrationUpdateWithoutEventInput, Prisma.RegistrationUncheckedUpdateWithoutEventInput>
+}
+
+export type RegistrationUpdateManyWithWhereWithoutEventInput = {
+  where: Prisma.RegistrationScalarWhereInput
+  data: Prisma.XOR<Prisma.RegistrationUpdateManyMutationInput, Prisma.RegistrationUncheckedUpdateManyWithoutEventInput>
+}
+
+export type RegistrationScalarWhereInput = {
+  AND?: Prisma.RegistrationScalarWhereInput | Prisma.RegistrationScalarWhereInput[]
+  OR?: Prisma.RegistrationScalarWhereInput[]
+  NOT?: Prisma.RegistrationScalarWhereInput | Prisma.RegistrationScalarWhereInput[]
+  id?: Prisma.StringFilter<"Registration"> | string
+  createdAt?: Prisma.DateTimeFilter<"Registration"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Registration"> | Date | string
+  status?: Prisma.EnumLeadStatusFilter<"Registration"> | $Enums.LeadStatus
+  name?: Prisma.StringFilter<"Registration"> | string
+  email?: Prisma.StringFilter<"Registration"> | string
+  phone?: Prisma.StringFilter<"Registration"> | string
+  college?: Prisma.StringNullableFilter<"Registration"> | string | null
+  city?: Prisma.StringNullableFilter<"Registration"> | string | null
+  selectedEvent?: Prisma.StringNullableFilter<"Registration"> | string | null
+  eventId?: Prisma.StringNullableFilter<"Registration"> | string | null
+  note?: Prisma.StringNullableFilter<"Registration"> | string | null
+  source?: Prisma.StringNullableFilter<"Registration"> | string | null
+  utm?: Prisma.JsonNullableFilter<"Registration">
+  ipHash?: Prisma.StringNullableFilter<"Registration"> | string | null
+  userAgent?: Prisma.StringNullableFilter<"Registration"> | string | null
+  spamScore?: Prisma.IntFilter<"Registration"> | number
+}
+
+export type RegistrationCreateManyEventInput = {
+  id?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  status?: $Enums.LeadStatus
+  name: string
+  email: string
+  phone: string
+  college?: string | null
+  city?: string | null
+  selectedEvent?: string | null
+  note?: string | null
+  source?: string | null
+  utm?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipHash?: string | null
+  userAgent?: string | null
+  spamScore?: number
+}
+
+export type RegistrationUpdateWithoutEventInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  selectedEvent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utm?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spamScore?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type RegistrationUncheckedUpdateWithoutEventInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  selectedEvent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utm?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spamScore?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type RegistrationUncheckedUpdateManyWithoutEventInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  selectedEvent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  source?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utm?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  spamScore?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -598,12 +837,14 @@ export type RegistrationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   college?: boolean
   city?: boolean
   selectedEvent?: boolean
+  eventId?: boolean
   note?: boolean
   source?: boolean
   utm?: boolean
   ipHash?: boolean
   userAgent?: boolean
   spamScore?: boolean
+  event?: boolean | Prisma.Registration$eventArgs<ExtArgs>
 }, ExtArgs["result"]["registration"]>
 
 export type RegistrationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -617,12 +858,14 @@ export type RegistrationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   college?: boolean
   city?: boolean
   selectedEvent?: boolean
+  eventId?: boolean
   note?: boolean
   source?: boolean
   utm?: boolean
   ipHash?: boolean
   userAgent?: boolean
   spamScore?: boolean
+  event?: boolean | Prisma.Registration$eventArgs<ExtArgs>
 }, ExtArgs["result"]["registration"]>
 
 export type RegistrationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -636,12 +879,14 @@ export type RegistrationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   college?: boolean
   city?: boolean
   selectedEvent?: boolean
+  eventId?: boolean
   note?: boolean
   source?: boolean
   utm?: boolean
   ipHash?: boolean
   userAgent?: boolean
   spamScore?: boolean
+  event?: boolean | Prisma.Registration$eventArgs<ExtArgs>
 }, ExtArgs["result"]["registration"]>
 
 export type RegistrationSelectScalar = {
@@ -655,6 +900,7 @@ export type RegistrationSelectScalar = {
   college?: boolean
   city?: boolean
   selectedEvent?: boolean
+  eventId?: boolean
   note?: boolean
   source?: boolean
   utm?: boolean
@@ -663,11 +909,22 @@ export type RegistrationSelectScalar = {
   spamScore?: boolean
 }
 
-export type RegistrationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "status" | "name" | "email" | "phone" | "college" | "city" | "selectedEvent" | "note" | "source" | "utm" | "ipHash" | "userAgent" | "spamScore", ExtArgs["result"]["registration"]>
+export type RegistrationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "status" | "name" | "email" | "phone" | "college" | "city" | "selectedEvent" | "eventId" | "note" | "source" | "utm" | "ipHash" | "userAgent" | "spamScore", ExtArgs["result"]["registration"]>
+export type RegistrationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  event?: boolean | Prisma.Registration$eventArgs<ExtArgs>
+}
+export type RegistrationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  event?: boolean | Prisma.Registration$eventArgs<ExtArgs>
+}
+export type RegistrationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  event?: boolean | Prisma.Registration$eventArgs<ExtArgs>
+}
 
 export type $RegistrationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Registration"
-  objects: {}
+  objects: {
+    event: Prisma.$EventPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     createdAt: Date
@@ -679,6 +936,7 @@ export type $RegistrationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     college: string | null
     city: string | null
     selectedEvent: string | null
+    eventId: string | null
     note: string | null
     source: string | null
     utm: runtime.JsonValue | null
@@ -1079,6 +1337,7 @@ readonly fields: RegistrationFieldRefs;
  */
 export interface Prisma__RegistrationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  event<T extends Prisma.Registration$eventArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Registration$eventArgs<ExtArgs>>): Prisma.Prisma__EventClient<runtime.Types.Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1118,6 +1377,7 @@ export interface RegistrationFieldRefs {
   readonly college: Prisma.FieldRef<"Registration", 'String'>
   readonly city: Prisma.FieldRef<"Registration", 'String'>
   readonly selectedEvent: Prisma.FieldRef<"Registration", 'String'>
+  readonly eventId: Prisma.FieldRef<"Registration", 'String'>
   readonly note: Prisma.FieldRef<"Registration", 'String'>
   readonly source: Prisma.FieldRef<"Registration", 'String'>
   readonly utm: Prisma.FieldRef<"Registration", 'Json'>
@@ -1141,6 +1401,10 @@ export type RegistrationFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.
    */
   omit?: Prisma.RegistrationOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegistrationInclude<ExtArgs> | null
+  /**
    * Filter, which Registration to fetch.
    */
   where: Prisma.RegistrationWhereUniqueInput
@@ -1159,6 +1423,10 @@ export type RegistrationFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Exte
    */
   omit?: Prisma.RegistrationOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegistrationInclude<ExtArgs> | null
+  /**
    * Filter, which Registration to fetch.
    */
   where: Prisma.RegistrationWhereUniqueInput
@@ -1176,6 +1444,10 @@ export type RegistrationFindFirstArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the Registration
    */
   omit?: Prisma.RegistrationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegistrationInclude<ExtArgs> | null
   /**
    * Filter, which Registration to fetch.
    */
@@ -1225,6 +1497,10 @@ export type RegistrationFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Exten
    */
   omit?: Prisma.RegistrationOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegistrationInclude<ExtArgs> | null
+  /**
    * Filter, which Registration to fetch.
    */
   where?: Prisma.RegistrationWhereInput
@@ -1272,6 +1548,10 @@ export type RegistrationFindManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the Registration
    */
   omit?: Prisma.RegistrationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegistrationInclude<ExtArgs> | null
   /**
    * Filter, which Registrations to fetch.
    */
@@ -1321,6 +1601,10 @@ export type RegistrationCreateArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   omit?: Prisma.RegistrationOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegistrationInclude<ExtArgs> | null
+  /**
    * The data needed to create a Registration.
    */
   data: Prisma.XOR<Prisma.RegistrationCreateInput, Prisma.RegistrationUncheckedCreateInput>
@@ -1354,6 +1638,10 @@ export type RegistrationCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    */
   data: Prisma.RegistrationCreateManyInput | Prisma.RegistrationCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegistrationIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1368,6 +1656,10 @@ export type RegistrationUpdateArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the Registration
    */
   omit?: Prisma.RegistrationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegistrationInclude<ExtArgs> | null
   /**
    * The data needed to update a Registration.
    */
@@ -1420,6 +1712,10 @@ export type RegistrationUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    * Limit how many Registrations to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegistrationIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1434,6 +1730,10 @@ export type RegistrationUpsertArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the Registration
    */
   omit?: Prisma.RegistrationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegistrationInclude<ExtArgs> | null
   /**
    * The filter to search for the Registration to update in case it exists.
    */
@@ -1461,6 +1761,10 @@ export type RegistrationDeleteArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   omit?: Prisma.RegistrationOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegistrationInclude<ExtArgs> | null
+  /**
    * Filter which Registration to delete.
    */
   where: Prisma.RegistrationWhereUniqueInput
@@ -1481,6 +1785,25 @@ export type RegistrationDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
+ * Registration.event
+ */
+export type Registration$eventArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Event
+   */
+  select?: Prisma.EventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Event
+   */
+  omit?: Prisma.EventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventInclude<ExtArgs> | null
+  where?: Prisma.EventWhereInput
+}
+
+/**
  * Registration without action
  */
 export type RegistrationDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1492,4 +1815,8 @@ export type RegistrationDefaultArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the Registration
    */
   omit?: Prisma.RegistrationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegistrationInclude<ExtArgs> | null
 }

@@ -392,7 +392,12 @@ export const ModelName = {
   PaymentTransaction: 'PaymentTransaction',
   MediaAsset: 'MediaAsset',
   SiteSetting: 'SiteSetting',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  Event: 'Event',
+  TicketType: 'TicketType',
+  TicketBooking: 'TicketBooking',
+  Attendee: 'Attendee',
+  OrganizerRegistration: 'OrganizerRegistration'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -408,7 +413,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "adminUser" | "inquiry" | "bookingLead" | "registration" | "paymentOrder" | "paymentTransaction" | "mediaAsset" | "siteSetting" | "auditLog"
+    modelProps: "adminUser" | "inquiry" | "bookingLead" | "registration" | "paymentOrder" | "paymentTransaction" | "mediaAsset" | "siteSetting" | "auditLog" | "event" | "ticketType" | "ticketBooking" | "attendee" | "organizerRegistration"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1078,6 +1083,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Event: {
+      payload: Prisma.$EventPayload<ExtArgs>
+      fields: Prisma.EventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventPayload>
+        }
+        findFirst: {
+          args: Prisma.EventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventPayload>
+        }
+        findMany: {
+          args: Prisma.EventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventPayload>[]
+        }
+        create: {
+          args: Prisma.EventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventPayload>
+        }
+        createMany: {
+          args: Prisma.EventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventPayload>[]
+        }
+        delete: {
+          args: Prisma.EventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventPayload>
+        }
+        update: {
+          args: Prisma.EventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventPayload>
+        }
+        deleteMany: {
+          args: Prisma.EventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventPayload>[]
+        }
+        upsert: {
+          args: Prisma.EventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EventPayload>
+        }
+        aggregate: {
+          args: Prisma.EventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEvent>
+        }
+        groupBy: {
+          args: Prisma.EventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EventCountAggregateOutputType> | number
+        }
+      }
+    }
+    TicketType: {
+      payload: Prisma.$TicketTypePayload<ExtArgs>
+      fields: Prisma.TicketTypeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TicketTypeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketTypePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TicketTypeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketTypePayload>
+        }
+        findFirst: {
+          args: Prisma.TicketTypeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketTypePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TicketTypeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketTypePayload>
+        }
+        findMany: {
+          args: Prisma.TicketTypeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketTypePayload>[]
+        }
+        create: {
+          args: Prisma.TicketTypeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketTypePayload>
+        }
+        createMany: {
+          args: Prisma.TicketTypeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TicketTypeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketTypePayload>[]
+        }
+        delete: {
+          args: Prisma.TicketTypeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketTypePayload>
+        }
+        update: {
+          args: Prisma.TicketTypeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketTypePayload>
+        }
+        deleteMany: {
+          args: Prisma.TicketTypeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TicketTypeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TicketTypeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketTypePayload>[]
+        }
+        upsert: {
+          args: Prisma.TicketTypeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketTypePayload>
+        }
+        aggregate: {
+          args: Prisma.TicketTypeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTicketType>
+        }
+        groupBy: {
+          args: Prisma.TicketTypeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TicketTypeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TicketTypeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TicketTypeCountAggregateOutputType> | number
+        }
+      }
+    }
+    TicketBooking: {
+      payload: Prisma.$TicketBookingPayload<ExtArgs>
+      fields: Prisma.TicketBookingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TicketBookingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketBookingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TicketBookingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketBookingPayload>
+        }
+        findFirst: {
+          args: Prisma.TicketBookingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketBookingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TicketBookingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketBookingPayload>
+        }
+        findMany: {
+          args: Prisma.TicketBookingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketBookingPayload>[]
+        }
+        create: {
+          args: Prisma.TicketBookingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketBookingPayload>
+        }
+        createMany: {
+          args: Prisma.TicketBookingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TicketBookingCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketBookingPayload>[]
+        }
+        delete: {
+          args: Prisma.TicketBookingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketBookingPayload>
+        }
+        update: {
+          args: Prisma.TicketBookingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketBookingPayload>
+        }
+        deleteMany: {
+          args: Prisma.TicketBookingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TicketBookingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TicketBookingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketBookingPayload>[]
+        }
+        upsert: {
+          args: Prisma.TicketBookingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TicketBookingPayload>
+        }
+        aggregate: {
+          args: Prisma.TicketBookingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTicketBooking>
+        }
+        groupBy: {
+          args: Prisma.TicketBookingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TicketBookingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TicketBookingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TicketBookingCountAggregateOutputType> | number
+        }
+      }
+    }
+    Attendee: {
+      payload: Prisma.$AttendeePayload<ExtArgs>
+      fields: Prisma.AttendeeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AttendeeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendeePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AttendeeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendeePayload>
+        }
+        findFirst: {
+          args: Prisma.AttendeeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendeePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AttendeeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendeePayload>
+        }
+        findMany: {
+          args: Prisma.AttendeeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendeePayload>[]
+        }
+        create: {
+          args: Prisma.AttendeeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendeePayload>
+        }
+        createMany: {
+          args: Prisma.AttendeeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AttendeeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendeePayload>[]
+        }
+        delete: {
+          args: Prisma.AttendeeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendeePayload>
+        }
+        update: {
+          args: Prisma.AttendeeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendeePayload>
+        }
+        deleteMany: {
+          args: Prisma.AttendeeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AttendeeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AttendeeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendeePayload>[]
+        }
+        upsert: {
+          args: Prisma.AttendeeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AttendeePayload>
+        }
+        aggregate: {
+          args: Prisma.AttendeeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAttendee>
+        }
+        groupBy: {
+          args: Prisma.AttendeeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AttendeeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AttendeeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AttendeeCountAggregateOutputType> | number
+        }
+      }
+    }
+    OrganizerRegistration: {
+      payload: Prisma.$OrganizerRegistrationPayload<ExtArgs>
+      fields: Prisma.OrganizerRegistrationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OrganizerRegistrationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizerRegistrationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OrganizerRegistrationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizerRegistrationPayload>
+        }
+        findFirst: {
+          args: Prisma.OrganizerRegistrationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizerRegistrationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OrganizerRegistrationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizerRegistrationPayload>
+        }
+        findMany: {
+          args: Prisma.OrganizerRegistrationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizerRegistrationPayload>[]
+        }
+        create: {
+          args: Prisma.OrganizerRegistrationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizerRegistrationPayload>
+        }
+        createMany: {
+          args: Prisma.OrganizerRegistrationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OrganizerRegistrationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizerRegistrationPayload>[]
+        }
+        delete: {
+          args: Prisma.OrganizerRegistrationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizerRegistrationPayload>
+        }
+        update: {
+          args: Prisma.OrganizerRegistrationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizerRegistrationPayload>
+        }
+        deleteMany: {
+          args: Prisma.OrganizerRegistrationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OrganizerRegistrationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OrganizerRegistrationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizerRegistrationPayload>[]
+        }
+        upsert: {
+          args: Prisma.OrganizerRegistrationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizerRegistrationPayload>
+        }
+        aggregate: {
+          args: Prisma.OrganizerRegistrationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOrganizerRegistration>
+        }
+        groupBy: {
+          args: Prisma.OrganizerRegistrationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrganizerRegistrationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OrganizerRegistrationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrganizerRegistrationCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1192,6 +1567,7 @@ export const RegistrationScalarFieldEnum = {
   college: 'college',
   city: 'city',
   selectedEvent: 'selectedEvent',
+  eventId: 'eventId',
   note: 'note',
   source: 'source',
   utm: 'utm',
@@ -1280,6 +1656,89 @@ export const AuditLogScalarFieldEnum = {
 } as const
 
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const EventScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  title: 'title',
+  slug: 'slug',
+  description: 'description',
+  date: 'date',
+  location: 'location',
+  coverImage: 'coverImage',
+  isActive: 'isActive'
+} as const
+
+export type EventScalarFieldEnum = (typeof EventScalarFieldEnum)[keyof typeof EventScalarFieldEnum]
+
+
+export const TicketTypeScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  eventId: 'eventId',
+  name: 'name',
+  description: 'description',
+  price: 'price',
+  capacity: 'capacity',
+  sold: 'sold'
+} as const
+
+export type TicketTypeScalarFieldEnum = (typeof TicketTypeScalarFieldEnum)[keyof typeof TicketTypeScalarFieldEnum]
+
+
+export const TicketBookingScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  eventId: 'eventId',
+  ticketTypeId: 'ticketTypeId',
+  userId: 'userId',
+  userName: 'userName',
+  email: 'email',
+  phone: 'phone',
+  college: 'college',
+  city: 'city',
+  quantity: 'quantity',
+  amount: 'amount',
+  bookingStatus: 'bookingStatus',
+  paymentStatus: 'paymentStatus',
+  bookingRefId: 'bookingRefId',
+  paymentOrderId: 'paymentOrderId'
+} as const
+
+export type TicketBookingScalarFieldEnum = (typeof TicketBookingScalarFieldEnum)[keyof typeof TicketBookingScalarFieldEnum]
+
+
+export const AttendeeScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  bookingId: 'bookingId',
+  name: 'name',
+  email: 'email',
+  phone: 'phone'
+} as const
+
+export type AttendeeScalarFieldEnum = (typeof AttendeeScalarFieldEnum)[keyof typeof AttendeeScalarFieldEnum]
+
+
+export const OrganizerRegistrationScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  name: 'name',
+  email: 'email',
+  phone: 'phone',
+  organization: 'organization',
+  city: 'city',
+  eventDetails: 'eventDetails',
+  status: 'status'
+} as const
+
+export type OrganizerRegistrationScalarFieldEnum = (typeof OrganizerRegistrationScalarFieldEnum)[keyof typeof OrganizerRegistrationScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1456,6 +1915,20 @@ export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'BookingStatus'
+ */
+export type EnumBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookingStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'BookingStatus[]'
+ */
+export type ListEnumBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookingStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -1572,6 +2045,11 @@ export type GlobalOmitConfig = {
   mediaAsset?: Prisma.MediaAssetOmit
   siteSetting?: Prisma.SiteSettingOmit
   auditLog?: Prisma.AuditLogOmit
+  event?: Prisma.EventOmit
+  ticketType?: Prisma.TicketTypeOmit
+  ticketBooking?: Prisma.TicketBookingOmit
+  attendee?: Prisma.AttendeeOmit
+  organizerRegistration?: Prisma.OrganizerRegistrationOmit
 }
 
 /* Types for Logging */

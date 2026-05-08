@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Orbitron, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
+import { CustomCursor } from "@/components/site/CustomCursor";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-geist-sans",
@@ -37,6 +38,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col dx-bg" suppressHydrationWarning>
+        <CustomCursor />
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

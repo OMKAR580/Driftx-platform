@@ -80,6 +80,7 @@ export function HeroCinematicMedia({
 
       <div className="absolute bottom-4 right-4 z-20 flex items-center gap-2">
         <button
+          suppressHydrationWarning
           className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-black/45 text-white/80 backdrop-blur transition hover:bg-black/60"
           onClick={() => {
             const video = videoRef.current;
@@ -96,6 +97,7 @@ export function HeroCinematicMedia({
         </button>
 
         <button
+          suppressHydrationWarning
           className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-black/45 text-white/80 backdrop-blur transition hover:bg-black/60"
           onClick={() => {
             const video = videoRef.current;

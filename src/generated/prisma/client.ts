@@ -86,3 +86,28 @@ export type SiteSetting = Prisma.SiteSettingModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model Event
+ * 
+ */
+export type Event = Prisma.EventModel
+/**
+ * Model TicketType
+ * 
+ */
+export type TicketType = Prisma.TicketTypeModel
+/**
+ * Model TicketBooking
+ * 
+ */
+export type TicketBooking = Prisma.TicketBookingModel
+/**
+ * Model Attendee
+ * 
+ */
+export type Attendee = Prisma.AttendeeModel
+/**
+ * Model OrganizerRegistration
+ * 
+ */
+export type OrganizerRegistration = Prisma.OrganizerRegistrationModel
