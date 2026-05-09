@@ -12,6 +12,8 @@ import { SponsorComparator } from "@/components/site/SponsorComparator";
 import { AmbientAudioToggle } from "@/components/site/AmbientAudioToggle";
 import { LeadForms } from "@/components/site/LeadForms";
 import { MediaGallery } from "@/components/site/MediaGallery";
+import { LiveEventSimulation } from "@/components/site/LiveEventSimulation";
+import { AmbientParticles } from "@/components/site/AmbientParticles";
 import {
   advantages,
   driftxStats,
@@ -70,6 +72,7 @@ export default function Home() {
       <section id="hero" className="relative overflow-hidden pt-24">
         <HeroCinematicMedia videoSrc={heroMedia.video} posterSrc={heroMedia.poster} />
         <div className="pointer-events-none absolute inset-0">
+          <AmbientParticles />
           <div className="dx-scanline top-28" />
           <div className="absolute -top-24 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[rgba(225,6,0,0.12)] blur-[70px] dx-drift" />
           <div className="absolute -bottom-40 right-[-140px] h-[520px] w-[520px] rounded-full bg-[rgba(122,5,5,0.10)] blur-[85px] dx-drift" />
@@ -156,6 +159,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* LIVE EVENT SIMULATION */}
+      <LiveEventSimulation />
 
       {/* ABOUT */}
       <section id="about" className="relative py-16 sm:py-24">
