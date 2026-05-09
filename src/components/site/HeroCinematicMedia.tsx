@@ -65,7 +65,7 @@ export function HeroCinematicMedia({
       />
 
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,6,10,0.5),rgba(5,6,10,0.82)_35%,rgba(5,6,10,0.92))]" />
-      <div className="absolute inset-0 [background:radial-gradient(65%_50%_at_65%_35%,rgba(65,230,255,0.12),transparent_62%),radial-gradient(50%_35%_at_25%_70%,rgba(255,59,107,0.08),transparent_64%)]" />
+      <div className="absolute inset-0 [background:radial-gradient(65%_50%_at_65%_35%,rgba(225,6,0,0.12),transparent_62%),radial-gradient(50%_35%_at_25%_70%,rgba(225,6,0,0.08),transparent_64%)]" />
 
       <div className="pointer-events-none absolute right-4 top-24 z-20 hidden rounded-2xl border border-white/12 bg-black/45 px-3 py-2 backdrop-blur sm:flex sm:items-center sm:gap-2">
         {telemetry.map((item) => (

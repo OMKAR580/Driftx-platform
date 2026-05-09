@@ -28,7 +28,7 @@ export function MediaGallery({ items }: { items: GalleryItem[] }) {
                 span,
               )}
             >
-              <div className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 [background:radial-gradient(80%_60%_at_50%_40%,rgba(65,230,255,0.14),transparent_65%)]" />
+              <div className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 [background:radial-gradient(80%_60%_at_50%_40%,rgba(225,6,0,0.14),transparent_65%)]" />
 
               <div className="relative aspect-[16/10] w-full">
                 <Image

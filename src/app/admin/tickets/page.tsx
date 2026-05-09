@@ -36,7 +36,7 @@ export default async function AdminTicketsPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[var(--stroke)] bg-[#0a0a0a] overflow-hidden">
+        <div className="rounded-2xl border border-[var(--stroke)] bg-[#0d0d0f] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-[var(--fg-1)]">
               <thead className="bg-[rgba(255,255,255,0.02)] border-b border-[var(--stroke)] text-white uppercase text-xs">
@@ -71,7 +71,7 @@ export default async function AdminTicketsPage() {
                       <td className="px-6 py-4">
                         <span className={`px-2 py-1 rounded text-xs font-bold ${
                           booking.paymentStatus === 'SUCCESS' ? 'bg-[#10b981]/20 text-[#10b981]' : 
-                          booking.paymentStatus === 'FAILED' ? 'bg-[#e60000]/20 text-[#e60000]' : 
+                          booking.paymentStatus === 'FAILED' ? 'bg-[#e10600]/20 text-[#e10600]' : 
                           'bg-yellow-500/20 text-yellow-500'
                         }`}>
                           {booking.paymentStatus}

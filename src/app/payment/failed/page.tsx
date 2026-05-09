@@ -9,12 +9,12 @@ export default async function PaymentFailedPage({ searchParams }: { searchParams
   return (
     <div className="min-h-screen pt-32 pb-12 dx-bg flex items-center justify-center">
       <div className="max-w-md w-full px-6">
-        <div className="dx-hover-card rounded-2xl p-8 border border-[var(--stroke)] bg-[#0a0a0a] text-center shadow-2xl">
-          <div className="w-20 h-20 bg-[#e60000] bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
-            <XCircle className="w-10 h-10 text-[#e60000]" />
+        <div className="dx-hover-card rounded-2xl p-8 border border-[var(--stroke)] bg-[#0d0d0f] text-center shadow-2xl">
+          <div className="w-20 h-20 bg-[#e10600] bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+            <XCircle className="w-10 h-10 text-[#e10600]" />
           </div>
           
-          <h1 className="text-3xl font-bold mb-4 text-[#e60000]">Payment Failed</h1>
+          <h1 className="text-3xl font-bold mb-4 text-[#e10600]">Payment Failed</h1>
           <p className="text-[var(--fg-1)] mb-8">
             We could not process your payment. No money was deducted. Please try again.
           </p>
@@ -22,7 +22,7 @@ export default async function PaymentFailedPage({ searchParams }: { searchParams
           <div className="space-y-4">
             <Link 
               href="/events"
-              className="block w-full bg-[#e60000] hover:bg-[#cc0000] text-white font-bold py-4 rounded-xl transition-colors"
+              className="block w-full bg-[#e10600] hover:bg-[#c00500] text-white font-bold py-4 rounded-xl transition-colors"
             >
               Back to Events
             </Link>

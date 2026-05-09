@@ -82,12 +82,12 @@ export function LeadForms() {
 
       <div className="mt-5">
         {state?.ok ? (
-          <div aria-live="polite" className="rounded-2xl border border-[rgba(65,230,255,0.20)] bg-[rgba(65,230,255,0.06)] px-4 py-4 text-sm text-white/85">
+          <div aria-live="polite" className="rounded-2xl border border-[rgba(225,6,0,0.20)] bg-[rgba(225,6,0,0.06)] px-4 py-4 text-sm text-white/85">
             Locked. We’ve received your details. Our team will reach out shortly.
           </div>
         ) : null}
         {state && !state.ok ? (
-          <div aria-live="polite" className="mt-3 rounded-2xl border border-[rgba(255,59,107,0.22)] bg-[rgba(255,59,107,0.06)] px-4 py-4 text-sm text-[rgba(255,170,188,0.95)]">
+          <div aria-live="polite" className="mt-3 rounded-2xl border border-[rgba(225,6,0,0.40)] bg-[rgba(225,6,0,0.15)] px-4 py-4 text-sm text-[rgba(255,200,200,0.95)]">
             {state.error}
           </div>
         ) : null}

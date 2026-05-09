@@ -71,14 +71,14 @@ export default function Home() {
         <HeroCinematicMedia videoSrc={heroMedia.video} posterSrc={heroMedia.poster} />
         <div className="pointer-events-none absolute inset-0">
           <div className="dx-scanline top-28" />
-          <div className="absolute -top-24 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[rgba(230,0,0,0.12)] blur-[70px] dx-drift" />
-          <div className="absolute -bottom-40 right-[-140px] h-[520px] w-[520px] rounded-full bg-[rgba(140,0,0,0.10)] blur-[85px] dx-drift" />
+          <div className="absolute -top-24 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[rgba(225,6,0,0.12)] blur-[70px] dx-drift" />
+          <div className="absolute -bottom-40 right-[-140px] h-[520px] w-[520px] rounded-full bg-[rgba(122,5,5,0.10)] blur-[85px] dx-drift" />
         </div>
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-4 pb-16 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:pb-24">
           <div className="lg:col-span-6">
             <Reveal>
               <div className="inline-flex items-center gap-3 rounded-full border border-white/12 bg-white/[0.05] px-4 py-2 text-xs font-semibold tracking-[0.20em] text-white/70">
-                <span className="h-2 w-2 rounded-full bg-[rgba(230,0,0,0.95)] shadow-[0_0_22px_rgba(230,0,0,0.65)]" />
+                <span className="h-2 w-2 rounded-full bg-[rgba(225,6,0,0.95)] shadow-[0_0_22px_rgba(225,6,0,0.65)]" />
                 CINEMATIC MOTORSPORT • CAMPUS ACTIVATION • EVENT-TECH
               </div>
             </Reveal>
@@ -103,7 +103,7 @@ export default function Home() {
             <Reveal delay={0.15}>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <MagneticLink href="/events" className="rounded-full">
-                  <span className="dx-hover-card inline-flex h-14 items-center justify-center rounded-full bg-[#e60000] hover:bg-[#cc0000] px-6 text-[15px] font-bold tracking-[0.02em] text-white transition-colors shadow-[0_0_20px_rgba(230,0,0,0.3)] hover:shadow-[0_0_30px_rgba(230,0,0,0.5)]">
+                  <span className="dx-hover-card inline-flex h-14 items-center justify-center rounded-full bg-[#e10600] hover:bg-[#c00500] px-6 text-[15px] font-bold tracking-[0.02em] text-white transition-colors shadow-[0_0_20px_rgba(225,6,0,0.3)] hover:shadow-[0_0_30px_rgba(225,6,0,0.5)]">
                     View Events & Tickets
                   </span>
                 </MagneticLink>
@@ -130,7 +130,7 @@ export default function Home() {
           <div className="lg:col-span-6">
             <Reveal delay={0.12} y={26}>
               <div className="relative">
-                <div className="absolute -inset-6 -z-10 opacity-60 blur-2xl [background:radial-gradient(55%_45%_at_55%_35%,rgba(230,0,0,0.18),transparent_60%),radial-gradient(45%_40%_at_20%_80%,rgba(140,0,0,0.14),transparent_60%)]" />
+                <div className="absolute -inset-6 -z-10 opacity-60 blur-2xl [background:radial-gradient(55%_45%_at_55%_35%,rgba(225,6,0,0.18),transparent_60%),radial-gradient(45%_40%_at_20%_80%,rgba(122,5,5,0.14),transparent_60%)]" />
                 <HeroOrb3D />
 
                 <div className="mt-4 grid grid-cols-2 gap-3">
@@ -169,7 +169,7 @@ export default function Home() {
           <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12">
             <Reveal className="lg:col-span-7" variant="left">
               <div className="dx-hover-card relative overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.03]">
-                <div className="absolute inset-0 opacity-70 [background:radial-gradient(80%_55%_at_30%_20%,rgba(230,0,0,0.15),transparent_60%),radial-gradient(70%_45%_at_80%_70%,rgba(140,0,0,0.12),transparent_60%)]" />
+                <div className="absolute inset-0 opacity-70 [background:radial-gradient(80%_55%_at_30%_20%,rgba(225,6,0,0.15),transparent_60%),radial-gradient(70%_45%_at_80%_70%,rgba(122,5,5,0.12),transparent_60%)]" />
                 <div className="relative aspect-[16/10] w-full">
                   <Image
                     src={sectionMedia.about}
@@ -224,10 +224,10 @@ export default function Home() {
                     className={cn(
                       "pointer-events-none absolute -inset-10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100",
                       a.accent === "cyan"
-                        ? "[background:radial-gradient(45%_35%_at_30%_20%,rgba(230,0,0,0.16),transparent_60%)]"
+                        ? "[background:radial-gradient(45%_35%_at_30%_20%,rgba(225,6,0,0.16),transparent_60%)]"
                         : a.accent === "violet"
-                          ? "[background:radial-gradient(45%_35%_at_30%_20%,rgba(140,0,0,0.14),transparent_60%)]"
-                          : "[background:radial-gradient(45%_35%_at_30%_20%,rgba(200,0,0,0.12),transparent_60%)]",
+                          ? "[background:radial-gradient(45%_35%_at_30%_20%,rgba(122,5,5,0.14),transparent_60%)]"
+                          : "[background:radial-gradient(45%_35%_at_30%_20%,rgba(255,42,31,0.12),transparent_60%)]",
                     )}
                   />
                   <div className="relative">
@@ -262,7 +262,7 @@ export default function Home() {
             {processSteps.map((s, i) => (
               <Reveal key={s.k} delay={i * 0.04} variant={i % 2 ? "left" : "right"}>
                 <div className="dx-hover-card relative overflow-hidden rounded-[26px] border border-white/10 bg-white/[0.04] p-6">
-                  <div className="absolute inset-0 opacity-70 [background:radial-gradient(60%_45%_at_20%_20%,rgba(230,0,0,0.10),transparent_62%)]" />
+                  <div className="absolute inset-0 opacity-70 [background:radial-gradient(60%_45%_at_20%_20%,rgba(225,6,0,0.10),transparent_62%)]" />
                   <div className="relative flex items-start gap-4">
                     <div className="font-mono text-3xl text-white/55">{s.k}</div>
                     <div>
@@ -394,14 +394,14 @@ export default function Home() {
           <SectionHeading
             eyebrow="METRICS / IMPACT DASHBOARD"
             title="Make the impact visible."
-            body="A telemetry-style view of scale. (Replace these with your real numbers in `src/content/site.ts`.)"
+            body="A telemetry-style view of scale."
           />
 
           <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {driftxStats.map((s, i) => (
               <Reveal key={s.label} delay={i * 0.03}>
                 <div className="dx-hover-card dx-sweep relative overflow-hidden rounded-[26px] border border-white/10 bg-white/[0.04] p-6">
-                  <div className="absolute inset-0 opacity-70 [background:radial-gradient(60%_45%_at_20%_20%,rgba(230,0,0,0.12),transparent_62%)]" />
+                  <div className="absolute inset-0 opacity-70 [background:radial-gradient(60%_45%_at_20%_20%,rgba(225,6,0,0.12),transparent_62%)]" />
                   <div className="relative">
                     <div className="text-xs font-semibold tracking-[0.22em] text-white/55">
                       METRIC
@@ -440,9 +440,7 @@ export default function Home() {
                   DriftX Access Credential
                 </div>
                 <p className="mt-3 text-sm leading-6 text-white/65">
-                  Use this section to showcase your signature “product moment”—a pass,
-                  circuit identity card, or telemetry module. Swap in real visuals + copy
-                  once you finalize the package.
+                  Growing campus network. Built for scalable college events and partnership-ready activations.
                 </p>
                 <div className="mt-6 grid gap-3">
                   {[
@@ -477,7 +475,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="GALLERY / MEDIA PROOF"
             title="Where the brand proves itself."
-            body="Replace placeholders with your CEO media in `public/media/`. Keep it curated: scale, crowd energy, sponsor visibility, operational quality."
+            body="Media-ready event moments showcasing scale, crowd energy, and sponsor visibility."
           />
 
           <div className="mt-10">
@@ -506,23 +504,23 @@ export default function Home() {
                   <div className="dx-hover-card rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                     <div className="text-sm font-semibold text-white">WhatsApp CTA</div>
                     <div className="mt-1 text-sm text-white/65">
-                      Link this to your official number once ready.
+                      Connect directly with our ops team for instant queries.
                     </div>
                     <div className="mt-3">
                       <a
                         href="https://wa.me/910000000000"
                         target="_blank"
                         rel="noreferrer"
-                        className="text-sm font-semibold text-[rgba(65,230,255,0.95)] hover:underline"
+                        className="text-sm font-semibold text-[rgba(225,6,0,0.95)] hover:underline"
                       >
-                        Message DriftX (placeholder)
+                        Message DriftX Team
                       </a>
                     </div>
                   </div>
                   <div className="dx-hover-card rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                     <div className="text-sm font-semibold text-white">Email CTA</div>
                     <div className="mt-1 text-sm text-white/65">
-                      Replace with your official ops inbox.
+                      Reach out for detailed proposals and sponsor decks.
                     </div>
                     <div className="mt-3">
                       <a

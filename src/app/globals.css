@@ -2,19 +2,19 @@
 
 :root {
   /* DriftX premium cinematic palette - Motorsport Edition */
-  --bg-0: #020202; /* deep obsidian black */
-  --bg-1: #0a0a0a; /* soft carbon black */
-  --fg-0: #f8f9fa; /* crisp white */
-  --fg-1: #caced1; /* soft gray */
+  --bg-0: #050505; /* deep obsidian black */
+  --bg-1: #0d0d0f; /* dark graphite surface */
+  --fg-0: #f5f5f5; /* soft white */
+  --fg-1: #a3a3a3; /* muted gray */
 
-  --cyan: #333333; /* minimal gray fallback */
-  --coral: #e60000; /* premium red / crimson */
-  --violet: #8c0000; /* dark red glow */
+  --cyan: #141416; /* surface-2 */
+  --coral: #e10600; /* premium red / crimson */
+  --violet: #7a0505; /* dark red glow */
 
-  --card: rgba(255, 255, 255, 0.04);
-  --card-strong: rgba(255, 255, 255, 0.08);
+  --card: rgba(255, 255, 255, 0.03);
+  --card-strong: rgba(255, 255, 255, 0.06);
   --stroke: rgba(255, 255, 255, 0.08);
-  --stroke-strong: rgba(255, 255, 255, 0.15);
+  --stroke-strong: rgba(255, 255, 255, 0.10);
 
   --shadow: 0 20px 70px rgba(0, 0, 0, 0.7);
   --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.5);
@@ -40,7 +40,7 @@ body {
 }
 
 ::selection {
-  background: rgba(230, 0, 0, 0.25);
+  background: rgba(225, 6, 0, 0.35);
 }
 
 /* Cinematic layered background (subtle, premium) */
@@ -54,9 +54,9 @@ body {
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(1100px 600px at 20% 10%, rgba(230, 0, 0, 0.08), transparent 60%),
-    radial-gradient(900px 480px at 85% 15%, rgba(140, 0, 0, 0.10), transparent 62%),
-    radial-gradient(1000px 640px at 60% 90%, rgba(200, 0, 0, 0.05), transparent 65%),
+    radial-gradient(1100px 600px at 20% 10%, rgba(225, 6, 0, 0.06), transparent 60%),
+    radial-gradient(900px 480px at 85% 15%, rgba(122, 5, 5, 0.08), transparent 62%),
+    radial-gradient(1000px 640px at 60% 90%, rgba(225, 6, 0, 0.04), transparent 65%),
     linear-gradient(180deg, var(--bg-0), var(--bg-1));
 }
 .dx-bg::after {
@@ -108,8 +108,8 @@ body {
   background: linear-gradient(
     to bottom,
     transparent,
-    rgba(230, 0, 0, 0.08),
-    rgba(230, 0, 0, 0.03),
+    rgba(225, 6, 0, 0.06),
+    rgba(225, 6, 0, 0.02),
     transparent
   );
   mix-blend-mode: screen;
@@ -119,12 +119,12 @@ body {
 
 @keyframes dxTextGlowPulse {
   0%, 100% {
-    text-shadow: 0 0 0 rgba(230, 0, 0, 0);
+    text-shadow: 0 0 0 rgba(225, 6, 0, 0);
   }
   50% {
     text-shadow:
-      0 0 16px rgba(230, 0, 0, 0.35),
-      0 0 28px rgba(140, 0, 0, 0.20);
+      0 0 16px rgba(225, 6, 0, 0.35),
+      0 0 28px rgba(122, 5, 5, 0.20);
   }
 }
 
@@ -156,9 +156,9 @@ body {
   padding: 1px;
   background: linear-gradient(
     130deg,
-    rgba(255, 0, 0, 0.6),
-    rgba(140, 0, 0, 0.4) 45%,
-    rgba(200, 0, 0, 0.5)
+    rgba(225, 6, 0, 0.5),
+    rgba(122, 5, 5, 0.3) 45%,
+    rgba(255, 42, 31, 0.4)
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -174,17 +174,17 @@ body {
   opacity: 0;
   transition: opacity 220ms ease;
   background:
-    radial-gradient(45% 35% at 20% 18%, rgba(230, 0, 0, 0.15), transparent 70%),
-    radial-gradient(40% 30% at 80% 82%, rgba(140, 0, 0, 0.12), transparent 72%);
+    radial-gradient(45% 35% at 20% 18%, rgba(225, 6, 0, 0.12), transparent 70%),
+    radial-gradient(40% 30% at 80% 82%, rgba(122, 5, 5, 0.10), transparent 72%);
 }
 
 .dx-hover-card:hover {
   transform: translateY(-2px) scale(1.006);
-  border-color: rgba(255, 0, 0, 0.25);
+  border-color: rgba(225, 6, 0, 0.20);
   box-shadow:
     0 14px 40px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(230, 0, 0, 0.15) inset,
-    0 0 14px rgba(230, 0, 0, 0.15);
+    0 0 0 1px rgba(225, 6, 0, 0.15) inset,
+    0 0 14px rgba(225, 6, 0, 0.15);
 }
 
 .dx-hover-card:hover::before,
@@ -213,7 +213,7 @@ body {
   bottom: -0.24em;
   width: 100%;
   height: 1px;
-  background: linear-gradient(90deg, rgba(230, 0, 0, 0), rgba(230, 0, 0, 0.85), rgba(140, 0, 0, 0));
+  background: linear-gradient(90deg, rgba(225, 6, 0, 0), rgba(225, 6, 0, 0.85), rgba(122, 5, 5, 0));
   transform: scaleX(0.18);
   transform-origin: left;
   opacity: 0;
@@ -222,7 +222,7 @@ body {
 
 .dx-hover-text:hover {
   color: #ffffff;
-  text-shadow: 0 0 12px rgba(230, 0, 0, 0.35);
+  text-shadow: 0 0 12px rgba(225, 6, 0, 0.35);
 }
 
 .dx-hover-text:hover::after {
@@ -245,7 +245,7 @@ body {
   top: 0;
   bottom: 0;
   width: 38%;
-  background: linear-gradient(90deg, transparent, rgba(230, 0, 0, 0.12), transparent);
+  background: linear-gradient(90deg, transparent, rgba(225, 6, 0, 0.10), transparent);
   animation: dxAccentSweep 2.2s ease-out 1;
   animation-play-state: paused;
   pointer-events: none;

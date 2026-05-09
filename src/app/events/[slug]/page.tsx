@@ -41,7 +41,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={event.coverImage} alt={event.title} className="w-full h-auto object-cover max-h-[400px]" />
               ) : (
-                <div className="w-full h-64 bg-gradient-to-br from-[#1a0000] to-[#0a0a0a] flex items-center justify-center">
+                <div className="w-full h-64 bg-gradient-to-br from-[#1a0000] to-[#0d0d0f] flex items-center justify-center">
                    <span className="text-4xl font-bold opacity-30 tracking-widest">DRIFTX EVENT</span>
                 </div>
               )}
@@ -52,11 +52,11 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
               
               <div className="flex flex-wrap gap-6 mb-8 text-[var(--fg-1)]">
                 <div className="flex items-center gap-2">
-                  <Calendar className="w-5 h-5 text-[#e60000]" />
+                  <Calendar className="w-5 h-5 text-[#e10600]" />
                   <span className="text-lg">{new Date(event.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <MapPin className="w-5 h-5 text-[#e60000]" />
+                  <MapPin className="w-5 h-5 text-[#e10600]" />
                   <span className="text-lg">{event.location}</span>
                 </div>
               </div>
@@ -80,10 +80,10 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
               ) : (
                 <div className="space-y-4 mb-6">
                   {event.ticketTypes.map((ticket) => (
-                    <div key={ticket.id} className="p-4 rounded-xl border border-[var(--stroke)] bg-[rgba(0,0,0,0.2)] hover:border-[#e60000] transition-colors cursor-pointer group">
+                    <div key={ticket.id} className="p-4 rounded-xl border border-[var(--stroke)] bg-[rgba(0,0,0,0.2)] hover:border-[#e10600] transition-colors cursor-pointer group">
                       <div className="flex justify-between items-start mb-2">
                         <div>
-                          <h4 className="font-bold text-lg group-hover:text-[#e60000] transition-colors">{ticket.name}</h4>
+                          <h4 className="font-bold text-lg group-hover:text-[#e10600] transition-colors">{ticket.name}</h4>
                           <p className="text-sm text-[var(--fg-1)]">{ticket.description}</p>
                         </div>
                         <div className="text-xl font-bold">₹{ticket.price / 100}</div>
@@ -95,7 +95,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                         </div>
                         
                         {(ticket.capacity === 0 || ticket.capacity - ticket.sold > 0) && (
-                           <div className="w-6 h-6 rounded-full border border-[var(--stroke)] flex items-center justify-center group-hover:border-[#e60000] group-hover:bg-[#e60000]">
+                           <div className="w-6 h-6 rounded-full border border-[var(--stroke)] flex items-center justify-center group-hover:border-[#e10600] group-hover:bg-[#e10600]">
                              <Check className="w-4 h-4 text-white opacity-0 group-hover:opacity-100" />
                            </div>
                         )}
@@ -108,7 +108,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
               {event.ticketTypes.length > 0 && (
                 <Link 
                   href={`/checkout/${event.id}`}
-                  className="w-full block text-center bg-[#e60000] hover:bg-[#cc0000] text-white font-bold py-4 rounded-xl transition-colors shadow-[0_0_20px_rgba(230,0,0,0.3)] hover:shadow-[0_0_30px_rgba(230,0,0,0.5)]"
+                  className="w-full block text-center bg-[#e10600] hover:bg-[#c00500] text-white font-bold py-4 rounded-xl transition-colors shadow-[0_0_20px_rgba(225,6,0,0.3)] hover:shadow-[0_0_30px_rgba(225,6,0,0.5)]"
                 >
                   Proceed to Checkout
                 </Link>
@@ -119,7 +119,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
             <div className="rounded-2xl p-6 border border-[var(--stroke)] bg-[var(--card)]">
                <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-full bg-[#1a0000] flex items-center justify-center flex-shrink-0">
-                    <Users className="w-6 h-6 text-[#e60000]" />
+                    <Users className="w-6 h-6 text-[#e10600]" />
                   </div>
                   <div>
                     <h4 className="font-bold text-lg">Organized by DriftX</h4>

@@ -21,7 +21,7 @@ export default async function EventsPage() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-12">
           <h1 className="text-4xl md:text-6xl font-bold mb-4 dx-glow-text tracking-tight">
-            UPCOMING <span className="text-[#e60000]">EVENTS</span>
+            UPCOMING <span className="text-[#e10600]">EVENTS</span>
           </h1>
           <p className="text-xl text-[var(--fg-1)] max-w-2xl">
             Join the ultimate motorsport experience. High-speed action, premium cars, and pure adrenaline.
@@ -49,7 +49,7 @@ export default async function EventsPage() {
                       <div className="absolute inset-0 bg-gradient-to-t from-[#020202] to-transparent"></div>
                     </div>
                   ) : (
-                    <div className="h-48 w-full bg-gradient-to-br from-[#1a0000] to-[#0a0a0a] flex items-center justify-center">
+                    <div className="h-48 w-full bg-gradient-to-br from-[#1a0000] to-[#0d0d0f] flex items-center justify-center">
                       <span className="text-3xl font-bold opacity-30 tracking-widest">DRIFTX</span>
                     </div>
                   )}
@@ -57,11 +57,11 @@ export default async function EventsPage() {
                   <div className="p-6 flex-1 flex flex-col">
                     <div className="flex items-center gap-4 text-sm text-[var(--fg-1)] mb-3">
                       <div className="flex items-center gap-1">
-                        <Calendar className="w-4 h-4 text-[#e60000]" />
+                        <Calendar className="w-4 h-4 text-[#e10600]" />
                         <span>{new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                       </div>
                       <div className="flex items-center gap-1">
-                        <MapPin className="w-4 h-4 text-[#e60000]" />
+                        <MapPin className="w-4 h-4 text-[#e10600]" />
                         <span>{event.location}</span>
                       </div>
                     </div>
@@ -71,13 +71,13 @@ export default async function EventsPage() {
                     <div className="mt-auto pt-6 flex items-center justify-between">
                       <div className="text-sm">
                         <span className="text-[var(--fg-1)]">Tickets from </span>
-                        <span className="font-bold text-[#e60000]">
+                        <span className="font-bold text-[#e10600]">
                           {event.ticketTypes.length > 0 
                             ? `₹${Math.min(...event.ticketTypes.map(t => t.price)) / 100}` 
                             : 'TBA'}
                         </span>
                       </div>
-                      <div className="flex items-center gap-2 text-sm font-semibold text-white group-hover:text-[#e60000] transition-colors">
+                      <div className="flex items-center gap-2 text-sm font-semibold text-white group-hover:text-[#e10600] transition-colors">
                         Book Now <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                       </div>
                     </div>

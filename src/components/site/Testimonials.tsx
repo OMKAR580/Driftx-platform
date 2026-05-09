@@ -27,7 +27,7 @@ export function Testimonials() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
           <Reveal>
-            <div className="text-xs font-semibold tracking-[0.22em] text-[#e60000] mb-3">PROOF OF EXECUTION</div>
+            <div className="text-xs font-semibold tracking-[0.22em] text-[#e10600] mb-3">PROOF OF EXECUTION</div>
             <h2 className="text-4xl font-mono text-white">What They Say</h2>
           </Reveal>
         </div>
@@ -35,18 +35,18 @@ export function Testimonials() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((t, idx) => (
             <Reveal key={idx} delay={idx * 0.1} variant="up">
-              <div className="dx-hover-card h-full rounded-[24px] border border-[var(--stroke)] bg-[#0a0a0a] p-8 flex flex-col relative group">
-                <Quote className="w-10 h-10 text-[#e60000] opacity-20 absolute top-6 right-6 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="dx-hover-card h-full rounded-[24px] border border-[var(--stroke)] bg-[#0d0d0f] p-8 flex flex-col relative group">
+                <Quote className="w-10 h-10 text-[#e10600] opacity-20 absolute top-6 right-6 group-hover:opacity-100 transition-opacity duration-500" />
                 <p className="text-[var(--fg-1)] leading-relaxed flex-1 italic text-lg mb-8">
                   "{t.quote}"
                 </p>
                 <div className="flex items-center gap-4 mt-auto">
-                  <div className="w-12 h-12 rounded-full bg-[rgba(230,0,0,0.2)] border border-[#e60000]/50 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-[rgba(225,6,0,0.2)] border border-[#e10600]/50 flex items-center justify-center">
                     <span className="font-bold text-white text-lg">{t.author.charAt(0)}</span>
                   </div>
                   <div>
                     <h4 className="text-white font-bold">{t.author}</h4>
-                    <p className="text-sm text-[#e60000] font-semibold">{t.role}</p>
+                    <p className="text-sm text-[#e10600] font-semibold">{t.role}</p>
                   </div>
                 </div>
               </div>

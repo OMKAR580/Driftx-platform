@@ -11,7 +11,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-white text-black hover:-translate-y-[1px] hover:shadow-[0_18px_60px_rgba(65,230,255,0.12)] focus-visible:ring-2 focus-visible:ring-[rgba(65,230,255,0.65)]",
+          "bg-white text-black hover:-translate-y-[1px] hover:shadow-[0_18px_60px_rgba(225,6,0,0.12)] focus-visible:ring-2 focus-visible:ring-[rgba(225,6,0,0.65)]",
         ghost:
           "border border-white/15 bg-white/[0.04] text-white hover:border-white/25 hover:bg-white/[0.06] focus-visible:ring-2 focus-visible:ring-white/35",
         danger:

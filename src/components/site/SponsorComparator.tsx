@@ -66,7 +66,7 @@ export function SponsorComparator() {
                 <td className="p-3 text-white">{r[0]}</td>
                 <td className="p-3">{r[1]}</td>
                 <td className="p-3">{r[2]}</td>
-                <td className="p-3 text-[rgba(65,230,255,0.95)]">{r[3]}</td>
+                <td className="p-3 text-[#e10600]">{r[3]}</td>
               </tr>
             ))}
           </tbody>

@@ -67,7 +67,7 @@ export default function CheckoutForm({ event, ticketTypes }: { event: any, ticke
           <h3 className="text-xl font-bold border-b border-[var(--stroke)] pb-4">Attendee Details</h3>
           
           {error && (
-            <div className="p-4 bg-[rgba(230,0,0,0.1)] border border-[#e60000] rounded-xl text-[#ff6b6b]">
+            <div className="p-4 bg-[rgba(225,6,0,0.1)] border border-[#e10600] rounded-xl text-[#ff6b6b]">
               {error}
             </div>
           )}
@@ -80,7 +80,7 @@ export default function CheckoutForm({ event, ticketTypes }: { event: any, ticke
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full bg-[rgba(0,0,0,0.3)] border border-[var(--stroke)] rounded-xl px-4 py-3 text-white focus:border-[#e60000] focus:outline-none transition-colors" 
+                className="w-full bg-[rgba(0,0,0,0.3)] border border-[var(--stroke)] rounded-xl px-4 py-3 text-white focus:border-[#e10600] focus:outline-none transition-colors" 
                 placeholder="John Doe" 
               />
             </div>
@@ -92,7 +92,7 @@ export default function CheckoutForm({ event, ticketTypes }: { event: any, ticke
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full bg-[rgba(0,0,0,0.3)] border border-[var(--stroke)] rounded-xl px-4 py-3 text-white focus:border-[#e60000] focus:outline-none transition-colors" 
+                className="w-full bg-[rgba(0,0,0,0.3)] border border-[var(--stroke)] rounded-xl px-4 py-3 text-white focus:border-[#e10600] focus:outline-none transition-colors" 
                 placeholder="john@example.com" 
               />
             </div>
@@ -103,7 +103,7 @@ export default function CheckoutForm({ event, ticketTypes }: { event: any, ticke
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                className="w-full bg-[rgba(0,0,0,0.3)] border border-[var(--stroke)] rounded-xl px-4 py-3 text-white focus:border-[#e60000] focus:outline-none transition-colors" 
+                className="w-full bg-[rgba(0,0,0,0.3)] border border-[var(--stroke)] rounded-xl px-4 py-3 text-white focus:border-[#e10600] focus:outline-none transition-colors" 
                 placeholder="+91 9876543210" 
               />
             </div>
@@ -113,7 +113,7 @@ export default function CheckoutForm({ event, ticketTypes }: { event: any, ticke
                 name="city"
                 value={formData.city}
                 onChange={handleChange}
-                className="w-full bg-[rgba(0,0,0,0.3)] border border-[var(--stroke)] rounded-xl px-4 py-3 text-white focus:border-[#e60000] focus:outline-none transition-colors" 
+                className="w-full bg-[rgba(0,0,0,0.3)] border border-[var(--stroke)] rounded-xl px-4 py-3 text-white focus:border-[#e10600] focus:outline-none transition-colors" 
                 placeholder="Mumbai" 
               />
             </div>
@@ -123,7 +123,7 @@ export default function CheckoutForm({ event, ticketTypes }: { event: any, ticke
                 name="college"
                 value={formData.college}
                 onChange={handleChange}
-                className="w-full bg-[rgba(0,0,0,0.3)] border border-[var(--stroke)] rounded-xl px-4 py-3 text-white focus:border-[#e60000] focus:outline-none transition-colors" 
+                className="w-full bg-[rgba(0,0,0,0.3)] border border-[var(--stroke)] rounded-xl px-4 py-3 text-white focus:border-[#e10600] focus:outline-none transition-colors" 
                 placeholder="University Name" 
               />
             </div>
@@ -138,10 +138,10 @@ export default function CheckoutForm({ event, ticketTypes }: { event: any, ticke
                 name="ticketTypeId"
                 value={formData.ticketTypeId}
                 onChange={handleChange}
-                className="w-full bg-[rgba(0,0,0,0.3)] border border-[var(--stroke)] rounded-xl px-4 py-3 text-white focus:border-[#e60000] focus:outline-none transition-colors appearance-none"
+                className="w-full bg-[rgba(0,0,0,0.3)] border border-[var(--stroke)] rounded-xl px-4 py-3 text-white focus:border-[#e10600] focus:outline-none transition-colors appearance-none"
               >
                 {ticketTypes.map(t => (
-                  <option key={t.id} value={t.id} className="bg-[#0a0a0a] text-white">
+                  <option key={t.id} value={t.id} className="bg-[#0d0d0f] text-white">
                     {t.name} - ₹{t.price / 100}
                   </option>
                 ))}
@@ -153,10 +153,10 @@ export default function CheckoutForm({ event, ticketTypes }: { event: any, ticke
                 name="quantity"
                 value={formData.quantity}
                 onChange={handleChange}
-                className="w-full bg-[rgba(0,0,0,0.3)] border border-[var(--stroke)] rounded-xl px-4 py-3 text-white focus:border-[#e60000] focus:outline-none transition-colors appearance-none"
+                className="w-full bg-[rgba(0,0,0,0.3)] border border-[var(--stroke)] rounded-xl px-4 py-3 text-white focus:border-[#e10600] focus:outline-none transition-colors appearance-none"
               >
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(num => (
-                  <option key={num} value={num} className="bg-[#0a0a0a] text-white">{num}</option>
+                  <option key={num} value={num} className="bg-[#0d0d0f] text-white">{num}</option>
                 ))}
               </select>
             </div>
@@ -165,7 +165,7 @@ export default function CheckoutForm({ event, ticketTypes }: { event: any, ticke
           <button 
             type="submit" 
             disabled={loading}
-            className="w-full bg-[#e60000] hover:bg-[#cc0000] text-white font-bold py-4 rounded-xl transition-colors shadow-[0_0_20px_rgba(230,0,0,0.3)] mt-8 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-[#e10600] hover:bg-[#c00500] text-white font-bold py-4 rounded-xl transition-colors shadow-[0_0_20px_rgba(225,6,0,0.3)] mt-8 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? 'Processing...' : `Pay ₹${totalAmount}`}
           </button>
@@ -174,7 +174,7 @@ export default function CheckoutForm({ event, ticketTypes }: { event: any, ticke
 
       {/* Order Summary */}
       <div>
-        <div className="rounded-2xl p-6 border border-[var(--stroke)] bg-[#0a0a0a] sticky top-24">
+        <div className="rounded-2xl p-6 border border-[var(--stroke)] bg-[#0d0d0f] sticky top-24">
           <h3 className="text-xl font-bold mb-6 border-b border-[var(--stroke)] pb-4">Order Summary</h3>
           
           <div className="space-y-4 mb-6">
@@ -190,7 +190,7 @@ export default function CheckoutForm({ event, ticketTypes }: { event: any, ticke
           
           <div className="border-t border-[var(--stroke)] pt-4 flex justify-between items-end">
             <span className="font-bold">Total</span>
-            <span className="text-3xl font-bold text-[#e60000]">₹{totalAmount}</span>
+            <span className="text-3xl font-bold text-[#e10600]">₹{totalAmount}</span>
           </div>
           
           <div className="mt-8 text-xs text-[var(--fg-1)] text-center leading-relaxed">

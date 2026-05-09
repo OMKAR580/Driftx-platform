@@ -75,7 +75,7 @@ export function Navbar() {
           className="group flex items-center gap-3 rounded-full px-3 py-2"
         >
           <div className="relative h-8 w-8 overflow-hidden rounded-full border border-white/12 bg-white/5">
-            <div className="absolute inset-0 opacity-80 [background:radial-gradient(60%_60%_at_30%_30%,rgba(230,0,0,0.45),transparent_55%),radial-gradient(60%_60%_at_70%_70%,rgba(140,0,0,0.25),transparent_60%)]" />
+            <div className="absolute inset-0 opacity-80 [background:radial-gradient(60%_60%_at_30%_30%,rgba(225,6,0,0.45),transparent_55%),radial-gradient(60%_60%_at_70%_70%,rgba(140,0,0,0.25),transparent_60%)]" />
           </div>
           <div className="leading-none">
             <div className="font-mono text-sm tracking-tight text-white">
@@ -111,7 +111,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/events"
-            className="hidden lg:inline-flex h-9 items-center justify-center rounded-md bg-[#e60000] px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[#cc0000] transition-colors"
+            className="hidden lg:inline-flex h-9 items-center justify-center rounded-md bg-[#e10600] px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[#c00500] transition-colors"
           >
             Events & Tickets
           </Link>
@@ -154,7 +154,7 @@ export function Navbar() {
               <Link
                 href="/events"
                 onClick={() => setOpen(false)}
-                className="dx-hover-card col-span-2 rounded-2xl bg-[#e60000] hover:bg-[#cc0000] px-4 py-3 text-left text-sm font-semibold text-white transition-colors"
+                className="dx-hover-card col-span-2 rounded-2xl bg-[#e10600] hover:bg-[#c00500] px-4 py-3 text-left text-sm font-semibold text-white transition-colors"
               >
                 Events & Tickets
               </Link>

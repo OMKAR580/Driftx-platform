@@ -50,9 +50,9 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
         </div>
 
         <div className="dx-hover-card rounded-2xl border border-[var(--stroke)] bg-[var(--card)] overflow-hidden">
-           <div className="bg-[#e60000] p-6 text-center text-white relative">
-              <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0a0a0a]"></div>
-              <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0a0a0a]"></div>
+           <div className="bg-[#e10600] p-6 text-center text-white relative">
+              <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0d0d0f]"></div>
+              <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0d0d0f]"></div>
               
               <div className="text-sm uppercase tracking-widest mb-1 opacity-80">Booking Reference</div>
               <div className="text-3xl font-bold tracking-wider">{booking.bookingRefId}</div>
@@ -61,7 +61,7 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
            <div className="p-8 space-y-6">
               <div className="flex items-start gap-4">
                  <div className="w-12 h-12 rounded-xl bg-[#1a0000] flex items-center justify-center flex-shrink-0">
-                    <Ticket className="w-6 h-6 text-[#e60000]" />
+                    <Ticket className="w-6 h-6 text-[#e10600]" />
                  </div>
                  <div>
                     <div className="text-sm text-[var(--fg-1)] mb-1">Ticket Details</div>
@@ -73,7 +73,7 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-[var(--stroke)] pt-6">
                  <div>
                     <div className="flex items-center gap-2 text-sm text-[var(--fg-1)] mb-1">
-                       <Calendar className="w-4 h-4 text-[#e60000]" />
+                       <Calendar className="w-4 h-4 text-[#e10600]" />
                        Date
                     </div>
                     <div className="font-semibold text-white">
@@ -82,7 +82,7 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
                  </div>
                  <div>
                     <div className="flex items-center gap-2 text-sm text-[var(--fg-1)] mb-1">
-                       <MapPin className="w-4 h-4 text-[#e60000]" />
+                       <MapPin className="w-4 h-4 text-[#e10600]" />
                        Location
                     </div>
                     <div className="font-semibold text-white">{booking.event.location}</div>

@@ -44,9 +44,9 @@ function PaymentSimulationContent() {
   return (
     <div className="min-h-screen pt-32 pb-12 dx-bg flex items-center justify-center">
       <div className="max-w-md w-full px-6">
-        <div className="dx-hover-card rounded-2xl p-8 border border-[var(--stroke)] bg-[#0a0a0a] text-center shadow-2xl">
-          <div className="w-16 h-16 bg-[#e60000] bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
-            <ShieldAlert className="w-8 h-8 text-[#e60000]" />
+        <div className="dx-hover-card rounded-2xl p-8 border border-[var(--stroke)] bg-[#0d0d0f] text-center shadow-2xl">
+          <div className="w-16 h-16 bg-[#e10600] bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
+            <ShieldAlert className="w-8 h-8 text-[#e10600]" />
           </div>
           
           <h1 className="text-2xl font-bold mb-2">Simulated Payment Gateway</h1>
@@ -67,7 +67,7 @@ function PaymentSimulationContent() {
             <button
               onClick={() => handlePayment('FAILED')}
               disabled={loading}
-              className="w-full bg-[#e60000] hover:bg-[#cc0000] text-white font-bold py-4 rounded-xl transition-colors"
+              className="w-full bg-[#e10600] hover:bg-[#c00500] text-white font-bold py-4 rounded-xl transition-colors"
             >
               Simulate Failed Payment
             </button>
