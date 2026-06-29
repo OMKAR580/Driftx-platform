@@ -1,6 +1,8 @@
 import { cookies } from "next/headers";
 import { getIronSession, type IronSession, type SessionOptions } from "iron-session";
 
+import { requiredEnv } from "@/lib/env";
+
 export type AdminSession = {
   adminId?: string;
   role?: "SUPERADMIN" | "ADMIN";
@@ -8,13 +10,12 @@ export type AdminSession = {
 
 const sessionOptions: SessionOptions = {
   cookieName: "dx_admin",
-  password:
-    process.env.SESSION_SECRET ??
-    "dev-only-change-me-dev-only-change-me-dev-only-change-me",
+  ttl: 60 * 60 * 8,
+  password: requiredEnv("SESSION_SECRET"),
   cookieOptions: {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: "strict",
     path: "/",
   },
 };

@@ -38,7 +38,7 @@ export function Tilt({
         transition: "transform 280ms ease",
       }}
     >
-      <div className="pointer-events-none absolute -inset-1 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100 [background:radial-gradient(45%_35%_at_30%_20%,rgba(225,6,0,0.12),transparent_62%)]" />
+      <div className="pointer-events-none absolute -inset-1 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100 [background:radial-gradient(45%_35%_at_30%_20%,rgba(var(--accent-rgb),0.12),transparent_62%)]" />
       {children}
     </div>
   );

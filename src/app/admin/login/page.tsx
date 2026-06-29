@@ -8,7 +8,7 @@ export default function AdminLoginPage() {
           <div className="text-xs font-semibold tracking-[0.22em] text-white/60">
             DRIFTX INDIA
           </div>
-          <h1 className="mt-2 font-mono text-2xl tracking-tight text-white">
+          <h1 className="mt-2 font-mono text-2xl tracking-normal text-white">
             Admin Access
           </h1>
           <p className="mt-2 text-sm leading-6 text-white/65">

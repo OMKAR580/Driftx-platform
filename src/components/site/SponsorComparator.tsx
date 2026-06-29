@@ -62,11 +62,11 @@ export function SponsorComparator() {
           </thead>
           <tbody>
             {mode.rows.map((r) => (
-              <tr key={r[0]} className="border-t border-white/10 text-white/80">
+              <tr key={r[0]} className="dx-glow-row border-t border-white/10 text-white/80">
                 <td className="p-3 text-white">{r[0]}</td>
                 <td className="p-3">{r[1]}</td>
                 <td className="p-3">{r[2]}</td>
-                <td className="p-3 text-[#e10600]">{r[3]}</td>
+                <td className="p-3 text-[var(--accent)]">{r[3]}</td>
               </tr>
             ))}
           </tbody>

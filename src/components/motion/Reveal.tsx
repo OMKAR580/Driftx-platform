@@ -4,8 +4,6 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import { cn } from "@/lib/cn";
-
 gsap.registerPlugin(ScrollTrigger);
 
 export function Reveal({
@@ -63,7 +61,7 @@ export function Reveal({
   }, [blur, delay, scale, variant, y]);
 
   return (
-    <div ref={ref} className={cn("will-change-transform", className)}>
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

@@ -48,6 +48,8 @@ export type TicketBookingMinAggregateOutputType = {
   phone: string | null
   college: string | null
   city: string | null
+  zoneId: string | null
+  zoneName: string | null
   quantity: number | null
   amount: number | null
   bookingStatus: $Enums.BookingStatus | null
@@ -68,6 +70,8 @@ export type TicketBookingMaxAggregateOutputType = {
   phone: string | null
   college: string | null
   city: string | null
+  zoneId: string | null
+  zoneName: string | null
   quantity: number | null
   amount: number | null
   bookingStatus: $Enums.BookingStatus | null
@@ -88,6 +92,8 @@ export type TicketBookingCountAggregateOutputType = {
   phone: number
   college: number
   city: number
+  zoneId: number
+  zoneName: number
   quantity: number
   amount: number
   bookingStatus: number
@@ -120,6 +126,8 @@ export type TicketBookingMinAggregateInputType = {
   phone?: true
   college?: true
   city?: true
+  zoneId?: true
+  zoneName?: true
   quantity?: true
   amount?: true
   bookingStatus?: true
@@ -140,6 +148,8 @@ export type TicketBookingMaxAggregateInputType = {
   phone?: true
   college?: true
   city?: true
+  zoneId?: true
+  zoneName?: true
   quantity?: true
   amount?: true
   bookingStatus?: true
@@ -160,6 +170,8 @@ export type TicketBookingCountAggregateInputType = {
   phone?: true
   college?: true
   city?: true
+  zoneId?: true
+  zoneName?: true
   quantity?: true
   amount?: true
   bookingStatus?: true
@@ -267,6 +279,8 @@ export type TicketBookingGroupByOutputType = {
   phone: string
   college: string | null
   city: string | null
+  zoneId: string
+  zoneName: string
   quantity: number
   amount: number
   bookingStatus: $Enums.BookingStatus
@@ -310,6 +324,8 @@ export type TicketBookingWhereInput = {
   phone?: Prisma.StringFilter<"TicketBooking"> | string
   college?: Prisma.StringNullableFilter<"TicketBooking"> | string | null
   city?: Prisma.StringNullableFilter<"TicketBooking"> | string | null
+  zoneId?: Prisma.StringFilter<"TicketBooking"> | string
+  zoneName?: Prisma.StringFilter<"TicketBooking"> | string
   quantity?: Prisma.IntFilter<"TicketBooking"> | number
   amount?: Prisma.IntFilter<"TicketBooking"> | number
   bookingStatus?: Prisma.EnumBookingStatusFilter<"TicketBooking"> | $Enums.BookingStatus
@@ -334,6 +350,8 @@ export type TicketBookingOrderByWithRelationInput = {
   phone?: Prisma.SortOrder
   college?: Prisma.SortOrderInput | Prisma.SortOrder
   city?: Prisma.SortOrderInput | Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
+  zoneName?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   bookingStatus?: Prisma.SortOrder
@@ -362,6 +380,8 @@ export type TicketBookingWhereUniqueInput = Prisma.AtLeast<{
   phone?: Prisma.StringFilter<"TicketBooking"> | string
   college?: Prisma.StringNullableFilter<"TicketBooking"> | string | null
   city?: Prisma.StringNullableFilter<"TicketBooking"> | string | null
+  zoneId?: Prisma.StringFilter<"TicketBooking"> | string
+  zoneName?: Prisma.StringFilter<"TicketBooking"> | string
   quantity?: Prisma.IntFilter<"TicketBooking"> | number
   amount?: Prisma.IntFilter<"TicketBooking"> | number
   bookingStatus?: Prisma.EnumBookingStatusFilter<"TicketBooking"> | $Enums.BookingStatus
@@ -385,6 +405,8 @@ export type TicketBookingOrderByWithAggregationInput = {
   phone?: Prisma.SortOrder
   college?: Prisma.SortOrderInput | Prisma.SortOrder
   city?: Prisma.SortOrderInput | Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
+  zoneName?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   bookingStatus?: Prisma.SortOrder
@@ -413,6 +435,8 @@ export type TicketBookingScalarWhereWithAggregatesInput = {
   phone?: Prisma.StringWithAggregatesFilter<"TicketBooking"> | string
   college?: Prisma.StringNullableWithAggregatesFilter<"TicketBooking"> | string | null
   city?: Prisma.StringNullableWithAggregatesFilter<"TicketBooking"> | string | null
+  zoneId?: Prisma.StringWithAggregatesFilter<"TicketBooking"> | string
+  zoneName?: Prisma.StringWithAggregatesFilter<"TicketBooking"> | string
   quantity?: Prisma.IntWithAggregatesFilter<"TicketBooking"> | number
   amount?: Prisma.IntWithAggregatesFilter<"TicketBooking"> | number
   bookingStatus?: Prisma.EnumBookingStatusWithAggregatesFilter<"TicketBooking"> | $Enums.BookingStatus
@@ -431,6 +455,8 @@ export type TicketBookingCreateInput = {
   phone: string
   college?: string | null
   city?: string | null
+  zoneId: string
+  zoneName: string
   quantity?: number
   amount: number
   bookingStatus?: $Enums.BookingStatus
@@ -454,6 +480,8 @@ export type TicketBookingUncheckedCreateInput = {
   phone: string
   college?: string | null
   city?: string | null
+  zoneId: string
+  zoneName: string
   quantity?: number
   amount: number
   bookingStatus?: $Enums.BookingStatus
@@ -473,6 +501,8 @@ export type TicketBookingUpdateInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -496,6 +526,8 @@ export type TicketBookingUncheckedUpdateInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -517,6 +549,8 @@ export type TicketBookingCreateManyInput = {
   phone: string
   college?: string | null
   city?: string | null
+  zoneId: string
+  zoneName: string
   quantity?: number
   amount: number
   bookingStatus?: $Enums.BookingStatus
@@ -535,6 +569,8 @@ export type TicketBookingUpdateManyMutationInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -554,6 +590,8 @@ export type TicketBookingUncheckedUpdateManyInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -584,6 +622,8 @@ export type TicketBookingCountOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   college?: Prisma.SortOrder
   city?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
+  zoneName?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   bookingStatus?: Prisma.SortOrder
@@ -609,6 +649,8 @@ export type TicketBookingMaxOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   college?: Prisma.SortOrder
   city?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
+  zoneName?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   bookingStatus?: Prisma.SortOrder
@@ -629,6 +671,8 @@ export type TicketBookingMinOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   college?: Prisma.SortOrder
   city?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
+  zoneName?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   bookingStatus?: Prisma.SortOrder
@@ -801,6 +845,8 @@ export type TicketBookingCreateWithoutPaymentOrderInput = {
   phone: string
   college?: string | null
   city?: string | null
+  zoneId: string
+  zoneName: string
   quantity?: number
   amount: number
   bookingStatus?: $Enums.BookingStatus
@@ -823,6 +869,8 @@ export type TicketBookingUncheckedCreateWithoutPaymentOrderInput = {
   phone: string
   college?: string | null
   city?: string | null
+  zoneId: string
+  zoneName: string
   quantity?: number
   amount: number
   bookingStatus?: $Enums.BookingStatus
@@ -872,6 +920,8 @@ export type TicketBookingScalarWhereInput = {
   phone?: Prisma.StringFilter<"TicketBooking"> | string
   college?: Prisma.StringNullableFilter<"TicketBooking"> | string | null
   city?: Prisma.StringNullableFilter<"TicketBooking"> | string | null
+  zoneId?: Prisma.StringFilter<"TicketBooking"> | string
+  zoneName?: Prisma.StringFilter<"TicketBooking"> | string
   quantity?: Prisma.IntFilter<"TicketBooking"> | number
   amount?: Prisma.IntFilter<"TicketBooking"> | number
   bookingStatus?: Prisma.EnumBookingStatusFilter<"TicketBooking"> | $Enums.BookingStatus
@@ -890,6 +940,8 @@ export type TicketBookingCreateWithoutEventInput = {
   phone: string
   college?: string | null
   city?: string | null
+  zoneId: string
+  zoneName: string
   quantity?: number
   amount: number
   bookingStatus?: $Enums.BookingStatus
@@ -911,6 +963,8 @@ export type TicketBookingUncheckedCreateWithoutEventInput = {
   phone: string
   college?: string | null
   city?: string | null
+  zoneId: string
+  zoneName: string
   quantity?: number
   amount: number
   bookingStatus?: $Enums.BookingStatus
@@ -956,6 +1010,8 @@ export type TicketBookingCreateWithoutTicketTypeInput = {
   phone: string
   college?: string | null
   city?: string | null
+  zoneId: string
+  zoneName: string
   quantity?: number
   amount: number
   bookingStatus?: $Enums.BookingStatus
@@ -977,6 +1033,8 @@ export type TicketBookingUncheckedCreateWithoutTicketTypeInput = {
   phone: string
   college?: string | null
   city?: string | null
+  zoneId: string
+  zoneName: string
   quantity?: number
   amount: number
   bookingStatus?: $Enums.BookingStatus
@@ -1022,6 +1080,8 @@ export type TicketBookingCreateWithoutAttendeesInput = {
   phone: string
   college?: string | null
   city?: string | null
+  zoneId: string
+  zoneName: string
   quantity?: number
   amount: number
   bookingStatus?: $Enums.BookingStatus
@@ -1044,6 +1104,8 @@ export type TicketBookingUncheckedCreateWithoutAttendeesInput = {
   phone: string
   college?: string | null
   city?: string | null
+  zoneId: string
+  zoneName: string
   quantity?: number
   amount: number
   bookingStatus?: $Enums.BookingStatus
@@ -1078,6 +1140,8 @@ export type TicketBookingUpdateWithoutAttendeesInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1100,6 +1164,8 @@ export type TicketBookingUncheckedUpdateWithoutAttendeesInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1120,6 +1186,8 @@ export type TicketBookingCreateManyPaymentOrderInput = {
   phone: string
   college?: string | null
   city?: string | null
+  zoneId: string
+  zoneName: string
   quantity?: number
   amount: number
   bookingStatus?: $Enums.BookingStatus
@@ -1137,6 +1205,8 @@ export type TicketBookingUpdateWithoutPaymentOrderInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1159,6 +1229,8 @@ export type TicketBookingUncheckedUpdateWithoutPaymentOrderInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1179,6 +1251,8 @@ export type TicketBookingUncheckedUpdateManyWithoutPaymentOrderInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1197,6 +1271,8 @@ export type TicketBookingCreateManyEventInput = {
   phone: string
   college?: string | null
   city?: string | null
+  zoneId: string
+  zoneName: string
   quantity?: number
   amount: number
   bookingStatus?: $Enums.BookingStatus
@@ -1215,6 +1291,8 @@ export type TicketBookingUpdateWithoutEventInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1236,6 +1314,8 @@ export type TicketBookingUncheckedUpdateWithoutEventInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1256,6 +1336,8 @@ export type TicketBookingUncheckedUpdateManyWithoutEventInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1275,6 +1357,8 @@ export type TicketBookingCreateManyTicketTypeInput = {
   phone: string
   college?: string | null
   city?: string | null
+  zoneId: string
+  zoneName: string
   quantity?: number
   amount: number
   bookingStatus?: $Enums.BookingStatus
@@ -1293,6 +1377,8 @@ export type TicketBookingUpdateWithoutTicketTypeInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1314,6 +1400,8 @@ export type TicketBookingUncheckedUpdateWithoutTicketTypeInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1334,6 +1422,8 @@ export type TicketBookingUncheckedUpdateManyWithoutTicketTypeInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   college?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneName?: Prisma.StringFieldUpdateOperationsInput | string
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
@@ -1385,6 +1475,8 @@ export type TicketBookingSelect<ExtArgs extends runtime.Types.Extensions.Interna
   phone?: boolean
   college?: boolean
   city?: boolean
+  zoneId?: boolean
+  zoneName?: boolean
   quantity?: boolean
   amount?: boolean
   bookingStatus?: boolean
@@ -1410,6 +1502,8 @@ export type TicketBookingSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   phone?: boolean
   college?: boolean
   city?: boolean
+  zoneId?: boolean
+  zoneName?: boolean
   quantity?: boolean
   amount?: boolean
   bookingStatus?: boolean
@@ -1433,6 +1527,8 @@ export type TicketBookingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   phone?: boolean
   college?: boolean
   city?: boolean
+  zoneId?: boolean
+  zoneName?: boolean
   quantity?: boolean
   amount?: boolean
   bookingStatus?: boolean
@@ -1456,6 +1552,8 @@ export type TicketBookingSelectScalar = {
   phone?: boolean
   college?: boolean
   city?: boolean
+  zoneId?: boolean
+  zoneName?: boolean
   quantity?: boolean
   amount?: boolean
   bookingStatus?: boolean
@@ -1464,7 +1562,7 @@ export type TicketBookingSelectScalar = {
   paymentOrderId?: boolean
 }
 
-export type TicketBookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "eventId" | "ticketTypeId" | "userId" | "userName" | "email" | "phone" | "college" | "city" | "quantity" | "amount" | "bookingStatus" | "paymentStatus" | "bookingRefId" | "paymentOrderId", ExtArgs["result"]["ticketBooking"]>
+export type TicketBookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "eventId" | "ticketTypeId" | "userId" | "userName" | "email" | "phone" | "college" | "city" | "zoneId" | "zoneName" | "quantity" | "amount" | "bookingStatus" | "paymentStatus" | "bookingRefId" | "paymentOrderId", ExtArgs["result"]["ticketBooking"]>
 export type TicketBookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
   ticketType?: boolean | Prisma.TicketTypeDefaultArgs<ExtArgs>
@@ -1503,6 +1601,8 @@ export type $TicketBookingPayload<ExtArgs extends runtime.Types.Extensions.Inter
     phone: string
     college: string | null
     city: string | null
+    zoneId: string
+    zoneName: string
     quantity: number
     amount: number
     bookingStatus: $Enums.BookingStatus
@@ -1947,6 +2047,8 @@ export interface TicketBookingFieldRefs {
   readonly phone: Prisma.FieldRef<"TicketBooking", 'String'>
   readonly college: Prisma.FieldRef<"TicketBooking", 'String'>
   readonly city: Prisma.FieldRef<"TicketBooking", 'String'>
+  readonly zoneId: Prisma.FieldRef<"TicketBooking", 'String'>
+  readonly zoneName: Prisma.FieldRef<"TicketBooking", 'String'>
   readonly quantity: Prisma.FieldRef<"TicketBooking", 'Int'>
   readonly amount: Prisma.FieldRef<"TicketBooking", 'Int'>
   readonly bookingStatus: Prisma.FieldRef<"TicketBooking", 'BookingStatus'>

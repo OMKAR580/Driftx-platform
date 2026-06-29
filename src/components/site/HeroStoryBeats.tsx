@@ -35,7 +35,7 @@ export function HeroStoryBeats() {
   return (
     <div className="mt-6 max-w-md rounded-2xl border border-white/12 bg-black/35 p-4 backdrop-blur">
       <div className="text-[11px] font-semibold tracking-[0.22em] text-white/55">STORY BEAT</div>
-      <div className="mt-2 font-mono text-sm text-[#e10600]">{beats[index].title}</div>
+      <div className="mt-2 font-mono text-sm text-[var(--accent)]">{beats[index].title}</div>
       <div className="mt-1 text-sm leading-6 text-white/75">{beats[index].body}</div>
     </div>
   );

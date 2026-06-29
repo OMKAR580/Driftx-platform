@@ -1,5 +1,4 @@
 import { prisma } from "@/server/db";
-import { cookies } from "next/headers";
 
 import { requireAdmin } from "@/server/auth/requireAdmin";
 import { updateBookingStatusAction } from "@/server/actions/admin";
@@ -20,7 +19,7 @@ export default async function AdminBookingsPage() {
   return (
     <div>
       <div className="mb-5">
-        <h1 className="font-mono text-2xl tracking-tight text-white">Bookings</h1>
+        <h1 className="font-mono text-2xl tracking-normal text-white">Bookings</h1>
         <p className="mt-2 text-sm text-white/65">
           Event booking leads. Treat these like high-intent opportunities.
         </p>
@@ -55,12 +54,12 @@ export default async function AdminBookingsPage() {
                 <td className="p-3">
                   <div className="text-white/80">{it.city}</div>
                   <div className="text-white/55">
-                    {it.expectedAudience ? Intl.NumberFormat("en-IN").format(it.expectedAudience) : "—"}
+                    {it.expectedAudience ? Intl.NumberFormat("en-IN").format(it.expectedAudience) : "-"}
                   </div>
                 </td>
                 <td className="p-3">
                   <div className="max-w-[420px] whitespace-pre-wrap text-white/70">
-                    {it.notes ?? "—"}
+                    {it.notes ?? "-"}
                   </div>
                   {it.approximateBudget ? (
                     <div className="mt-2 text-xs text-white/55">

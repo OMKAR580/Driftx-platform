@@ -1,7 +1,4 @@
-"use client";
-
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { HeroKartScene } from "@/components/three/HeroKartScene";
 
 export function HeroCinematicMedia({
   videoSrc,
@@ -10,107 +7,30 @@ export function HeroCinematicMedia({
   videoSrc: string;
   posterSrc: string;
 }) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [muted, setMuted] = useState(true);
-  const [playing, setPlaying] = useState(true);
-  const [inView, setInView] = useState(true);
-
-  const telemetry = useMemo(
-    () => [
-      { k: "SCENE", v: "LIVE" },
-      { k: "MODE", v: "CINEMATIC" },
-      { k: "SYNC", v: "LOCKED" },
-    ],
-    [],
-  );
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        const active = entries.some((e) => e.isIntersecting);
-        setInView(active);
-      },
-      { threshold: 0.18 },
-    );
-    io.observe(video);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (inView) {
-      void video.play().catch(() => null);
-    } else {
-      video.pause();
-    }
-  }, [inView]);
-
   return (
-    <div className="absolute inset-0">
+    <div className="absolute inset-0 overflow-hidden bg-[#020807]">
       <video
-        ref={videoRef}
-        className="h-full w-full object-cover opacity-30"
-        src={videoSrc}
-        poster={posterSrc}
+        className="absolute inset-0 h-full w-full scale-105 object-cover object-[52%_50%] opacity-[0.72] brightness-[0.58] contrast-[1.18] saturate-[1.08] sm:object-[58%_50%] lg:object-[64%_50%]"
         autoPlay
-        muted={muted}
+        muted
         loop
         playsInline
-        preload="none"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-      />
+        preload="metadata"
+        poster={posterSrc}
+        aria-hidden="true"
+      >
+        <source src={videoSrc} type="video/mp4" />
+      </video>
 
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,6,10,0.5),rgba(5,6,10,0.82)_35%,rgba(5,6,10,0.92))]" />
-      <div className="absolute inset-0 [background:radial-gradient(65%_50%_at_65%_35%,rgba(225,6,0,0.12),transparent_62%),radial-gradient(50%_35%_at_25%_70%,rgba(225,6,0,0.08),transparent_64%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,#020807_0%,rgba(2,8,7,0.96)_24%,rgba(2,8,7,0.74)_50%,rgba(2,8,7,0.32)_78%,rgba(2,8,7,0.66)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,8,7,0.68),rgba(2,8,7,0.24)_30%,rgba(2,8,7,0.86)_100%)]" />
+      <div className="absolute inset-0 [background:radial-gradient(50%_38%_at_74%_28%,rgba(var(--accent-rgb),0.26),transparent_68%),radial-gradient(42%_30%_at_80%_72%,rgba(var(--gold-rgb),0.16),transparent_72%),linear-gradient(115deg,rgba(var(--accent-rgb),0.13),transparent_46%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#020807] to-transparent" />
+      <div className="absolute left-0 top-0 h-full w-px bg-gradient-to-b from-transparent via-[rgba(var(--accent-rgb),0.72)] to-transparent opacity-60" />
 
-      <div className="pointer-events-none absolute right-4 top-24 z-20 hidden rounded-2xl border border-white/12 bg-black/45 px-3 py-2 backdrop-blur sm:flex sm:items-center sm:gap-2">
-        {telemetry.map((item) => (
-          <div key={item.k} className="rounded-xl border border-white/10 bg-white/[0.03] px-2.5 py-1.5">
-            <div className="text-[9px] font-semibold tracking-[0.2em] text-white/50">
-              {item.k}
-            </div>
-            <div className="text-[11px] font-semibold text-white/80">{item.v}</div>
-          </div>
-        ))}
-      </div>
-
-      <div className="absolute bottom-4 right-4 z-20 flex items-center gap-2">
-        <button
-          suppressHydrationWarning
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-black/45 text-white/80 backdrop-blur transition hover:bg-black/60"
-          onClick={() => {
-            const video = videoRef.current;
-            if (!video) return;
-            if (video.paused) {
-              void video.play();
-            } else {
-              video.pause();
-            }
-          }}
-          aria-label={playing ? "Pause hero video" : "Play hero video"}
-        >
-          {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-        </button>
-
-        <button
-          suppressHydrationWarning
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-black/45 text-white/80 backdrop-blur transition hover:bg-black/60"
-          onClick={() => {
-            const video = videoRef.current;
-            if (!video) return;
-            video.muted = !video.muted;
-            setMuted(video.muted);
-          }}
-          aria-label={muted ? "Unmute hero video" : "Mute hero video"}
-        >
-          {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-        </button>
+      <div className="pointer-events-auto absolute bottom-6 left-[2%] right-[2%] top-[52%] z-[2] opacity-95 drop-shadow-[0_28px_60px_rgba(0,0,0,0.58)] sm:left-[10%] sm:right-[10%] sm:top-[48%] lg:bottom-10 lg:left-[54%] lg:right-[3%] lg:top-[18%] xl:left-[58%]">
+        <HeroKartScene />
       </div>
     </div>
   );
 }
-

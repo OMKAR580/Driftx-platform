@@ -1,31 +1,40 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Keep native scrolling on small screens for better stability/FPS.
-    if (window.innerWidth < 1024) return;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const shouldUseNativeScroll =
+      prefersReducedMotion ||
+      pathname.startsWith("/admin") ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.innerWidth < 768;
+
+    if (shouldUseNativeScroll) return;
+
     gsap.registerPlugin(ScrollTrigger);
 
     const lenis = new Lenis({
-      duration: 1.02,
+      duration: 1.05,
       smoothWheel: true,
-      syncTouch: true,
-      lerp: 0.09,
-      wheelMultiplier: 0.86,
-      touchMultiplier: 0.9,
+      syncTouch: false,
+      lerp: 0.11,
+      prevent: (node) => node instanceof HTMLElement && Boolean(node.closest("[data-native-scroll='true']")),
     });
     lenisRef.current = lenis;
 
     lenis.on("scroll", ScrollTrigger.update);
+
     const ticker = (time: number) => {
+      if (document.body.dataset.mediaModalOpen === "true") return;
       lenis.raf(time * 1000);
     };
     gsap.ticker.add(ticker);
@@ -40,7 +49,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       const el = document.getElementById(id.slice(1));
       if (!el) return;
       event.preventDefault();
-      lenis.scrollTo(el, { offset: -80, duration: 1.1 });
+      lenis.scrollTo(el, { offset: -80, duration: 1 });
     };
     document.addEventListener("click", onAnchorClick);
 
@@ -50,8 +59,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, []);
+  }, [pathname]);
 
   return <>{children}</>;
 }
-

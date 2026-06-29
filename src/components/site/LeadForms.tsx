@@ -21,7 +21,7 @@ function Field({
 }) {
   return (
     <div className="space-y-2">
-      <label className="text-xs font-semibold tracking-[0.14em] text-white/60">
+      <label className="text-xs font-semibold tracking-[0.14em] text-[var(--fg-1)]">
         {label}
       </label>
       {children}
@@ -30,9 +30,9 @@ function Field({
 }
 
 const input =
-  "h-12 w-full rounded-xl border border-white/10 bg-black/40 px-4 text-sm text-white outline-none placeholder:text-white/30 focus:border-white/18 focus:bg-black/55";
+  "h-12 w-full rounded-xl border border-[var(--stroke)] bg-[var(--glass)] px-4 text-sm text-[var(--fg-0)] outline-none placeholder:text-[var(--fg-1)] focus:border-[var(--accent)] focus:bg-[var(--card-strong)]";
 const textarea =
-  "min-h-[120px] w-full resize-none rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-white/18 focus:bg-black/55";
+  "min-h-[120px] w-full resize-none rounded-xl border border-[var(--stroke)] bg-[var(--glass)] px-4 py-3 text-sm text-[var(--fg-0)] outline-none placeholder:text-[var(--fg-1)] focus:border-[var(--accent)] focus:bg-[var(--card-strong)]";
 
 export function LeadForms() {
   const [tab, setTab] = useState<Tab>("register");
@@ -56,7 +56,7 @@ export function LeadForms() {
   const pending = tab === "register" ? regPending : tab === "book" ? bookPending : inqPending;
 
   return (
-    <div className="rounded-[26px] border border-white/10 bg-white/[0.04] p-5 shadow-[0_22px_80px_rgba(0,0,0,0.55)] backdrop-blur">
+    <div className="dx-hover-card rounded-[26px] border border-[var(--stroke)] bg-[var(--card)] p-5 shadow-[var(--shadow-soft)] backdrop-blur">
       <div className="flex flex-wrap gap-2">
         {(
           [
@@ -71,8 +71,8 @@ export function LeadForms() {
             className={cn(
               "rounded-full border px-4 py-2 text-sm transition",
               tab === id
-                ? "border-white/20 bg-white/10 text-white"
-                : "border-white/10 bg-transparent text-white/70 hover:border-white/18 hover:bg-white/[0.06] hover:text-white",
+                ? "border-[var(--stroke-strong)] bg-[var(--glass)] text-[var(--fg-0)]"
+                : "border-[var(--stroke)] bg-transparent text-[var(--fg-1)] hover:border-[var(--stroke-strong)] hover:bg-[var(--glass)] hover:text-[var(--fg-0)]",
             )}
           >
             {label}
@@ -82,12 +82,12 @@ export function LeadForms() {
 
       <div className="mt-5">
         {state?.ok ? (
-          <div aria-live="polite" className="rounded-2xl border border-[rgba(225,6,0,0.20)] bg-[rgba(225,6,0,0.06)] px-4 py-4 text-sm text-white/85">
-            Locked. We’ve received your details. Our team will reach out shortly.
+          <div aria-live="polite" className="rounded-2xl border border-[rgba(var(--accent-rgb),0.20)] bg-[rgba(var(--accent-rgb),0.06)] px-4 py-4 text-sm text-[var(--fg-0)]">
+            Locked. We have received your details. Our team will reach out shortly.
           </div>
         ) : null}
         {state && !state.ok ? (
-          <div aria-live="polite" className="mt-3 rounded-2xl border border-[rgba(225,6,0,0.40)] bg-[rgba(225,6,0,0.15)] px-4 py-4 text-sm text-[rgba(255,200,200,0.95)]">
+          <div aria-live="polite" className="mt-3 rounded-2xl border border-[rgba(var(--accent-rgb),0.40)] bg-[rgba(var(--accent-rgb),0.15)] px-4 py-4 text-sm text-[rgba(255,200,200,0.95)]">
             {state.error}
           </div>
         ) : null}
@@ -101,7 +101,7 @@ export function LeadForms() {
             <input suppressHydrationWarning name="name" required className={input} placeholder="Your full name" />
           </Field>
           <Field label="Phone">
-            <input name="phone" required className={input} placeholder="+91…" />
+            <input name="phone" required className={input} placeholder="+91..." />
           </Field>
           <Field label="Email">
             <input suppressHydrationWarning name="email" type="email" required className={input} placeholder="you@college.edu" />
@@ -122,7 +122,7 @@ export function LeadForms() {
           </div>
           <div className="sm:col-span-2">
             <Button type="submit" size="lg" className="w-full" disabled={pending}>
-              {pending ? "Sending…" : "Register Interest"}
+              {pending ? "Sending..." : "Register Interest"}
             </Button>
           </div>
           </fieldset>
@@ -143,7 +143,7 @@ export function LeadForms() {
             <input name="email" type="email" required className={input} placeholder="ops@org.com" />
           </Field>
           <Field label="Phone (optional)">
-            <input name="phone" className={input} placeholder="+91…" />
+            <input name="phone" className={input} placeholder="+91..." />
           </Field>
           <Field label="Event type">
             <input name="eventType" required className={input} placeholder="Fest / campus activation / sponsor event" />
@@ -162,12 +162,12 @@ export function LeadForms() {
           </Field>
           <div className="sm:col-span-2">
             <Field label="Notes (optional)">
-              <textarea name="notes" className={textarea} placeholder="Space constraints, sponsor requirements, timeline…" />
+              <textarea name="notes" className={textarea} placeholder="Space constraints, sponsor requirements, timeline..." />
             </Field>
           </div>
           <div className="sm:col-span-2">
             <Button type="submit" size="lg" className="w-full" disabled={pending}>
-              {pending ? "Sending…" : "Request a Booking Call"}
+              {pending ? "Sending..." : "Request a Booking Call"}
             </Button>
           </div>
           </fieldset>
@@ -189,7 +189,7 @@ export function LeadForms() {
             <input name="email" type="email" required className={input} placeholder="you@company.com" />
           </Field>
           <Field label="Phone (optional)">
-            <input name="phone" className={input} placeholder="+91…" />
+            <input name="phone" className={input} placeholder="+91..." />
           </Field>
           <Field label="City (optional)">
             <input name="city" className={input} placeholder="City" />
@@ -205,12 +205,12 @@ export function LeadForms() {
           </Field>
           <div className="sm:col-span-2">
             <Field label="Message">
-              <textarea name="message" required className={textarea} placeholder="Tell us what you’re trying to achieve—visibility, content, footfall, campus positioning…" />
+              <textarea name="message" required className={textarea} placeholder="Tell us what you're trying to achieve - visibility, content, footfall, campus positioning..." />
             </Field>
           </div>
           <div className="sm:col-span-2">
             <Button type="submit" size="lg" className="w-full" disabled={pending}>
-              {pending ? "Sending…" : "Send Inquiry"}
+              {pending ? "Sending..." : "Send Inquiry"}
             </Button>
           </div>
           </fieldset>
@@ -219,4 +219,3 @@ export function LeadForms() {
     </div>
   );
 }
-

@@ -4,6 +4,7 @@ import { z } from "zod";
 import { headers } from "next/headers";
 import crypto from "node:crypto";
 
+import { requiredEnv } from "@/lib/env";
 import { prisma } from "@/server/db";
 import { rateLimit } from "@/server/security/rateLimit";
 
@@ -150,7 +151,7 @@ async function getClientIp() {
 }
 
 function hashIp(ip: string) {
-  const secret = process.env.SESSION_SECRET ?? "dev-only";
+  const secret = requiredEnv("SESSION_SECRET");
   return crypto.createHmac("sha256", secret).update(ip).digest("hex");
 }
 
@@ -195,7 +196,7 @@ export async function createInquiryAction(
   if (isLikelyDuplicate(dedupeKey)) return { ok: true };
 
   const ip = await getClientIp();
-  const rl = rateLimit({ key: `inquiry:${ip}`, limit: 10, windowMs: 10 * 60_000 });
+  const rl = await rateLimit({ key: `inquiry:${ip}`, limit: 10, windowMs: 10 * 60_000 });
   if (!rl.ok) return { ok: false, error: "Too many submissions. Try again later." };
 
   const h = await headers();
@@ -240,7 +241,7 @@ export async function createRegistrationAction(
   if (isLikelyDuplicate(dedupeKey)) return { ok: true };
 
   const ip = await getClientIp();
-  const rl = rateLimit({ key: `registration:${ip}`, limit: 8, windowMs: 10 * 60_000 });
+  const rl = await rateLimit({ key: `registration:${ip}`, limit: 8, windowMs: 10 * 60_000 });
   if (!rl.ok) return { ok: false, error: "Too many submissions. Try again later." };
 
   const h = await headers();
@@ -308,7 +309,7 @@ export async function createBookingAction(
   if (isLikelyDuplicate(dedupeKey)) return { ok: true };
 
   const ip = await getClientIp();
-  const rl = rateLimit({ key: `booking:${ip}`, limit: 6, windowMs: 10 * 60_000 });
+  const rl = await rateLimit({ key: `booking:${ip}`, limit: 6, windowMs: 10 * 60_000 });
   if (!rl.ok) return { ok: false, error: "Too many submissions. Try again later." };
 
   const h = await headers();

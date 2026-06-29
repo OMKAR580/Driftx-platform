@@ -8,19 +8,19 @@ import Image from "next/image";
 const pastEvents = [
   {
     id: "1",
-    title: "DriftX @ TechFest '23",
-    location: "IIT Bombay",
-    date: "Dec 2023",
-    status: "Completed",
-    image: "/media/hero/DrifitX-1.jpeg"
+    title: "Campus Karting Night",
+    location: "College Race Village",
+    date: "Pilot Format",
+    status: "Showcase",
+    image: "/media/hero/driftx-team-win.webp"
   },
   {
     id: "2",
-    title: "DriftX Monsoon Edition",
-    location: "Pune City Center",
-    date: "Aug 2023",
-    status: "Completed",
-    image: "/media/hero/DrifitX-4.jpeg"
+    title: "Organization Grand Prix",
+    location: "Private Karting Circuit",
+    date: "Team Format",
+    status: "Showcase",
+    image: "/media/gallery/covers/cover2.jpg"
   }
 ];
 
@@ -30,13 +30,13 @@ export function EventsHighlight() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <Reveal>
-            <div className="text-xs font-semibold tracking-[0.22em] text-[#e10600] mb-3">ACTION ON THE TARMAC</div>
+            <div className="text-xs font-semibold tracking-[0.22em] text-[var(--accent)] mb-3">ACTION ON TRACK</div>
             <h2 className="text-4xl font-mono text-white">Featured Events</h2>
           </Reveal>
           <Reveal delay={0.2} variant="right">
             <Link 
               href="/events"
-              className="inline-flex items-center gap-2 text-white hover:text-[#e10600] font-bold transition-colors group"
+              className="inline-flex items-center gap-2 text-white hover:text-[var(--accent)] font-bold transition-colors group"
             >
               View All Events
               <ArrowRight className="w-5 h-5 transform group-hover:translate-x-2 transition-transform" />
@@ -56,20 +56,20 @@ export function EventsHighlight() {
                    </div>
                 </div>
                 <div className="p-6">
-                  <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-[#e10600] transition-colors">{event.title}</h3>
+                  <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-[var(--accent)] transition-colors">{event.title}</h3>
                   <div className="flex items-center gap-6 text-sm text-[var(--fg-1)]">
                     <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-[#e10600]" />
+                      <MapPin className="w-4 h-4 text-[var(--accent)]" />
                       <span>{event.location}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-[#e10600]" />
+                      <Calendar className="w-4 h-4 text-[var(--accent)]" />
                       <span>{event.date}</span>
                     </div>
                   </div>
                 </div>
                 {/* Glow Edge on Hover */}
-                <div className="absolute inset-x-0 bottom-0 h-1 bg-[#e10600] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
+                <div className="absolute inset-x-0 bottom-0 h-1 bg-[var(--accent)] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
               </div>
             </Reveal>
           ))}

@@ -47,6 +47,7 @@ model AdminUser {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
   email        String    @unique
+  username     String?   @unique
   passwordHash String
   role         AdminRole @default(ADMIN)
   isActive     Boolean   @default(true)
@@ -54,6 +55,8 @@ model AdminUser {
 
   auditLogs AuditLog[]
 }
+
+
 
 model Inquiry {
   id           String      @id @default(cuid())
@@ -281,6 +284,8 @@ model TicketBooking {
   phone           String
   college         String?
   city            String?
+  zoneId          String
+  zoneName        String
 
   quantity        Int           @default(1)
   amount          Int           // total amount in paise

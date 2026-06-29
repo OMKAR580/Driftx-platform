@@ -29,6 +29,7 @@ export type AdminUserMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   email: string | null
+  username: string | null
   passwordHash: string | null
   role: $Enums.AdminRole | null
   isActive: boolean | null
@@ -40,6 +41,7 @@ export type AdminUserMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   email: string | null
+  username: string | null
   passwordHash: string | null
   role: $Enums.AdminRole | null
   isActive: boolean | null
@@ -51,6 +53,7 @@ export type AdminUserCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   email: number
+  username: number
   passwordHash: number
   role: number
   isActive: number
@@ -64,6 +67,7 @@ export type AdminUserMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   email?: true
+  username?: true
   passwordHash?: true
   role?: true
   isActive?: true
@@ -75,6 +79,7 @@ export type AdminUserMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   email?: true
+  username?: true
   passwordHash?: true
   role?: true
   isActive?: true
@@ -86,6 +91,7 @@ export type AdminUserCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   email?: true
+  username?: true
   passwordHash?: true
   role?: true
   isActive?: true
@@ -170,6 +176,7 @@ export type AdminUserGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   email: string
+  username: string | null
   passwordHash: string
   role: $Enums.AdminRole
   isActive: boolean
@@ -202,6 +209,7 @@ export type AdminUserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"AdminUser"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AdminUser"> | Date | string
   email?: Prisma.StringFilter<"AdminUser"> | string
+  username?: Prisma.StringNullableFilter<"AdminUser"> | string | null
   passwordHash?: Prisma.StringFilter<"AdminUser"> | string
   role?: Prisma.EnumAdminRoleFilter<"AdminUser"> | $Enums.AdminRole
   isActive?: Prisma.BoolFilter<"AdminUser"> | boolean
@@ -214,6 +222,7 @@ export type AdminUserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  username?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -224,6 +233,7 @@ export type AdminUserOrderByWithRelationInput = {
 export type AdminUserWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   email?: string
+  username?: string
   AND?: Prisma.AdminUserWhereInput | Prisma.AdminUserWhereInput[]
   OR?: Prisma.AdminUserWhereInput[]
   NOT?: Prisma.AdminUserWhereInput | Prisma.AdminUserWhereInput[]
@@ -234,13 +244,14 @@ export type AdminUserWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"AdminUser"> | boolean
   lastLoginAt?: Prisma.DateTimeNullableFilter<"AdminUser"> | Date | string | null
   auditLogs?: Prisma.AuditLogListRelationFilter
-}, "id" | "email">
+}, "id" | "email" | "username">
 
 export type AdminUserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  username?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -258,6 +269,7 @@ export type AdminUserScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AdminUser"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AdminUser"> | Date | string
   email?: Prisma.StringWithAggregatesFilter<"AdminUser"> | string
+  username?: Prisma.StringNullableWithAggregatesFilter<"AdminUser"> | string | null
   passwordHash?: Prisma.StringWithAggregatesFilter<"AdminUser"> | string
   role?: Prisma.EnumAdminRoleWithAggregatesFilter<"AdminUser"> | $Enums.AdminRole
   isActive?: Prisma.BoolWithAggregatesFilter<"AdminUser"> | boolean
@@ -269,6 +281,7 @@ export type AdminUserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   email: string
+  username?: string | null
   passwordHash: string
   role?: $Enums.AdminRole
   isActive?: boolean
@@ -281,6 +294,7 @@ export type AdminUserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   email: string
+  username?: string | null
   passwordHash: string
   role?: $Enums.AdminRole
   isActive?: boolean
@@ -293,6 +307,7 @@ export type AdminUserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -305,6 +320,7 @@ export type AdminUserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -317,6 +333,7 @@ export type AdminUserCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   email: string
+  username?: string | null
   passwordHash: string
   role?: $Enums.AdminRole
   isActive?: boolean
@@ -328,6 +345,7 @@ export type AdminUserUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -339,6 +357,7 @@ export type AdminUserUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -350,6 +369,7 @@ export type AdminUserCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -361,6 +381,7 @@ export type AdminUserMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -372,6 +393,7 @@ export type AdminUserMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -389,6 +411,10 @@ export type StringFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type EnumAdminRoleFieldUpdateOperationsInput = {
@@ -424,6 +450,7 @@ export type AdminUserCreateWithoutAuditLogsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   email: string
+  username?: string | null
   passwordHash: string
   role?: $Enums.AdminRole
   isActive?: boolean
@@ -435,6 +462,7 @@ export type AdminUserUncheckedCreateWithoutAuditLogsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   email: string
+  username?: string | null
   passwordHash: string
   role?: $Enums.AdminRole
   isActive?: boolean
@@ -462,6 +490,7 @@ export type AdminUserUpdateWithoutAuditLogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -473,6 +502,7 @@ export type AdminUserUncheckedUpdateWithoutAuditLogsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -515,6 +545,7 @@ export type AdminUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   createdAt?: boolean
   updatedAt?: boolean
   email?: boolean
+  username?: boolean
   passwordHash?: boolean
   role?: boolean
   isActive?: boolean
@@ -528,6 +559,7 @@ export type AdminUserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   createdAt?: boolean
   updatedAt?: boolean
   email?: boolean
+  username?: boolean
   passwordHash?: boolean
   role?: boolean
   isActive?: boolean
@@ -539,6 +571,7 @@ export type AdminUserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   createdAt?: boolean
   updatedAt?: boolean
   email?: boolean
+  username?: boolean
   passwordHash?: boolean
   role?: boolean
   isActive?: boolean
@@ -550,13 +583,14 @@ export type AdminUserSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   email?: boolean
+  username?: boolean
   passwordHash?: boolean
   role?: boolean
   isActive?: boolean
   lastLoginAt?: boolean
 }
 
-export type AdminUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "email" | "passwordHash" | "role" | "isActive" | "lastLoginAt", ExtArgs["result"]["adminUser"]>
+export type AdminUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "email" | "username" | "passwordHash" | "role" | "isActive" | "lastLoginAt", ExtArgs["result"]["adminUser"]>
 export type AdminUserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   auditLogs?: boolean | Prisma.AdminUser$auditLogsArgs<ExtArgs>
   _count?: boolean | Prisma.AdminUserCountOutputTypeDefaultArgs<ExtArgs>
@@ -574,6 +608,7 @@ export type $AdminUserPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     createdAt: Date
     updatedAt: Date
     email: string
+    username: string | null
     passwordHash: string
     role: $Enums.AdminRole
     isActive: boolean
@@ -1006,6 +1041,7 @@ export interface AdminUserFieldRefs {
   readonly createdAt: Prisma.FieldRef<"AdminUser", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"AdminUser", 'DateTime'>
   readonly email: Prisma.FieldRef<"AdminUser", 'String'>
+  readonly username: Prisma.FieldRef<"AdminUser", 'String'>
   readonly passwordHash: Prisma.FieldRef<"AdminUser", 'String'>
   readonly role: Prisma.FieldRef<"AdminUser", 'AdminRole'>
   readonly isActive: Prisma.FieldRef<"AdminUser", 'Boolean'>

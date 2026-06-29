@@ -22,15 +22,15 @@ export function AdminLoginForm() {
     >
       <div className="space-y-2">
         <label className="text-xs font-semibold tracking-[0.14em] text-white/60">
-          Email
+          Email or username
         </label>
         <input
-          name="email"
-          type="email"
-          autoComplete="email"
+          name="identifier"
+          type="text"
+          autoComplete="username"
           required
           className="h-12 w-full rounded-xl border border-white/10 bg-black/40 px-4 text-sm text-white outline-none ring-0 placeholder:text-white/30 focus:border-white/20 focus:bg-black/55"
-          placeholder="admin@driftxindia.com"
+          placeholder="admin@driftxindia.com or admin"
         />
       </div>
 
@@ -44,7 +44,7 @@ export function AdminLoginForm() {
           autoComplete="current-password"
           required
           className="h-12 w-full rounded-xl border border-white/10 bg-black/40 px-4 text-sm text-white outline-none ring-0 placeholder:text-white/30 focus:border-white/20 focus:bg-black/55"
-          placeholder="••••••••••••"
+          placeholder="************"
         />
       </div>
 
@@ -60,7 +60,7 @@ export function AdminLoginForm() {
         className="w-full"
         disabled={pending}
       >
-        {pending ? "Authenticating…" : "Enter Dashboard"}
+        {pending ? "Authenticating..." : "Enter Dashboard"}
       </Button>
     </form>
   );

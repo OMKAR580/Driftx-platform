@@ -41,6 +41,7 @@ Required:
 - `DATABASE_URL`
 - `SESSION_SECRET`
 - `ADMIN_EMAIL`
+- `ADMIN_USERNAME` (optional; defaults to the email local-part during seed)
 - `ADMIN_PASSWORD`
 
 ### 3) Start Postgres (local)
@@ -87,21 +88,54 @@ Placeholders currently live in:
 
 ---
 
-## Payments: how to integrate a real Indian gateway (Razorpay-ready pattern)
+## Phase 5: Razorpay Payment Integration (Completed)
 
-Current scaffold:
+Phase 5 has integrated real Razorpay test-mode payments for the ticket booking flow.
 
-- `PaymentOrder`, `PaymentTransaction` models in `prisma/schema.prisma`
-- `POST /api/payments/create` creates a pending order (server-side)
-- `POST /api/payments/webhook` is a webhook-ready skeleton
+### Configuration
+Update your `.env` file with these keys from your Razorpay Dashboard (Test Mode):
+- `RAZORPAY_KEY_ID`
+- `RAZORPAY_KEY_SECRET`
+- `NEXT_PUBLIC_RAZORPAY_KEY_ID` (same as Key ID)
 
-To integrate Razorpay cleanly:
+### Razorpay Dashboard Setup (Important for UPI/QR)
+If UPI QR or specific UPI apps (Google Pay, PhonePe, Paytm) do not appear in the Razorpay Checkout popup:
+1. Go to your **Razorpay Dashboard** -> **Settings** -> **Payment Methods**.
+2. Ensure that **UPI** is enabled.
+3. Keep in mind that **Desktop** views may prioritize QR scans, whereas **Mobile** views will prioritize deep-linking to installed UPI apps.
+4. Test mode may occasionally limit certain UPI intent flows depending on account verification state.
 
-- Create provider order **server-side** and store `providerOrderId`
-- Collect payment on the client using the provider’s checkout UI
-- Verify signature **server-side** (do not trust client success callbacks)
-- Update `PaymentOrder.status` and write a `PaymentTransaction` row
-- Implement webhook verification with `PAYMENT_WEBHOOK_SECRET`
+### Flow
+1. **Create Order**: `POST /api/bookings/create-order`
+   - Recalculates price on server (Event + Ticket + Zone + 5% Fee).
+   - Creates a database record and a Razorpay order.
+2. **Checkout**: Opens Razorpay standard checkout UI prefilled with user details.
+3. **Verify**: `POST /api/bookings/verify-payment`
+   - Verifies the HMAC signature server-side using your secret.
+   - Marks booking as `PAID` and confirms the seat only on success.
+4. **Confirmation**: Displays a verified payment success screen with Razorpay Reference.
+
+*Note: Phase 6 has now added QR ticket generation and email delivery.*
+
+---
+
+## Phase 6: Digital QR Ticket & Email Delivery
+
+Phase 6 implements the secure digital ticket pass generation and email delivery after successful Razorpay verification.
+
+### Configuration
+Update your `.env` file with these new keys for Phase 6:
+- `TICKET_SIGNING_SECRET` (Use openssl rand -base64 32 to generate a strong secret)
+- `RESEND_API_KEY` (Optional: If configured, sends an email ticket automatically via Resend)
+- `EMAIL_FROM` (Optional: Defaults to tickets@driftxindia.com)
+
+### Flow
+1. **Verified Success**: After `POST /api/bookings/verify-payment` successfully validates the Razorpay signature and updates the DB, a secure HMAC SHA-256 token is generated containing the booking details.
+2. **Email Delivery**: If `RESEND_API_KEY` is present, it attempts to send the digital ticket to the user via email instantly without blocking the response.
+3. **Digital Pass UI**: The frontend presents a premium digital pass featuring the `react-qr-code` scanner, pointing to the verification page.
+4. **Verification**: Scan the QR code or click "Verify Online" to open `/verify-ticket?token=...`, which securely decodes the ticket server-side and displays whether the ticket is valid, invalid, or tampered with.
+
+*Note: Apple Wallet and Google Wallet integration are scheduled for a future phase.*
 
 ---
 

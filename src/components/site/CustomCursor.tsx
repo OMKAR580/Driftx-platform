@@ -1,39 +1,56 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 export function CustomCursor() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
-  const [isMobile, setIsMobile] = useState(true); // default true to avoid hydration mismatch
+  const [hoverText, setHoverText] = useState("");
+  const [isMobile, setIsMobile] = useState(true);
 
   useEffect(() => {
-    // Check if device has a fine pointer (mouse)
+    // Hide default cursor globally if not mobile
     const checkMobile = () => {
-      setIsMobile(window.matchMedia("(pointer: coarse)").matches);
+      const mobile = window.matchMedia("(pointer: coarse)").matches;
+      setIsMobile(mobile);
+      if (!mobile) {
+        document.documentElement.style.cursor = "none";
+      }
     };
     checkMobile();
 
+    // Check on resize as well
+    window.addEventListener("resize", checkMobile);
+
     const mouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: e.clientX,
-        y: e.clientY,
-      });
+      setMousePosition({ x: e.clientX, y: e.clientY });
     };
 
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      if (
-        target.tagName.toLowerCase() === "button" ||
-        target.tagName.toLowerCase() === "a" ||
-        target.closest("button") ||
-        target.closest("a") ||
-        target.classList.contains("dx-hover-card")
-      ) {
+      
+      const button = target.closest("button");
+      const link = target.closest("a");
+      const card = target.closest(".dx-hover-card");
+      
+      if (button || link || card) {
         setIsHovering(true);
+        // Determine hover text
+        if (target.closest("[data-cursor-text]")) {
+           setHoverText(target.closest("[data-cursor-text]")?.getAttribute("data-cursor-text") || "");
+        } else if (button && button.textContent?.toLowerCase().includes("start")) {
+           setHoverText("IGNITE");
+        } else if (link && link.getAttribute("href")?.startsWith("/")) {
+           setHoverText("VIEW");
+        } else if (card) {
+           setHoverText("FOCUS");
+        } else {
+           setHoverText("");
+        }
       } else {
         setIsHovering(false);
+        setHoverText("");
       }
     };
 
@@ -41,8 +58,10 @@ export function CustomCursor() {
     window.addEventListener("mouseover", handleMouseOver);
 
     return () => {
+      window.removeEventListener("resize", checkMobile);
       window.removeEventListener("mousemove", mouseMove);
       window.removeEventListener("mouseover", handleMouseOver);
+      document.documentElement.style.cursor = "auto";
     };
   }, []);
 
@@ -51,21 +70,41 @@ export function CustomCursor() {
   return (
     <>
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[9999] h-3 w-3 rounded-full bg-[#e10600] mix-blend-screen"
+        className="pointer-events-none fixed left-0 top-0 z-[99999] flex items-center justify-center mix-blend-difference"
         animate={{
-          x: mousePosition.x - 6,
-          y: mousePosition.y - 6,
-          scale: isHovering ? 1.5 : 1,
+          x: mousePosition.x - (isHovering ? 32 : 6),
+          y: mousePosition.y - (isHovering ? 32 : 6),
+          width: isHovering ? 64 : 12,
+          height: isHovering ? 64 : 12,
+          backgroundColor: isHovering ? "#ffffff" : "#14b8a6",
+          borderRadius: isHovering ? "50%" : "50%",
         }}
-        transition={{ type: "spring", stiffness: 1000, damping: 40, mass: 0.1 }}
-      />
+        transition={{ type: "spring", stiffness: 800, damping: 35, mass: 0.1 }}
+      >
+        <AnimatePresence>
+          {isHovering && hoverText && (
+             <motion.span
+                initial={{ opacity: 0, scale: 0.5 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.5 }}
+                className="font-mono text-[9px] font-bold tracking-widest text-black"
+             >
+                {hoverText}
+             </motion.span>
+          )}
+        </AnimatePresence>
+      </motion.div>
+      
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[9998] h-12 w-12 rounded-full border border-[#e10600]/40"
+        className="pointer-events-none fixed left-0 top-0 z-[99998] rounded-full border border-[var(--accent)]/40"
         animate={{
           x: mousePosition.x - 24,
           y: mousePosition.y - 24,
-          scale: isHovering ? 1.2 : 1,
-          backgroundColor: isHovering ? "rgba(225,6,0,0.1)" : "transparent",
+          width: 48,
+          height: 48,
+          scale: isHovering ? 1.5 : 1,
+          backgroundColor: isHovering ? "rgba(20, 184, 166, 0.05)" : "rgba(20, 184, 166, 0)",
+          opacity: isHovering ? 0 : 1, // hide the outer ring when hovering a big item to reduce clutter
         }}
         transition={{ type: "spring", stiffness: 300, damping: 25, mass: 0.2 }}
       />

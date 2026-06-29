@@ -1,18 +1,159 @@
+import crypto from "crypto";
 import { NextResponse } from "next/server";
 
-export async function POST(req: Request) {
-  // Webhook-ready skeleton:
-  // - verify signature using PAYMENT_WEBHOOK_SECRET
-  // - map provider payload -> PaymentTransaction + update PaymentOrder.status
-  const secret = process.env.PAYMENT_WEBHOOK_SECRET;
-  if (!secret) return NextResponse.json({ error: "Webhook not configured" }, { status: 501 });
+import { requiredEnv } from "@/lib/env";
+import { prisma } from "@/server/db";
+import { reportServerError } from "@/server/log";
 
-  await req.text();
+type RazorpayWebhookPayload = {
+  event?: string;
+  payload?: {
+    order?: { entity?: { id?: string } };
+    payment?: { entity?: { id?: string; order_id?: string } };
+  };
+};
 
-  // TODO: verify provider signature (Razorpay/Stripe/etc.)
-  // const signature = req.headers.get("x-razorpay-signature");
-  // if (!verify(signature, raw, secret)) return NextResponse.json({ ok: false }, { status: 400 });
-
-  return NextResponse.json({ ok: true });
+function timingSafeHexEqual(left: string, right: string) {
+  const leftBuffer = Buffer.from(left, "hex");
+  const rightBuffer = Buffer.from(right, "hex");
+  return leftBuffer.length === rightBuffer.length && crypto.timingSafeEqual(leftBuffer, rightBuffer);
 }
 
+async function releasePendingBookings(paymentOrderId: string) {
+  await prisma.$transaction(async (tx) => {
+    const bookings = await tx.ticketBooking.findMany({
+      where: {
+        paymentOrderId,
+        paymentStatus: "PENDING",
+      },
+      select: { id: true, ticketTypeId: true, quantity: true },
+    });
+
+    for (const booking of bookings) {
+      await tx.ticketBooking.update({
+        where: { id: booking.id },
+        data: {
+          paymentStatus: "FAILED",
+          bookingStatus: "CANCELLED",
+        },
+      });
+
+      await tx.ticketType.update({
+        where: { id: booking.ticketTypeId },
+        data: { sold: { decrement: booking.quantity } },
+      });
+    }
+
+    await tx.paymentOrder.update({
+      where: { id: paymentOrderId },
+      data: { status: "FAILED" },
+    });
+  });
+}
+
+export async function POST(req: Request) {
+  const secret = requiredEnv("RAZORPAY_WEBHOOK_SECRET");
+  const signature = req.headers.get("x-razorpay-signature");
+  if (!signature) {
+    return NextResponse.json({ error: "Missing signature" }, { status: 400 });
+  }
+
+  const rawBody = await req.text();
+  const expectedSignature = crypto.createHmac("sha256", secret).update(rawBody).digest("hex");
+
+  if (!timingSafeHexEqual(signature, expectedSignature)) {
+    return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
+  }
+
+  let event: RazorpayWebhookPayload;
+  try {
+    event = JSON.parse(rawBody) as RazorpayWebhookPayload;
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON payload" }, { status: 400 });
+  }
+
+  const eventType = event.event;
+  const payload = event.payload;
+
+  try {
+    if (eventType === "payment.captured" || eventType === "order.paid") {
+      const razorpayOrderId = payload?.order?.entity?.id ?? payload?.payment?.entity?.order_id;
+      const razorpayPaymentId = payload?.payment?.entity?.id ?? razorpayOrderId;
+
+      if (!razorpayOrderId || !razorpayPaymentId) {
+        return NextResponse.json({ error: "Missing payment identifiers" }, { status: 400 });
+      }
+
+      await prisma.$transaction(async (tx) => {
+        const paymentOrder = await tx.paymentOrder.findUnique({
+          where: { providerOrderId: razorpayOrderId },
+        });
+
+        if (!paymentOrder) return;
+        if (paymentOrder.status === "SUCCESS") return;
+
+        if (paymentOrder.status !== "PENDING") {
+          return;
+        }
+
+        await tx.paymentOrder.update({
+          where: { id: paymentOrder.id },
+          data: {
+            status: "SUCCESS",
+            metadata: {
+              razorpay_payment_id: razorpayPaymentId,
+              webhook_event: eventType,
+            },
+          },
+        });
+
+        await tx.ticketBooking.updateMany({
+          where: {
+            paymentOrderId: paymentOrder.id,
+            paymentStatus: { not: "SUCCESS" },
+          },
+          data: {
+            paymentStatus: "SUCCESS",
+            bookingStatus: "CONFIRMED",
+          },
+        });
+
+        await tx.paymentTransaction.upsert({
+          where: { id: `rzp_${razorpayPaymentId}` },
+          update: {
+            status: "SUCCESS",
+            verifiedAt: new Date(),
+            rawPayload: event,
+          },
+          create: {
+            id: `rzp_${razorpayPaymentId}`,
+            orderId: paymentOrder.id,
+            status: "SUCCESS",
+            provider: "razorpay",
+            providerPaymentId: razorpayPaymentId,
+            providerSignature: signature,
+            verifiedAt: new Date(),
+            rawPayload: event,
+          },
+        });
+      });
+    } else if (eventType === "payment.failed") {
+      const razorpayOrderId = payload?.payment?.entity?.order_id;
+      if (razorpayOrderId) {
+        const paymentOrder = await prisma.paymentOrder.findUnique({
+          where: { providerOrderId: razorpayOrderId },
+          select: { id: true, status: true },
+        });
+
+        if (paymentOrder && paymentOrder.status !== "SUCCESS") {
+          await releasePendingBookings(paymentOrder.id);
+        }
+      }
+    }
+
+    return NextResponse.json({ ok: true });
+  } catch (error: unknown) {
+    reportServerError("Razorpay webhook processing failed", error);
+    return NextResponse.json({ error: "Internal error" }, { status: 500 });
+  }
+}

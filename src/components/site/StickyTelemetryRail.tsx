@@ -30,7 +30,7 @@ export function StickyTelemetryRail() {
           {sections.map((id) => (
             <div key={id} className="flex items-center gap-2">
               <span
-                className={`h-1.5 w-1.5 rounded-full ${active === id ? "bg-[#e10600] shadow-[0_0_12px_rgba(225,6,0,0.7)]" : "bg-white/30"}`}
+                className={`h-1.5 w-1.5 rounded-full ${active === id ? "bg-[var(--accent)] shadow-[0_0_12px_rgba(var(--accent-rgb),0.7)]" : "bg-white/30"}`}
               />
               <span className={`text-[10px] tracking-[0.12em] ${active === id ? "text-white" : "text-white/45"}`}>
                 {id.toUpperCase()}

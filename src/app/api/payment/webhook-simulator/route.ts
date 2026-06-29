@@ -1,44 +1,46 @@
-import { NextResponse } from 'next/server';
-import { prisma } from '@/server/db';
+import { NextResponse } from "next/server";
+import { notFound } from "next/navigation";
+
+import { signPaymentSuccessToken } from "@/lib/ticketVerification";
+import { prisma } from "@/server/db";
+import { reportServerError } from "@/server/log";
 
 export async function POST(req: Request) {
+  if (process.env.NODE_ENV === "production") notFound();
+
   try {
-    const { orderId, status } = await req.json();
+    const { orderId, status } = await req.json() as { orderId?: string; status?: "SUCCESS" | "FAILED" };
 
     if (!orderId || !status) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+      return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
     const paymentOrder = await prisma.paymentOrder.findUnique({
-      where: { id: orderId }
+      where: { id: orderId },
     });
 
     if (!paymentOrder) {
-      return NextResponse.json({ error: 'Order not found' }, { status: 404 });
+      return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
 
-    // This simulates a webhook event from a provider like Razorpay
     await prisma.$transaction(async (tx) => {
-      // 1. Update Payment Order Status
       await tx.paymentOrder.update({
         where: { id: orderId },
-        data: { status }
+        data: { status },
       });
 
-      // 2. Create Payment Transaction Log
       await tx.paymentTransaction.create({
         data: {
           orderId,
           status,
-          provider: 'SIMULATOR',
+          provider: "SIMULATOR",
           providerPaymentId: `SIM_PAY_${Date.now()}`,
-          verifiedAt: new Date()
-        }
+          verifiedAt: new Date(),
+        },
       });
 
-      // 3. Update Ticket Booking Status
       const booking = await tx.ticketBooking.findFirst({
-        where: { paymentOrderId: orderId }
+        where: { paymentOrderId: orderId },
       });
 
       if (booking) {
@@ -46,26 +48,29 @@ export async function POST(req: Request) {
           where: { id: booking.id },
           data: {
             paymentStatus: status,
-            bookingStatus: status === 'SUCCESS' ? 'CONFIRMED' : 'CANCELLED'
-          }
+            bookingStatus: status === "SUCCESS" ? "CONFIRMED" : "CANCELLED",
+          },
         });
 
-        // 4. If success, increment sold count on ticket type
-        if (status === 'SUCCESS') {
+        if (status === "SUCCESS") {
           await tx.ticketType.update({
             where: { id: booking.ticketTypeId },
             data: {
-              sold: { increment: booking.quantity }
-            }
+              sold: { increment: booking.quantity },
+            },
           });
         }
       }
     });
 
-    return NextResponse.json({ success: true });
+    if (status === "SUCCESS") {
+      const successToken = signPaymentSuccessToken(orderId);
+      return NextResponse.json({ success: true, successToken });
+    }
 
+    return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Webhook simulation error:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    reportServerError("Webhook simulation failed", error);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

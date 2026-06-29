@@ -6,15 +6,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 import { cn } from "@/lib/cn";
-import { Button } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 
 const links = [
   { id: "about", label: "About" },
-  { id: "advantages", label: "Advantages" },
+  { id: "packages", label: "Packages" },
+  { id: "achievements", label: "Proof" },
   { id: "process", label: "Process" },
-  { id: "colleges", label: "Colleges" },
-  { id: "sponsors", label: "Sponsors" },
-  { id: "impact", label: "Impact" },
+  { id: "events", label: "Events" },
   { id: "media", label: "Media" },
   { id: "contact", label: "Contact" },
 ];
@@ -75,14 +74,14 @@ export function Navbar() {
           className="group flex items-center gap-3 rounded-full px-3 py-2"
         >
           <div className="relative h-8 w-8 overflow-hidden rounded-full border border-white/12 bg-white/5">
-            <div className="absolute inset-0 opacity-80 [background:radial-gradient(60%_60%_at_30%_30%,rgba(225,6,0,0.45),transparent_55%),radial-gradient(60%_60%_at_70%_70%,rgba(140,0,0,0.25),transparent_60%)]" />
+            <div className="absolute inset-0 opacity-80 [background:radial-gradient(60%_60%_at_30%_30%,rgba(var(--accent-rgb),0.45),transparent_55%),radial-gradient(60%_60%_at_70%_70%,rgba(140,0,0,0.25),transparent_60%)]" />
           </div>
           <div className="leading-none">
-            <div className="font-mono text-sm tracking-tight text-white">
+            <div className="font-mono text-sm tracking-normal text-white">
               DriftX India
             </div>
             <div className="text-[11px] font-semibold tracking-[0.20em] text-white/55">
-              EVENT-TECH • MOTORSPORT
+              KARTING | EVENTS
             </div>
           </div>
         </Link>
@@ -109,9 +108,11 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
+
           <Link
             href="/events"
-            className="hidden lg:inline-flex h-9 items-center justify-center rounded-md bg-[#e10600] px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[#c00500] transition-colors"
+            className="hidden lg:inline-flex h-9 items-center justify-center rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[var(--accent-strong)] transition-colors"
           >
             Events & Tickets
           </Link>
@@ -154,7 +155,7 @@ export function Navbar() {
               <Link
                 href="/events"
                 onClick={() => setOpen(false)}
-                className="dx-hover-card col-span-2 rounded-2xl bg-[#e10600] hover:bg-[#c00500] px-4 py-3 text-left text-sm font-semibold text-white transition-colors"
+                className="dx-hover-card col-span-2 rounded-2xl bg-[var(--accent)] hover:bg-[var(--accent-strong)] px-4 py-3 text-left text-sm font-semibold text-white transition-colors"
               >
                 Events & Tickets
               </Link>
@@ -165,4 +166,5 @@ export function Navbar() {
     </div>
   );
 }
+
 

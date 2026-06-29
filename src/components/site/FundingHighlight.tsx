@@ -11,18 +11,18 @@ export function FundingHighlight() {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <Reveal variant="left">
-            <div className="text-xs font-semibold tracking-[0.22em] text-[#e10600] mb-3">SCALABLE BUSINESS MODEL</div>
+            <div className="text-xs font-semibold tracking-[0.22em] text-[var(--accent)] mb-3">SCALABLE BUSINESS MODEL</div>
             <h2 className="text-4xl md:text-5xl font-mono text-white leading-tight mb-6">
               Built for scalable campus activations.
             </h2>
             <p className="text-lg text-[var(--fg-1)] leading-relaxed mb-8">
-              DriftX isn't just an event; it's a partnership-ready event platform designed for sponsor-led event growth. We are expanding across colleges and youth events with a proven, risk-mitigated operational blueprint.
+              DriftX is more than a ticketed event. It is a partnership-ready karting platform designed for sponsor-led campus and youth event growth.
             </p>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[rgba(225,6,0,0.1)] flex items-center justify-center flex-shrink-0">
-                  <Target className="w-5 h-5 text-[#e10600]" />
+                <div className="w-10 h-10 rounded-lg bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center flex-shrink-0">
+                  <Target className="w-5 h-5 text-[var(--accent)]" />
                 </div>
                 <div>
                   <h4 className="text-white font-bold mb-1">High Sponsor ROI</h4>
@@ -31,8 +31,8 @@ export function FundingHighlight() {
               </div>
               
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[rgba(225,6,0,0.1)] flex items-center justify-center flex-shrink-0">
-                  <ShieldCheck className="w-5 h-5 text-[#e10600]" />
+                <div className="w-10 h-10 rounded-lg bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center flex-shrink-0">
+                  <ShieldCheck className="w-5 h-5 text-[var(--accent)]" />
                 </div>
                 <div>
                   <h4 className="text-white font-bold mb-1">Ops-First Safety</h4>
@@ -41,8 +41,8 @@ export function FundingHighlight() {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[rgba(225,6,0,0.1)] flex items-center justify-center flex-shrink-0">
-                  <TrendingUp className="w-5 h-5 text-[#e10600]" />
+                <div className="w-10 h-10 rounded-lg bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center flex-shrink-0">
+                  <TrendingUp className="w-5 h-5 text-[var(--accent)]" />
                 </div>
                 <div>
                   <h4 className="text-white font-bold mb-1">Predictable Scale</h4>
@@ -51,8 +51,8 @@ export function FundingHighlight() {
               </div>
               
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[rgba(225,6,0,0.1)] flex items-center justify-center flex-shrink-0">
-                  <Zap className="w-5 h-5 text-[#e10600]" />
+                <div className="w-10 h-10 rounded-lg bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center flex-shrink-0">
+                  <Zap className="w-5 h-5 text-[var(--accent)]" />
                 </div>
                 <div>
                   <h4 className="text-white font-bold mb-1">Content Engine</h4>
@@ -64,14 +64,14 @@ export function FundingHighlight() {
           
           <Reveal variant="right" delay={0.2}>
             <div className="dx-hover-card rounded-[28px] border border-[var(--stroke)] bg-[#0d0d0f] p-8 relative overflow-hidden">
-               <div className="absolute top-0 right-0 w-64 h-64 bg-[rgba(225,6,0,0.1)] blur-[80px] rounded-full pointer-events-none" />
+               <div className="absolute top-0 right-0 w-64 h-64 bg-[rgba(var(--accent-rgb),0.1)] blur-[80px] rounded-full pointer-events-none" />
                <h3 className="text-2xl font-bold text-white mb-6">Partnership Inquiries</h3>
                <p className="text-[var(--fg-1)] mb-8">
                  We are actively speaking with strategic partners, sponsors, and investors to fuel our next phase of expansion.
                </p>
                <a 
                  href="#register"
-                 className="inline-flex w-full h-14 items-center justify-center rounded-xl bg-[#e10600] hover:bg-[#c00500] text-[15px] font-bold tracking-[0.02em] text-white transition-colors shadow-[0_0_20px_rgba(225,6,0,0.2)] hover:shadow-[0_0_30px_rgba(225,6,0,0.4)]"
+                 className="inline-flex w-full h-14 items-center justify-center rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-strong)] text-[15px] font-bold tracking-[0.02em] text-white transition-colors shadow-[0_0_20px_rgba(var(--accent-rgb),0.2)] hover:shadow-[0_0_30px_rgba(var(--accent-rgb),0.4)]"
                >
                  Request Investor Deck
                </a>
