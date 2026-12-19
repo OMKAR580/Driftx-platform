@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 
 import { requiredEnv } from "@/lib/env";
 import { prisma } from "@/server/db";
+import { reportServerError } from "@/server/log";
 import { rateLimit } from "@/server/security/rateLimit";
 
 const baseSchema = {
@@ -60,6 +61,9 @@ const inquirySchema = z.object({
     .string()
     .optional()
     .transform((v) => (v ? new Date(v) : undefined))
+    .refine((v) => v === undefined || !Number.isNaN(v.getTime()), {
+      message: "Invalid event date",
+    })
     .optional(),
   ...baseSchema,
 });
@@ -117,6 +121,9 @@ const bookingSchema = z.object({
     .string()
     .optional()
     .transform((v) => (v ? new Date(v) : undefined))
+    .refine((v) => v === undefined || !Number.isNaN(v.getTime()), {
+      message: "Invalid preferred date",
+    })
     .optional(),
   expectedAudience: z
     .string()
@@ -166,6 +173,13 @@ function cleanText(value: string | undefined) {
 
 function isLikelyDuplicate(key: string) {
   const now = Date.now();
+  if (recentSubmissionCache.size > 500) {
+    for (const [k, ts] of recentSubmissionCache.entries()) {
+      if (now - ts >= DUPLICATE_WINDOW_MS) {
+        recentSubmissionCache.delete(k);
+      }
+    }
+  }
   const existing = recentSubmissionCache.get(key);
   if (existing && now - existing < DUPLICATE_WINDOW_MS) return true;
   recentSubmissionCache.set(key, now);
@@ -200,24 +214,28 @@ export async function createInquiryAction(
   if (!rl.ok) return { ok: false, error: "Too many submissions. Try again later." };
 
   const h = await headers();
-  await prisma.inquiry.create({
-    data: {
-      type: parsed.data.type,
-      name: parsed.data.name,
-      email: parsed.data.email.toLowerCase(),
-      phone: parsed.data.phone,
-      organization: parsed.data.organization,
-      city: parsed.data.city,
-      eventType: parsed.data.eventType,
-      audienceSize: parsed.data.audienceSize as unknown as number | undefined,
-      eventDate: parsed.data.eventDate,
-      message: cleanText(parsed.data.message) ?? parsed.data.message,
-      ipHash: ip === "unknown" ? null : hashIp(ip),
-      userAgent: h.get("user-agent"),
-    },
-  });
-
-  return { ok: true };
+  try {
+    await prisma.inquiry.create({
+      data: {
+        type: parsed.data.type,
+        name: parsed.data.name,
+        email: parsed.data.email.toLowerCase(),
+        phone: parsed.data.phone,
+        organization: parsed.data.organization,
+        city: parsed.data.city,
+        eventType: parsed.data.eventType,
+        audienceSize: parsed.data.audienceSize as unknown as number | undefined,
+        eventDate: parsed.data.eventDate,
+        message: cleanText(parsed.data.message) ?? parsed.data.message,
+        ipHash: ip === "unknown" ? null : hashIp(ip),
+        userAgent: h.get("user-agent"),
+      },
+    });
+    return { ok: true };
+  } catch (error) {
+    reportServerError("Inquiry creation failed", error);
+    return { ok: false, error: "Unable to submit right now. Please try again shortly." };
+  }
 }
 
 export async function createRegistrationAction(
@@ -247,42 +265,47 @@ export async function createRegistrationAction(
   const h = await headers();
   const email = parsed.data.email.toLowerCase();
   const selectedEvent = parsed.data.selectedEvent ?? null;
-  const existing = await prisma.registration.findFirst({
-    where: { email, selectedEvent },
-    select: { id: true },
-  });
+  try {
+    const existing = await prisma.registration.findFirst({
+      where: { email, selectedEvent },
+      select: { id: true },
+    });
 
-  if (existing) {
-    await prisma.registration.update({
-      where: { id: existing.id },
-      data: {
-        name: parsed.data.name,
-        phone: parsed.data.phone,
-        college: parsed.data.college,
-        city: parsed.data.city,
-        note: parsed.data.note,
-        ipHash: ip === "unknown" ? null : hashIp(ip),
-        userAgent: h.get("user-agent"),
-        status: "NEW",
-      },
-    });
-  } else {
-    await prisma.registration.create({
-      data: {
-        name: parsed.data.name,
-        email,
-        phone: parsed.data.phone,
-        college: parsed.data.college,
-        city: parsed.data.city,
-        selectedEvent: parsed.data.selectedEvent,
-        note: parsed.data.note,
-        ipHash: ip === "unknown" ? null : hashIp(ip),
-        userAgent: h.get("user-agent"),
-      },
-    });
+    if (existing) {
+      await prisma.registration.update({
+        where: { id: existing.id },
+        data: {
+          name: parsed.data.name,
+          phone: parsed.data.phone,
+          college: parsed.data.college,
+          city: parsed.data.city,
+          note: parsed.data.note,
+          ipHash: ip === "unknown" ? null : hashIp(ip),
+          userAgent: h.get("user-agent"),
+          status: "NEW",
+        },
+      });
+    } else {
+      await prisma.registration.create({
+        data: {
+          name: parsed.data.name,
+          email,
+          phone: parsed.data.phone,
+          college: parsed.data.college,
+          city: parsed.data.city,
+          selectedEvent: parsed.data.selectedEvent,
+          note: parsed.data.note,
+          ipHash: ip === "unknown" ? null : hashIp(ip),
+          userAgent: h.get("user-agent"),
+        },
+      });
+    }
+
+    return { ok: true };
+  } catch (error) {
+    reportServerError("Registration creation failed", error);
+    return { ok: false, error: "Unable to submit right now. Please try again shortly." };
   }
-
-  return { ok: true };
 }
 
 export async function createBookingAction(
@@ -313,23 +336,28 @@ export async function createBookingAction(
   if (!rl.ok) return { ok: false, error: "Too many submissions. Try again later." };
 
   const h = await headers();
-  await prisma.bookingLead.create({
-    data: {
-      contactName: parsed.data.contactName,
-      email: parsed.data.email.toLowerCase(),
-      phone: parsed.data.phone,
-      organization: parsed.data.organization,
-      eventType: parsed.data.eventType,
-      city: parsed.data.city,
-      preferredDate: parsed.data.preferredDate,
-      expectedAudience: parsed.data.expectedAudience as unknown as number | undefined,
-      approximateBudget: parsed.data.approximateBudget,
-      notes: parsed.data.notes,
-      ipHash: ip === "unknown" ? null : hashIp(ip),
-      userAgent: h.get("user-agent"),
-    },
-  });
+  try {
+    await prisma.bookingLead.create({
+      data: {
+        contactName: parsed.data.contactName,
+        email: parsed.data.email.toLowerCase(),
+        phone: parsed.data.phone,
+        organization: parsed.data.organization,
+        eventType: parsed.data.eventType,
+        city: parsed.data.city,
+        preferredDate: parsed.data.preferredDate,
+        expectedAudience: parsed.data.expectedAudience as unknown as number | undefined,
+        approximateBudget: parsed.data.approximateBudget,
+        notes: parsed.data.notes,
+        ipHash: ip === "unknown" ? null : hashIp(ip),
+        userAgent: h.get("user-agent"),
+      },
+    });
 
-  return { ok: true };
+    return { ok: true };
+  } catch (error) {
+    reportServerError("Booking lead creation failed", error);
+    return { ok: false, error: "Unable to submit right now. Please try again shortly." };
+  }
 }
 

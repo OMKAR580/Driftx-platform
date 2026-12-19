@@ -177,8 +177,16 @@ async function saveUploadedFile({
   const safeExtension = getSafeUploadExtension(file, kind);
   const fileName = `${prefix}-${Date.now()}-${nanoid(8)}${safeExtension}`;
   const uploadDir = path.join(process.cwd(), "public", "media", "uploads");
-  await mkdir(uploadDir, { recursive: true });
-  await writeFile(path.join(uploadDir, fileName), Buffer.from(await file.arrayBuffer()));
+  try {
+    await mkdir(uploadDir, { recursive: true });
+    await writeFile(path.join(uploadDir, fileName), Buffer.from(await file.arrayBuffer()));
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException)?.code;
+    if (code === "EROFS" || code === "EACCES" || code === "EPERM") {
+      throw new Error("Local file uploads are not supported on a read-only filesystem. Use an external media URL or object storage.");
+    }
+    throw error;
+  }
 
   return {
     kind,

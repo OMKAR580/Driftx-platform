@@ -6,6 +6,7 @@ import { sendTicketEmail } from "@/lib/email";
 import { getDevTicketBooking, isDevTicketMode, markDevTicketBooking } from "@/lib/devTicketStore";
 import { requiredEnv } from "@/lib/env";
 import { signTicket, signPaymentSuccessToken, type TicketPayload } from "@/lib/ticketVerification";
+import { mergeOrderMetadata, releasePendingBookingInventory } from "@/server/bookingInventory";
 import { prisma } from "@/server/db";
 import { reportServerError } from "@/server/log";
 import { rateLimit } from "@/server/security/rateLimit";
@@ -117,23 +118,7 @@ export async function POST(req: Request) {
 
       const failedPaymentOrder = booking?.paymentOrder;
       if (booking && failedPaymentOrder?.providerOrderId === razorpay_order_id && booking.paymentStatus === "PENDING") {
-        const failedBooking = booking;
-        await prisma.$transaction(async (tx) => {
-          await tx.ticketBooking.update({
-            where: { id: bookingId },
-            data: { paymentStatus: "FAILED", bookingStatus: "CANCELLED" },
-          });
-
-          await tx.ticketType.update({
-            where: { id: failedBooking.ticketTypeId },
-            data: { sold: { decrement: failedBooking.quantity } },
-          });
-
-          await tx.paymentOrder.update({
-            where: { id: failedPaymentOrder.id },
-            data: { status: "FAILED" },
-          });
-        });
+        await releasePendingBookingInventory(bookingId, "FAILED");
       }
 
       return NextResponse.json({ error: "Payment verification failed" }, { status: 400 });
@@ -202,11 +187,11 @@ export async function POST(req: Request) {
         where: { id: booking.paymentOrder.id },
         data: {
           status: "SUCCESS",
-          metadata: {
+          metadata: mergeOrderMetadata(booking.paymentOrder.metadata, {
             razorpay_payment_id,
             razorpay_signature,
             verifiedBy: "client-return",
-          },
+          }) as never,
         },
       });
 

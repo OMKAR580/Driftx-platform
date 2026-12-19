@@ -2,12 +2,15 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/server/db";
 import { signTicket } from "@/lib/ticketVerification";
 import { sendTicketEmail } from "@/lib/email";
-import { requireAdmin } from "@/server/auth/requireAdmin";
+import { requireAdminApi } from "@/server/auth/requireAdmin";
 import { reportServerError } from "@/server/log";
 
 export async function POST(req: Request) {
   try {
-    await requireAdmin();
+    const auth = await requireAdminApi();
+    if (!auth) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
 
     const { bookingId } = await req.json();
     if (!bookingId) {

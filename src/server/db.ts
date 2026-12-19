@@ -1,7 +1,7 @@
 import { Pool } from "pg";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@/generated/prisma/client";
-import { requiredEnv } from "@/lib/env";
+import { isProduction, requiredEnv } from "@/lib/env";
 
 const globalForPrisma = globalThis as unknown as {
   prisma?: InstanceType<typeof PrismaClient>;
@@ -18,7 +18,9 @@ export function getPrisma() {
       globalForPrisma.pool ??
       new Pool({
         connectionString: getConnectionString(),
-        max: 20,
+        max: isProduction() ? 3 : 10,
+        idleTimeoutMillis: 20_000,
+        connectionTimeoutMillis: 10_000,
       });
 
     globalForPrisma.pool = pool;

@@ -6,6 +6,7 @@ import { calculateBookingPrice, calculateMockBookingPrice, type PricingResult } 
 import { createDevTicketBooking, isDevTicketMode } from "@/lib/devTicketStore";
 import { isProduction } from "@/lib/env";
 import { getRazorpayInstance, getRazorpayPublicKeyId, type RazorpayOrder } from "@/lib/razorpay";
+import { releasePendingBookingInventory } from "@/server/bookingInventory";
 import { prisma } from "@/server/db";
 import { reportServerError } from "@/server/log";
 import { rateLimit } from "@/server/security/rateLimit";
@@ -154,23 +155,24 @@ export async function POST(req: Request) {
     }
 
     const bookingRefId = generateBookingRef();
-    const { order: razorpayOrder, devGateway } = await createPaymentGatewayOrder({
-      amount: pricing.totalAmountPaise,
-      currency: "INR",
-      receipt: bookingRefId,
-      notes: {
-        eventId,
-        ticketTypeId,
-        zoneId,
-        bookingRefId,
-        customerEmail: attendee.email.toLowerCase(),
-      },
-    });
-
     let bookingId: string;
-    let usedDevStore = devMode || devGateway;
+    let razorpayOrder: RazorpayOrder;
+    let usedDevStore = devMode;
 
-    if (devMode || devGateway) {
+    if (devMode) {
+      const gatewayResult = await createPaymentGatewayOrder({
+        amount: pricing.totalAmountPaise,
+        currency: "INR",
+        receipt: bookingRefId,
+        notes: {
+          eventId: pricing.eventId,
+          ticketTypeId: pricing.ticketTypeId,
+          zoneId: pricing.zoneId,
+          bookingRefId,
+          customerEmail: email,
+        },
+      });
+      razorpayOrder = gatewayResult.order;
       const devBooking = createDevTicketBooking({
         razorpayOrderId: razorpayOrder.id,
         attendee,
@@ -178,10 +180,12 @@ export async function POST(req: Request) {
       });
       bookingId = devBooking.id;
     } else {
+      let reserved: { bookingId: string; paymentOrderId: string } | null = null;
+
       try {
-        const result = await prisma.$transaction(async (tx) => {
+        reserved = await prisma.$transaction(async (tx) => {
           const ticketType = await tx.ticketType.findUnique({
-            where: { id: ticketTypeId },
+            where: { id: pricing.ticketTypeId },
             select: { id: true, capacity: true, sold: true },
           });
 
@@ -189,8 +193,8 @@ export async function POST(req: Request) {
 
           const reserveWhere =
             ticketType.capacity > 0
-              ? { id: ticketTypeId, sold: { lte: ticketType.capacity - pricing.quantity } }
-              : { id: ticketTypeId };
+              ? { id: pricing.ticketTypeId, sold: { lte: ticketType.capacity - pricing.quantity } }
+              : { id: pricing.ticketTypeId };
 
           const reservation = await tx.ticketType.updateMany({
             where: reserveWhere,
@@ -203,22 +207,20 @@ export async function POST(req: Request) {
 
           const paymentOrder = await tx.paymentOrder.create({
             data: {
-              id: razorpayOrder.id,
               amountPaise: pricing.totalAmountPaise,
               currency: "INR",
               status: "PENDING",
               purpose: `DriftX Karting Pass: ${pricing.eventName}`,
               customerName: attendee.fullName,
-              customerEmail: attendee.email.toLowerCase(),
+              customerEmail: email,
               customerPhone: attendee.phone,
               provider: "razorpay",
-              providerOrderId: razorpayOrder.id,
               expiresAt: new Date(Date.now() + ORDER_EXPIRY_MS),
               metadata: {
                 bookingRefId,
-                eventId,
-                ticketTypeId,
-                zoneId,
+                eventId: pricing.eventId,
+                ticketTypeId: pricing.ticketTypeId,
+                zoneId: pricing.zoneId,
                 reservedQuantity: pricing.quantity,
               },
             },
@@ -226,16 +228,16 @@ export async function POST(req: Request) {
 
           const booking = await tx.ticketBooking.create({
             data: {
-              eventId,
-              ticketTypeId,
-              zoneId,
+              eventId: pricing.eventId,
+              ticketTypeId: pricing.ticketTypeId,
+              zoneId: pricing.zoneId,
               zoneName: pricing.zoneName,
               quantity: pricing.quantity,
               amount: pricing.totalAmountPaise,
               bookingStatus: "INITIATED",
               paymentStatus: "PENDING",
               userName: attendee.fullName,
-              email: attendee.email.toLowerCase(),
+              email,
               phone: attendee.phone,
               city: attendee.city ?? "",
               bookingRefId,
@@ -243,22 +245,74 @@ export async function POST(req: Request) {
               attendees: {
                 create: Array.from({ length: pricing.quantity }, (_, index) => ({
                   name: index === 0 ? attendee.fullName : `Guest ${index + 1} of ${attendee.fullName}`,
-                  email: index === 0 ? attendee.email.toLowerCase() : null,
+                  email: index === 0 ? email : null,
                   phone: index === 0 ? attendee.phone : null,
                 })),
               },
             },
           });
 
-          return { bookingId: booking.id };
+          return { bookingId: booking.id, paymentOrderId: paymentOrder.id };
         });
-
-        bookingId = result.bookingId;
       } catch (error) {
         if (isProduction() || !isDevTicketMode() || !isDatabaseConnectionError(error)) {
           throw error;
         }
+        usedDevStore = true;
+      }
 
+      if (reserved) {
+        try {
+          const gatewayResult = await createPaymentGatewayOrder({
+            amount: pricing.totalAmountPaise,
+            currency: "INR",
+            receipt: bookingRefId,
+            notes: {
+              eventId: pricing.eventId,
+              ticketTypeId: pricing.ticketTypeId,
+              zoneId: pricing.zoneId,
+              bookingRefId,
+              customerEmail: email,
+            },
+          });
+          razorpayOrder = gatewayResult.order;
+
+          if (gatewayResult.devGateway) {
+            await releasePendingBookingInventory(reserved.bookingId, "CANCELLED");
+            const devBooking = createDevTicketBooking({
+              razorpayOrderId: razorpayOrder.id,
+              attendee,
+              pricing,
+            });
+            bookingId = devBooking.id;
+            usedDevStore = true;
+          } else {
+            await prisma.paymentOrder.update({
+              where: { id: reserved.paymentOrderId },
+              data: { providerOrderId: razorpayOrder.id },
+            });
+            bookingId = reserved.bookingId;
+          }
+        } catch (gatewayError) {
+          await releasePendingBookingInventory(reserved.bookingId, "FAILED").catch((releaseErr) => {
+            reportServerError("Failed to release reserved inventory after gateway error", releaseErr);
+          });
+          throw gatewayError;
+        }
+      } else {
+        const gatewayResult = await createPaymentGatewayOrder({
+          amount: pricing.totalAmountPaise,
+          currency: "INR",
+          receipt: bookingRefId,
+          notes: {
+            eventId: pricing.eventId,
+            ticketTypeId: pricing.ticketTypeId,
+            zoneId: pricing.zoneId,
+            bookingRefId,
+            customerEmail: email,
+          },
+        });
+        razorpayOrder = gatewayResult.order;
         const devBooking = createDevTicketBooking({
           razorpayOrderId: razorpayOrder.id,
           attendee,
@@ -274,7 +328,7 @@ export async function POST(req: Request) {
       amount: pricing.totalAmountPaise,
       currency: "INR",
       bookingId,
-      keyId: getRazorpayPublicKeyId(),
+      keyId: usedDevStore ? (process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ?? process.env.RAZORPAY_KEY_ID ?? "rzp_test_demo") : getRazorpayPublicKeyId(),
       pricingSummary: pricing,
       devMode: usedDevStore || undefined,
     });

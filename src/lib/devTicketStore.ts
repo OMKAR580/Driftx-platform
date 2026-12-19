@@ -91,6 +91,16 @@ export function getDevTicketBooking(bookingId: string) {
   return loadStore().get(bookingId) ?? null;
 }
 
+export function getDevTicketBookingByOrderId(razorpayOrderId: string) {
+  if (!isDevTicketMode()) return null;
+  for (const booking of loadStore().values()) {
+    if (booking.razorpayOrderId === razorpayOrderId) {
+      return booking;
+    }
+  }
+  return null;
+}
+
 export function markDevTicketBooking(bookingId: string, status: DevTicketBooking["status"]) {
   const store = loadStore();
   const booking = getDevTicketBooking(bookingId);

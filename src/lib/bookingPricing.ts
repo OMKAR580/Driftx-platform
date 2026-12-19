@@ -83,11 +83,12 @@ export async function calculateBookingPrice(
 
     if (dbEvent.ticketTypes.length === 0) {
       for (const mockTt of MOCK_TICKET_TYPES) {
+        const ticketId = `${mockEvent.id}_${mockTt.id}`;
         const createdTt = await prisma.ticketType.upsert({
-          where: { id: mockTt.id },
+          where: { id: ticketId },
           update: {},
           create: {
-            id: mockTt.id,
+            id: ticketId,
             eventId: mockEvent.id,
             name: mockTt.name,
             price: mockTt.price * 100, // save in paise
@@ -102,7 +103,9 @@ export async function calculateBookingPrice(
   const eventName = dbEvent.title;
   if (!dbEvent.isActive) return null;
 
-  const dbTicketType = dbEvent.ticketTypes.find(tt => tt.id === ticketTypeId);
+  const dbTicketType = dbEvent.ticketTypes.find(
+    (tt) => tt.id === ticketTypeId || tt.id === `${eventId}_${ticketTypeId}`,
+  );
   if (!dbTicketType) return null;
   
   const ticketTypeName = dbTicketType.name;
@@ -126,7 +129,7 @@ export async function calculateBookingPrice(
   return {
     eventId,
     eventName,
-    ticketTypeId,
+    ticketTypeId: dbTicketType.id,
     ticketTypeName,
     zoneId,
     zoneName: zone.name,

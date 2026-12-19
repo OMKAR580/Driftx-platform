@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { NextResponse } from "next/server";
 
 import { requiredEnv } from "@/lib/env";
+import { mergeOrderMetadata, releasePendingBookingInventory } from "@/server/bookingInventory";
 import { prisma } from "@/server/db";
 import { reportServerError } from "@/server/log";
 
@@ -20,34 +21,21 @@ function timingSafeHexEqual(left: string, right: string) {
 }
 
 async function releasePendingBookings(paymentOrderId: string) {
-  await prisma.$transaction(async (tx) => {
-    const bookings = await tx.ticketBooking.findMany({
-      where: {
-        paymentOrderId,
-        paymentStatus: "PENDING",
-      },
-      select: { id: true, ticketTypeId: true, quantity: true },
-    });
+  const bookings = await prisma.ticketBooking.findMany({
+    where: {
+      paymentOrderId,
+      paymentStatus: "PENDING",
+    },
+    select: { id: true },
+  });
 
-    for (const booking of bookings) {
-      await tx.ticketBooking.update({
-        where: { id: booking.id },
-        data: {
-          paymentStatus: "FAILED",
-          bookingStatus: "CANCELLED",
-        },
-      });
+  for (const booking of bookings) {
+    await releasePendingBookingInventory(booking.id, "FAILED");
+  }
 
-      await tx.ticketType.update({
-        where: { id: booking.ticketTypeId },
-        data: { sold: { decrement: booking.quantity } },
-      });
-    }
-
-    await tx.paymentOrder.update({
-      where: { id: paymentOrderId },
-      data: { status: "FAILED" },
-    });
+  await prisma.paymentOrder.updateMany({
+    where: { id: paymentOrderId, status: "PENDING" },
+    data: { status: "FAILED" },
   });
 }
 
@@ -93,6 +81,12 @@ export async function POST(req: Request) {
         if (paymentOrder.status === "SUCCESS") return;
 
         if (paymentOrder.status !== "PENDING") {
+          reportServerError("Razorpay payment captured for non-pending order; requires manual review", {
+            paymentOrderId: paymentOrder.id,
+            razorpayOrderId,
+            razorpayPaymentId,
+            currentStatus: paymentOrder.status,
+          });
           return;
         }
 
@@ -100,10 +94,10 @@ export async function POST(req: Request) {
           where: { id: paymentOrder.id },
           data: {
             status: "SUCCESS",
-            metadata: {
+            metadata: mergeOrderMetadata(paymentOrder.metadata, {
               razorpay_payment_id: razorpayPaymentId,
               webhook_event: eventType,
-            },
+            }) as never,
           },
         });
 

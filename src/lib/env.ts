@@ -14,5 +14,5 @@ export function requiredEnv(name: string, devFallback?: string) {
 }
 
 export function publicAppUrl() {
-  return requiredEnv("NEXT_PUBLIC_APP_URL", "http://localhost:3000");
+  return requiredEnv("NEXT_PUBLIC_APP_URL", "http://localhost:3000").replace(/\/+$/, "");
 }

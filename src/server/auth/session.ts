@@ -8,20 +8,22 @@ export type AdminSession = {
   role?: "SUPERADMIN" | "ADMIN";
 };
 
-const sessionOptions: SessionOptions = {
-  cookieName: "dx_admin",
-  ttl: 60 * 60 * 8,
-  password: requiredEnv("SESSION_SECRET"),
-  cookieOptions: {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    path: "/",
-  },
-};
+function getSessionOptions(): SessionOptions {
+  return {
+    cookieName: "dx_admin",
+    ttl: 60 * 60 * 8,
+    password: requiredEnv("SESSION_SECRET"),
+    cookieOptions: {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      path: "/",
+    },
+  };
+}
 
 export async function getAdminSession(): Promise<IronSession<AdminSession>> {
-  return getIronSession<AdminSession>(await cookies(), sessionOptions);
+  return getIronSession<AdminSession>(await cookies(), getSessionOptions());
 }
 
 export async function destroyAdminSession() {

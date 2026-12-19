@@ -51,15 +51,6 @@ export async function POST(req: Request) {
             bookingStatus: status === "SUCCESS" ? "CONFIRMED" : "CANCELLED",
           },
         });
-
-        if (status === "SUCCESS") {
-          await tx.ticketType.update({
-            where: { id: booking.ticketTypeId },
-            data: {
-              sold: { increment: booking.quantity },
-            },
-          });
-        }
       }
     });
 

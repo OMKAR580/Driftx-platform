@@ -4,6 +4,8 @@ import { prisma } from '@/server/db';
 import { CheckCircle, Calendar, MapPin, Ticket } from 'lucide-react';
 import { cookies } from 'next/headers';
 import { verifyPaymentSuccessToken } from '@/lib/ticketVerification';
+import { getDevTicketBookingByOrderId, isDevTicketMode } from '@/lib/devTicketStore';
+import { MOCK_EVENTS } from '@/components/tickets/ticketData';
 
 
 
@@ -42,15 +44,73 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
     );
   }
 
-  const booking = await prisma.ticketBooking.findFirst({
-    where: { paymentOrderId: orderId },
-    include: {
-      event: true,
-      ticketType: true,
-    }
-  });
+  type SuccessViewData = {
+    bookingRefId: string;
+    quantity: number;
+    ticketTypeName: string;
+    amountPaise: number;
+    eventTitle: string;
+    eventDate: string | Date;
+    eventLocation: string;
+    userName: string;
+    email: string;
+    phone: string;
+  };
 
-  if (!booking || booking.paymentStatus !== 'SUCCESS') {
+  let viewData: SuccessViewData | null = null;
+
+  try {
+    const booking = await prisma.ticketBooking.findFirst({
+      where: {
+        OR: [
+          { paymentOrderId: orderId },
+          { paymentOrder: { providerOrderId: orderId } },
+        ],
+      },
+      include: {
+        event: true,
+        ticketType: true,
+      },
+    });
+
+    if (booking && booking.paymentStatus === 'SUCCESS') {
+      viewData = {
+        bookingRefId: booking.bookingRefId,
+        quantity: booking.quantity,
+        ticketTypeName: booking.ticketType.name,
+        amountPaise: booking.amount,
+        eventTitle: booking.event.title,
+        eventDate: booking.event.date,
+        eventLocation: booking.event.location,
+        userName: booking.userName,
+        email: booking.email,
+        phone: booking.phone,
+      };
+    }
+  } catch {
+    // Fall through to devTicketStore when DB is unavailable in dev mode.
+  }
+
+  if (!viewData && isDevTicketMode()) {
+    const devBooking = getDevTicketBookingByOrderId(orderId);
+    if (devBooking && devBooking.status === 'SUCCESS') {
+      const mockEvent = MOCK_EVENTS.find((e) => e.id === devBooking.pricing.eventId);
+      viewData = {
+        bookingRefId: devBooking.bookingRefId,
+        quantity: devBooking.pricing.quantity,
+        ticketTypeName: devBooking.pricing.ticketTypeName,
+        amountPaise: devBooking.pricing.totalAmountPaise,
+        eventTitle: devBooking.pricing.eventName,
+        eventDate: mockEvent?.date ?? new Date().toISOString(),
+        eventLocation: mockEvent ? `${mockEvent.venue}, ${mockEvent.city}` : devBooking.pricing.zoneName,
+        userName: devBooking.attendee.fullName,
+        email: devBooking.attendee.email,
+        phone: devBooking.attendee.phone,
+      };
+    }
+  }
+
+  if (!viewData) {
     return (
       <div className="min-h-screen pt-32 pb-12 dx-bg flex items-center justify-center">
          <div className="text-center">
@@ -70,7 +130,7 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
             <CheckCircle className="w-10 h-10 text-[#10b981]" />
           </div>
           <h1 className="text-4xl font-bold mb-4 text-[#10b981]">Booking Confirmed!</h1>
-          <p className="text-xl text-[var(--fg-1)]">Your tickets to {booking.event.title} are secured.</p>
+          <p className="text-xl text-[var(--fg-1)]">Your tickets to {viewData.eventTitle} are secured.</p>
         </div>
 
         <div className="dx-hover-card rounded-2xl border border-[var(--stroke)] bg-[var(--card)] overflow-hidden">
@@ -79,7 +139,7 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
               <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0d0d0f]"></div>
 
               <div className="text-sm uppercase tracking-widest mb-1 opacity-80">Booking Reference</div>
-              <div className="text-3xl font-bold tracking-wider">{booking.bookingRefId}</div>
+              <div className="text-3xl font-bold tracking-wider">{viewData.bookingRefId}</div>
            </div>
 
            <div className="p-8 space-y-6">
@@ -89,8 +149,8 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
                  </div>
                  <div>
                     <div className="text-sm text-[var(--fg-1)] mb-1">Ticket Details</div>
-                    <div className="font-bold text-lg">{booking.quantity}x {booking.ticketType.name}</div>
-                    <div className="text-white mt-1">₹{booking.amount / 100}</div>
+                    <div className="font-bold text-lg">{viewData.quantity}x {viewData.ticketTypeName}</div>
+                    <div className="text-white mt-1">₹{viewData.amountPaise / 100}</div>
                  </div>
               </div>
 
@@ -101,7 +161,7 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
                        Date
                     </div>
                     <div className="font-semibold text-white">
-                      {new Date(booking.event.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                      {new Date(viewData.eventDate).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
                     </div>
                  </div>
                  <div>
@@ -109,14 +169,14 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
                        <MapPin className="w-4 h-4 text-[var(--accent)]" />
                        Location
                     </div>
-                    <div className="font-semibold text-white">{booking.event.location}</div>
+                    <div className="font-semibold text-white">{viewData.eventLocation}</div>
                  </div>
               </div>
 
               <div className="border-t border-[var(--stroke)] pt-6">
                  <div className="text-sm text-[var(--fg-1)] mb-1">Attendee</div>
-                 <div className="font-bold text-white text-lg">{booking.userName}</div>
-                 <div className="text-[var(--fg-1)]">{booking.email} | {booking.phone}</div>
+                 <div className="font-bold text-white text-lg">{viewData.userName}</div>
+                 <div className="text-[var(--fg-1)]">{viewData.email} | {viewData.phone}</div>
               </div>
            </div>
         </div>

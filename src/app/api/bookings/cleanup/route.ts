@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { isProduction } from "@/lib/env";
+import { releasePendingBookingInventory } from "@/server/bookingInventory";
 import { prisma } from "@/server/db";
 import { reportServerError } from "@/server/log";
 
@@ -25,38 +26,14 @@ export async function GET(req: Request) {
           status: "PENDING",
         },
       },
-      include: {
-        paymentOrder: true,
-      },
+      select: { id: true },
     });
 
     let cleanedUpCount = 0;
 
     for (const booking of expiredBookings) {
-      if (!booking.paymentOrder) continue;
-
-      await prisma.$transaction(async (tx) => {
-        await tx.paymentOrder.update({
-          where: { id: booking.paymentOrder!.id },
-          data: { status: "CANCELLED" },
-        });
-
-        await tx.ticketBooking.update({
-          where: { id: booking.id },
-          data: {
-            paymentStatus: "FAILED",
-            bookingStatus: "CANCELLED",
-          },
-        });
-
-        await tx.ticketType.update({
-          where: { id: booking.ticketTypeId },
-          data: {
-            sold: { decrement: booking.quantity },
-          },
-        });
-      });
-      cleanedUpCount++;
+      const released = await releasePendingBookingInventory(booking.id, "CANCELLED");
+      if (released) cleanedUpCount++;
     }
 
     return NextResponse.json({
