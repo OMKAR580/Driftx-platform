@@ -18,9 +18,10 @@ export function getPrisma() {
       globalForPrisma.pool ??
       new Pool({
         connectionString: getConnectionString(),
-        max: isProduction() ? 3 : 10,
-        idleTimeoutMillis: 20_000,
+        max: isProduction() ? 2 : 3,
+        idleTimeoutMillis: 15_000,
         connectionTimeoutMillis: 10_000,
+        allowExitOnIdle: true,
       });
 
     globalForPrisma.pool = pool;

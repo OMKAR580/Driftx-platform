@@ -59,14 +59,22 @@ function errorStatusCode(error: unknown) {
 }
 
 function isDatabaseConnectionError(error: unknown) {
+  const name = error instanceof Error ? error.name.toLowerCase() : "";
   const message = errorMessage(error).toLowerCase();
   const cause = (error as { cause?: { message?: string; originalMessage?: string } })?.cause;
   const causeMessage = `${cause?.message ?? ""} ${cause?.originalMessage ?? ""}`.toLowerCase();
 
-  return [message, causeMessage].some((text) =>
-    ["driveradaptererror", "enotfound", "tenant/user", "database", "connection"].some((needle) =>
-      text.includes(needle),
-    ),
+  return [name, message, causeMessage].some((text) =>
+    [
+      "driveradaptererror",
+      "emaxconnsession",
+      "max clients reached",
+      "session mode",
+      "enotfound",
+      "tenant/user",
+      "database",
+      "connection",
+    ].some((needle) => text.includes(needle)),
   );
 }
 
