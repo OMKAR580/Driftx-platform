@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { CinematicPreloader } from "@/components/site/CinematicPreloader";
-import { CustomCursor } from "@/components/site/CustomCursor";
 
 export const metadata: Metadata = {
   title: {
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
 const hydrationAttributeGuardScript =
   "try{var clean=function(root){if(!root)return;if(root.nodeType===1&&root.hasAttribute&&root.hasAttribute('fdprocessedid'))root.removeAttribute('fdprocessedid');if(root.querySelectorAll)root.querySelectorAll('[fdprocessedid]').forEach(function(el){el.removeAttribute('fdprocessedid')})};clean(document);var observer=new MutationObserver(function(records){records.forEach(function(record){if(record.type==='attributes')clean(record.target);record.addedNodes&&record.addedNodes.forEach(clean)})});observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['fdprocessedid']});setTimeout(function(){observer.disconnect()},5000)}catch(e){}";
 const themeScript =
-  "try{var t=localStorage.getItem('driftx-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){}";
+  "try{var t=localStorage.getItem('driftx-theme');if(t!=='red'&&t!=='green'){t='red'}document.documentElement.dataset.theme=t}catch(e){}";
 
 export default function RootLayout({
   children,
@@ -31,7 +30,6 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: hydrationAttributeGuardScript }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <CinematicPreloader />
-        <CustomCursor />
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

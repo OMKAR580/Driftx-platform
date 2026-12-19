@@ -11,6 +11,7 @@ import { LeadForms } from "@/components/site/LeadForms";
 import { LiveEventSimulation } from "@/components/site/LiveEventSimulation";
 import { MediaGallery } from "@/components/site/MediaGallery";
 import { Navbar } from "@/components/site/Navbar";
+import { Footer } from "@/components/site/Footer";
 import { SocialProof } from "@/components/site/SocialProof";
 import { Collaborators } from "@/components/site/Collaborators";
 import { CircularGallery } from "@/components/ui/circular-gallery";
@@ -84,7 +85,7 @@ export default async function Home() {
 
       <section id="hero" className="relative min-h-[92vh] overflow-hidden pt-24">
         <HeroCinematicMedia videoSrc={heroMedia.video} posterSrc={heroMedia.poster} />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_45%_at_72%_28%,rgba(var(--accent-rgb),0.22),transparent_65%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_45%_at_72%_28%,rgba(var(--accent-rgb),0.06),transparent_65%)]" />
 
         <div className="pointer-events-none relative z-10 mx-auto flex min-h-[calc(92vh-6rem)] w-full max-w-7xl flex-col justify-center px-4 pb-12 sm:px-6">
           <div className="pointer-events-auto max-w-[660px] lg:max-w-[640px] xl:max-w-[660px]">
@@ -96,16 +97,24 @@ export default async function Home() {
             </Reveal>
 
             <Reveal delay={0.05} y={24}>
-              <h1 className="mt-6 font-mono text-5xl font-black uppercase leading-[0.95] tracking-normal sm:text-6xl xl:text-7xl">
-                <span className="bg-gradient-to-r from-[var(--hero-gradient-from)] to-[var(--hero-gradient-to)] bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(74,222,128,0.5)]">DriftX turns karting into </span>
-                <span className="text-white">a premium race-day experience.</span>
+              <h1 className="mt-6 font-sans text-4xl font-bold leading-[1.04] tracking-[-0.03em] sm:text-6xl xl:text-[4.25rem]">
+                <span className="block text-[var(--hero-gradient-from)]">DriftX turns karting</span>
+                <span
+                  className="block font-normal italic text-white"
+                  style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif' }}
+                >
+                  <span className="text-[var(--gold)]">&amp;</span> campus race nights
+                </span>
+                <span className="block text-[var(--hero-gradient-from)]">
+                  into pure adrenaline<span className="text-[var(--gold)]">.</span>
+                </span>
               </h1>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <p className="mt-6 max-w-2xl text-base leading-7 text-white/75 sm:text-lg">
-                Book tickets for upcoming karting events, run student race nights, and give sponsors
-                a sharp, media-ready track platform built for colleges and organizations.
+              <p className="mt-6 max-w-xl font-sans text-base leading-7 text-white/70 sm:text-lg">
+                Engineered for high-energy Indian campuses and corporate cups. Book timed karting
+                heats, digital passes, and sponsor-ready race nights in seconds.
               </p>
             </Reveal>
 
@@ -390,33 +399,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer id="contact" className="border-t border-[var(--stroke)] py-10">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 sm:px-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="font-mono text-lg text-[var(--fg-0)]">DriftX India</div>
-            <div className="mt-1 text-sm text-[var(--fg-1)]">
-              Premium go-karting events, ticketing, and sponsor-ready race experiences.
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-3 text-sm text-[var(--fg-1)]">
-            <Link className="hover:text-[var(--fg-0)]" href="/events">
-              Events & Tickets
-            </Link>
-            <a className="hover:text-[var(--fg-0)]" href="#packages">
-              Packages
-            </a>
-            <a className="hover:text-[var(--fg-0)]" href="#media">
-              Media
-            </a>
-            <Link className="hover:text-[var(--fg-0)]" href="/admin/login">
-              Admin
-            </Link>
-          </div>
-          <div className="text-xs text-[var(--fg-1)]">
-            Copyright {new Date().getFullYear()} DriftX India.
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

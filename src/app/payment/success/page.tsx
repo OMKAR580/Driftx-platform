@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { prisma } from '@/server/db';
-import { CheckCircle, Calendar, MapPin, Ticket } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 import { cookies } from 'next/headers';
 import { verifyPaymentSuccessToken, signTicket } from '@/lib/ticketVerification';
 import { getDevTicketBookingByOrderId, isDevTicketMode } from '@/lib/devTicketStore';
@@ -153,82 +153,37 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
   });
 
   return (
-    <div className="min-h-screen pt-32 pb-12 dx-bg">
-      <div className="max-w-2xl mx-auto px-6">
-        <div className="text-center mb-12">
-          <div className="w-20 h-20 bg-[#10b981] bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
-            <CheckCircle className="w-10 h-10 text-[#10b981]" />
+    <div className="min-h-screen pt-32 pb-16 dx-bg">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10">
+          <div className="w-16 h-16 bg-emerald-500/15 border border-emerald-500/30 rounded-full flex items-center justify-center mx-auto mb-5">
+            <CheckCircle className="w-8 h-8 text-emerald-400" />
           </div>
-          <h1 className="text-4xl font-bold mb-4 text-[#10b981]">Booking Confirmed!</h1>
-          <p className="text-xl text-[var(--fg-1)]">Your tickets to {viewData.eventTitle} are secured.</p>
+          <h1 className="text-3xl sm:text-4xl font-bold mb-3 text-white">Booking Confirmed!</h1>
+          <p className="text-base sm:text-lg text-[var(--fg-1)]">
+            Your official pass for <span className="text-white font-semibold">{viewData.eventTitle}</span> is ready below.
+          </p>
         </div>
 
-        <div className="dx-hover-card rounded-2xl border border-[var(--stroke)] bg-[var(--card)] overflow-hidden">
-           <div className="bg-[var(--accent)] p-6 text-center text-white relative">
-              <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0d0d0f]"></div>
-              <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#0d0d0f]"></div>
+        <TicketPassActions
+          pass={{
+            bookingRefId: viewData.bookingRefId,
+            eventTitle: viewData.eventTitle,
+            eventDateLabel,
+            eventLocation: viewData.eventLocation,
+            attendeeName: viewData.userName,
+            attendeeEmail: viewData.email,
+            attendeePhone: viewData.phone,
+            ticketTypeName: viewData.ticketTypeName,
+            zoneName: viewData.zoneName,
+            quantity: viewData.quantity,
+            amountRupees: Math.round(viewData.amountPaise / 100),
+            ticketToken,
+          }}
+        />
 
-              <div className="text-sm uppercase tracking-widest mb-1 opacity-80">Booking Reference</div>
-              <div className="text-3xl font-bold tracking-wider">{viewData.bookingRefId}</div>
-           </div>
-
-           <div className="p-8 space-y-6">
-              <div className="flex items-start gap-4">
-                 <div className="w-12 h-12 rounded-xl bg-[#1a0000] flex items-center justify-center flex-shrink-0">
-                    <Ticket className="w-6 h-6 text-[var(--accent)]" />
-                 </div>
-                 <div>
-                    <div className="text-sm text-[var(--fg-1)] mb-1">Ticket Details</div>
-                    <div className="font-bold text-lg">{viewData.quantity}x {viewData.ticketTypeName}</div>
-                    <div className="text-white mt-1">₹{viewData.amountPaise / 100}</div>
-                 </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-[var(--stroke)] pt-6">
-                 <div>
-                    <div className="flex items-center gap-2 text-sm text-[var(--fg-1)] mb-1">
-                       <Calendar className="w-4 h-4 text-[var(--accent)]" />
-                       Date
-                    </div>
-                    <div className="font-semibold text-white">
-                      {new Date(viewData.eventDate).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-                    </div>
-                 </div>
-                 <div>
-                    <div className="flex items-center gap-2 text-sm text-[var(--fg-1)] mb-1">
-                       <MapPin className="w-4 h-4 text-[var(--accent)]" />
-                       Location
-                    </div>
-                    <div className="font-semibold text-white">{viewData.eventLocation}</div>
-                 </div>
-              </div>
-
-              <div className="border-t border-[var(--stroke)] pt-6">
-                 <div className="text-sm text-[var(--fg-1)] mb-1">Attendee</div>
-                 <div className="font-bold text-white text-lg">{viewData.userName}</div>
-                 <div className="text-[var(--fg-1)]">{viewData.email} | {viewData.phone}</div>
-              </div>
-
-              <TicketPassActions
-                pass={{
-                  bookingRefId: viewData.bookingRefId,
-                  eventTitle: viewData.eventTitle,
-                  eventDateLabel,
-                  eventLocation: viewData.eventLocation,
-                  attendeeName: viewData.userName,
-                  attendeeEmail: viewData.email,
-                  ticketTypeName: viewData.ticketTypeName,
-                  zoneName: viewData.zoneName,
-                  quantity: viewData.quantity,
-                  amountRupees: Math.round(viewData.amountPaise / 100),
-                  ticketToken,
-                }}
-              />
-           </div>
-        </div>
-
-        <div className="mt-12 text-center space-x-4">
-           <Link href="/events" className="inline-block px-8 py-4 border border-[var(--stroke)] bg-[rgba(0,0,0,0.5)] text-white font-bold rounded-xl hover:bg-[rgba(255,255,255,0.1)] transition-colors">
+        <div className="mt-12 text-center">
+           <Link href="/events" className="inline-block px-8 py-3.5 border border-[var(--stroke)] bg-white/[0.04] text-white font-bold rounded-full hover:bg-white/[0.1] transition-colors">
               Browse More Events
            </Link>
         </div>

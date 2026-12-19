@@ -1,13 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { StylizedKart } from "@/components/three/StylizedKart";
 import { RacingEnvironment } from "@/components/three/RacingEnvironment";
 
+function getActiveTheme(): "red" | "green" {
+  if (typeof document === "undefined") return "red";
+  return document.documentElement.dataset.theme === "green" ? "green" : "red";
+}
+
+function subscribeTheme(onChange: () => void) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("driftx-theme-change", onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener("driftx-theme-change", onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
 export function HeroKartScene() {
   const [hovered, setHovered] = useState(false);
+  const theme = useSyncExternalStore(subscribeTheme, getActiveTheme, () => "red");
+  const accentLight = theme === "green" ? "#4ade80" : "#dc2626";
 
   return (
     <div 
@@ -21,11 +38,11 @@ export function HeroKartScene() {
         camera={{ position: [5, 2.5, 4], fov: 42 }} // 3/4 front view
         gl={{ antialias: true, alpha: true }}
       >
-        <ambientLight intensity={0.55} color="#f8fffb" />
+        <ambientLight intensity={0.55} color="#f8fafc" />
         <directionalLight position={[0, 8, 0]} intensity={1.45} color="#ffffff" />
-        <directionalLight position={[6, 3, -6]} intensity={3} color="#4ade80" />
+        <directionalLight position={[6, 3, -6]} intensity={3} color={accentLight} />
         <directionalLight position={[-4, 2, 6]} intensity={0.9} color="#e2e8f0" />
-        <pointLight position={[0, -0.2, 0]} intensity={1.8} color="#4ade80" distance={5} />
+        <pointLight position={[0, -0.2, 0]} intensity={1.8} color={accentLight} distance={5} />
 
         <group position={[0, -0.6, 0]}>
           <StylizedKart />

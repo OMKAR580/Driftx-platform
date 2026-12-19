@@ -4,113 +4,178 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function CinematicPreloader() {
-  const [loading, setLoading] = useState(true);
-  const [progress, setProgress] = useState(0);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [phase, setPhase] = useState<"tagline" | "brand" | "off">("tagline");
 
   useEffect(() => {
-    // Check for reduced motion preference
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setTimeout(() => {
-      setPrefersReducedMotion(mediaQuery.matches);
-    }, 0);
-
-    // Skip if already seen in this session or reduced motion preferred
-    if (sessionStorage.getItem("driftx_intro_seen") || mediaQuery.matches) {
-      setTimeout(() => {
-        setLoading(false);
-      }, 0);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || sessionStorage.getItem("driftx_intro_seen")) {
       return;
     }
 
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setTimeout(() => {
-            setLoading(false);
-            sessionStorage.setItem("driftx_intro_seen", "true");
-          }, 800);
-          return 100;
-        }
-        return prev + Math.floor(Math.random() * 15) + 5;
-      });
-    }, 150);
+    const showTimer = window.setTimeout(() => {
+      setVisible(true);
+    }, 0);
 
-    return () => clearInterval(interval);
+    const t1 = window.setTimeout(() => setPhase("brand"), 1250);
+    const t2 = window.setTimeout(() => setPhase("off"), 2550);
+    const t3 = window.setTimeout(() => {
+      setVisible(false);
+      sessionStorage.setItem("driftx_intro_seen", "true");
+    }, 3250);
+
+    return () => {
+      window.clearTimeout(showTimer);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
   }, []);
 
   const handleSkip = () => {
-    setLoading(false);
+    setVisible(false);
     sessionStorage.setItem("driftx_intro_seen", "true");
   };
 
-  if (prefersReducedMotion) return null;
+  const lampRotate = phase === "tagline" ? -28 : phase === "brand" ? 12 : 4;
+  const lightOn = phase !== "off";
 
   return (
     <AnimatePresence>
-      {loading && (
+      {visible && (
         <motion.div
-          key="preloader"
+          key="spotlight-preloader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, y: "-100%" }}
-          transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#050505] overflow-hidden"
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[99999] flex items-center justify-center overflow-hidden bg-[#040405]"
         >
-          {/* Background Grid & Red Glow */}
-          <div className="absolute inset-0 opacity-20 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px]" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[var(--accent)] rounded-full opacity-[0.08] blur-[100px]" />
-          
-          <div className="relative z-10 w-full max-w-sm px-6 flex flex-col items-center">
-            {/* Identity */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-center"
-            >
-              <div className="text-xs font-semibold tracking-[0.3em] text-[var(--accent)] mb-3">DRIFTX COMMAND</div>
-              <div className="font-mono text-4xl font-bold text-white tracking-normal">
-                TELEMETRY<br/>
-                <span className="text-white/40">INITIALIZING</span>
-              </div>
-            </motion.div>
+          {/* Ambient red + white radial glow when lamp is on */}
+          <motion.div
+            aria-hidden="true"
+            animate={{ opacity: lightOn ? 1 : 0 }}
+            transition={{ duration: 0.4 }}
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(52% 42% at 50% 48%, rgba(255, 255, 255, 0.08), rgba(185, 28, 28, 0.14) 50%, transparent 80%)",
+            }}
+          />
 
-            {/* Progress Bar HUD */}
-            <div className="w-full mt-12">
-              <div className="flex justify-between items-end mb-2">
-                 <div className="text-[10px] text-white/50 font-mono tracking-widest uppercase">System Boot</div>
-                 <div className="text-xs text-[var(--accent)] font-mono font-bold">{progress}%</div>
-              </div>
-              <div className="h-1 w-full bg-white/10 rounded-full overflow-hidden relative">
-                 <motion.div 
-                   className="absolute top-0 left-0 h-full bg-[var(--accent)] shadow-[0_0_15px_var(--accent)]"
-                   initial={{ width: "0%" }}
-                   animate={{ width: `${progress}%` }}
-                   transition={{ ease: "linear", duration: 0.2 }}
-                 />
-              </div>
+          {/* Hanging Pendant Lamp + White Light Cone */}
+          <motion.div
+            aria-hidden="true"
+            initial={{ rotate: -42 }}
+            animate={{ rotate: lampRotate }}
+            transition={{
+              type: "spring",
+              stiffness: 55,
+              damping: 14,
+              mass: 1.2,
+            }}
+            style={{ transformOrigin: "50% 0%" }}
+            className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2"
+          >
+            {/* Cord */}
+            <div className="mx-auto h-[24vh] w-[1.5px] bg-gradient-to-b from-white/20 to-[#dc2626]/80" />
+
+            {/* Lamp Shade SVG */}
+            <div className="relative -mt-1 flex flex-col items-center">
+              <svg
+                width="92"
+                height="46"
+                viewBox="0 0 92 46"
+                fill="none"
+                className="relative z-10"
+              >
+                <path
+                  d="M38 4C38 2 41 0 46 0C51 0 54 2 54 4L88 40C90 42 88 44 84 44H8C4 44 2 42 4 40L38 4Z"
+                  fill="#080708"
+                  stroke={lightOn ? "#dc2626" : "rgba(220, 38, 38, 0.35)"}
+                  strokeWidth="1.5"
+                />
+                {/* White Bulb */}
+                <ellipse
+                  cx="46"
+                  cy="43"
+                  rx="36"
+                  ry="4"
+                  fill={lightOn ? "#ffffff" : "#1c1917"}
+                />
+              </svg>
+
+              {/* White Volumetric Spotlight Cone */}
+              <motion.div
+                animate={{
+                  opacity: lightOn ? 0.95 : 0,
+                  scaleY: lightOn ? 1 : 0.85,
+                }}
+                transition={{ duration: 0.35 }}
+                style={{
+                  transformOrigin: "50% 0%",
+                  clipPath: "polygon(36% 0%, 64% 0%, 100% 100%, 0% 100%)",
+                  background:
+                    "linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.10) 55%, transparent 100%)",
+                }}
+                className="-mt-1 h-[42vh] w-[360px] blur-[8px]"
+              />
             </div>
+          </motion.div>
 
-            {/* Skip Button */}
-            <motion.button
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1 }}
-              onClick={handleSkip}
-              className="mt-12 text-[10px] text-white/40 tracking-[0.2em] uppercase hover:text-white transition-colors underline-offset-4 hover:underline"
-            >
-              [ SKIP INTRO ]
-            </motion.button>
+          {/* Center Illuminated Typography */}
+          <div className="relative z-10 mt-10 px-6 text-center select-none">
+            <AnimatePresence mode="wait">
+              {phase === "tagline" ? (
+                <motion.div
+                  key="tagline"
+                  initial={{ opacity: 0, filter: "blur(6px)" }}
+                  animate={{ opacity: 1, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, filter: "blur(6px)" }}
+                  transition={{ duration: 0.45 }}
+                  className="font-mono text-2xl tracking-wide sm:text-4xl"
+                >
+                  <span className="text-white/50">Karting </span>
+                  <span className="font-bold text-[#ef4444] drop-shadow-[0_0_24px_rgba(255,255,255,0.28)]">
+                    Redefined
+                  </span>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="brand"
+                  initial={{ opacity: 0, scale: 0.96, filter: "blur(6px)" }}
+                  animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                  transition={{ duration: 0.45 }}
+                  className="flex items-baseline justify-center gap-2.5"
+                >
+                  <span
+                    className={`font-mono text-5xl font-black tracking-tight transition-all duration-300 sm:text-7xl ${
+                      lightOn
+                        ? "text-[#dc2626] drop-shadow-[0_0_28px_rgba(255,255,255,0.35)]"
+                        : "text-[#b91c1c]"
+                    }`}
+                  >
+                    DRIFTX
+                  </span>
+                  <span
+                    className={`font-mono text-sm font-semibold tracking-[0.22em] transition-colors duration-300 sm:text-base ${
+                      lightOn ? "text-white" : "text-white/70"
+                    }`}
+                  >
+                    INDIA
+                  </span>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
-          {/* Scanner Line */}
-          <motion.div 
-            className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent shadow-[0_0_10px_var(--accent)]"
-            initial={{ y: 0, opacity: 0 }}
-            animate={{ y: "100vh", opacity: [0, 1, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-          />
+          {/* Skip Button */}
+          <button
+            type="button"
+            onClick={handleSkip}
+            className="absolute bottom-6 right-6 z-20 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-white/60 transition hover:border-[#dc2626]/50 hover:text-white"
+          >
+            Skip
+          </button>
         </motion.div>
       )}
     </AnimatePresence>

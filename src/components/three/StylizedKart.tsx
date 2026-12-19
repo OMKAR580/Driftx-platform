@@ -1,14 +1,34 @@
 "use client";
 
-import { useRef } from "react";
+import { useMemo, useRef, useSyncExternalStore } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+
+function getActiveTheme(): "red" | "green" {
+  if (typeof document === "undefined") return "red";
+  return document.documentElement.dataset.theme === "green" ? "green" : "red";
+}
+
+function subscribeTheme(onChange: () => void) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("driftx-theme-change", onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener("driftx-theme-change", onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
 
 export function StylizedKart() {
   const kartRef = useRef<THREE.Group>(null);
   const wheelsRef = useRef<THREE.Mesh[]>([]);
-  const heroGreen = "#4ade80";
-  const heroEmerald = "#10b981";
+  const theme = useSyncExternalStore(subscribeTheme, getActiveTheme, () => "red");
+  const isGreen = theme === "green";
+
+  const bodyColor = isGreen ? "#081510" : "#08080a";
+  const accentColor = isGreen ? "#10b981" : "#991b1b";
+  const neonColor = isGreen ? "#4ade80" : "#dc2626";
+  const hubAccentColor = isGreen ? "#4ade80" : "#d4af37";
 
   // Subtle floating animation and wheel rotation
   useFrame((state) => {
@@ -24,49 +44,61 @@ export function StylizedKart() {
   });
 
   // Materials
-  const bodyMaterial = new THREE.MeshStandardMaterial({
-    color: "#081510",
-    roughness: 0.36,
-    metalness: 0.55,
-  });
-
-  const accentMaterial = new THREE.MeshStandardMaterial({
-    color: heroEmerald,
-    roughness: 0.18,
-    metalness: 0.72,
-  });
-
-  const neonMaterial = new THREE.MeshStandardMaterial({
-    color: heroGreen,
-    emissive: heroGreen,
-    emissiveIntensity: 1.8,
-  });
-
-  const tireMaterial = new THREE.MeshStandardMaterial({
-    color: "#080b0a",
-    roughness: 0.85,
-    metalness: 0.2,
-  });
-
-  const rimBaseMaterial = new THREE.MeshStandardMaterial({
-    color: "#dbeafe",
-    roughness: 0.22,
-    metalness: 0.72,
-  });
-
-  const hubCapMaterial = new THREE.MeshStandardMaterial({
-    color: "#ffffff",
-    roughness: 0.18,
-    metalness: 0.7,
-  });
-
-  const glowUnderMaterial = new THREE.MeshStandardMaterial({
-    color: heroGreen,
-    emissive: heroGreen,
-    emissiveIntensity: 1.2,
-    transparent: true,
-    opacity: 0.4,
-  });
+  const {
+    bodyMaterial,
+    accentMaterial,
+    neonMaterial,
+    hubAccentMaterial,
+    tireMaterial,
+    rimBaseMaterial,
+    hubCapMaterial,
+    glowUnderMaterial,
+  } = useMemo(() => {
+    return {
+      bodyMaterial: new THREE.MeshStandardMaterial({
+        color: bodyColor,
+        roughness: 0.36,
+        metalness: 0.55,
+      }),
+      accentMaterial: new THREE.MeshStandardMaterial({
+        color: accentColor,
+        roughness: 0.2,
+        metalness: 0.7,
+      }),
+      neonMaterial: new THREE.MeshStandardMaterial({
+        color: neonColor,
+        emissive: neonColor,
+        emissiveIntensity: 1.6,
+      }),
+      hubAccentMaterial: new THREE.MeshStandardMaterial({
+        color: hubAccentColor,
+        emissive: hubAccentColor,
+        emissiveIntensity: 0.9,
+      }),
+      tireMaterial: new THREE.MeshStandardMaterial({
+        color: "#070708",
+        roughness: 0.85,
+        metalness: 0.2,
+      }),
+      rimBaseMaterial: new THREE.MeshStandardMaterial({
+        color: "#dbeafe",
+        roughness: 0.22,
+        metalness: 0.72,
+      }),
+      hubCapMaterial: new THREE.MeshStandardMaterial({
+        color: "#ffffff",
+        roughness: 0.18,
+        metalness: 0.7,
+      }),
+      glowUnderMaterial: new THREE.MeshStandardMaterial({
+        color: neonColor,
+        emissive: neonColor,
+        emissiveIntensity: 1.1,
+        transparent: true,
+        opacity: 0.35,
+      }),
+    };
+  }, [bodyColor, accentColor, neonColor, hubAccentColor]);
 
   const createWheel = (position: [number, number, number], index: number, isRear: boolean) => {
     const radius = isRear ? 0.36 : 0.3;
@@ -327,7 +359,7 @@ export function StylizedKart() {
         {/* Center hub */}
         <mesh position={[0, 0.3, 0.01]} rotation={[Math.PI/2, 0, 0]}>
           <cylinderGeometry args={[0.05, 0.05, 0.03]} />
-          <primitive attach="material" object={neonMaterial} />
+          <primitive attach="material" object={hubAccentMaterial} />
         </mesh>
       </group>
 

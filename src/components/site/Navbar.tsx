@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 
 import { cn } from "@/lib/cn";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
@@ -32,89 +32,164 @@ export function Navbar() {
   const ids = useMemo(() => links.map((l) => l.id), []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
+    let rafId = 0;
+
+    const updateActiveSection = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 12);
+
+      // If near the bottom of the page, highlight the last section (contact)
+      if (
+        window.innerHeight + scrollY >=
+        document.documentElement.scrollHeight - 48
+      ) {
+        setActive(ids[ids.length - 1] ?? "contact");
+        return;
+      }
+
+      const triggerY = window.innerHeight * 0.38;
+      let current = "hero";
+
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          current = id;
+        }
+      }
+
+      setActive(current);
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateActiveSection);
+      }
+    };
+
+    updateActiveSection();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const els = ids
-      .map((id) => document.getElementById(id))
-      .filter(Boolean) as HTMLElement[];
-    if (!els.length) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => (b.intersectionRatio ?? 0) - (a.intersectionRatio ?? 0));
-        const top = visible[0]?.target as HTMLElement | undefined;
-        if (top?.id) setActive(top.id);
-      },
-      { rootMargin: "-30% 0px -60% 0px", threshold: [0.1, 0.2, 0.3, 0.4] },
-    );
-
-    for (const el of els) io.observe(el);
-    return () => io.disconnect();
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [ids]);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
-      <div
-        className={cn(
-          "pointer-events-auto mx-auto flex w-full max-w-6xl items-center justify-between rounded-full border px-3 py-2 backdrop-blur transition",
-          scrolled
-            ? "border-white/12 bg-black/55 shadow-[0_18px_70px_rgba(0,0,0,0.55)]"
-            : "border-white/10 bg-black/35",
-        )}
-      >
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        scrolled ? "bg-black/65 backdrop-blur-md" : "bg-transparent",
+      )}
+    >
+      {/* Top thin hairline across viewport */}
+      <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[rgba(var(--accent-rgb),0.45)] to-transparent" />
+
+      <div className="relative mx-auto flex w-full items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8 lg:py-0">
+        {/* Left: Brand */}
         <Link
           href="/"
-          className="group flex items-center gap-3 rounded-full px-3 py-2"
+          className="group flex items-center gap-3 py-2"
         >
-          <div className="relative h-8 w-8 overflow-hidden rounded-full border border-white/12 bg-white/5">
-            <div className="absolute inset-0 opacity-80 [background:radial-gradient(60%_60%_at_30%_30%,rgba(var(--accent-rgb),0.45),transparent_55%),radial-gradient(60%_60%_at_70%_70%,rgba(140,0,0,0.25),transparent_60%)]" />
+          <div className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-white/[0.04]">
+            <div className="absolute inset-0 opacity-90 [background:radial-gradient(65%_65%_at_30%_30%,rgba(var(--accent-rgb),0.65),transparent_60%),radial-gradient(65%_65%_at_75%_75%,rgba(var(--gold-rgb),0.35),transparent_65%)]" />
+            <span className="relative font-mono text-xs font-black tracking-tight text-white">DX</span>
           </div>
-          <div className="leading-none">
-            <div className="font-mono text-sm tracking-normal text-white">
-              DriftX India
-            </div>
-            <div className="text-[11px] font-semibold tracking-[0.20em] text-white/55">
-              KARTING | EVENTS
-            </div>
+          <div className="flex items-baseline gap-1 leading-none">
+            <span className="font-mono text-base font-bold tracking-tight text-white">
+              DriftX
+            </span>
+            <span className="text-xs font-medium text-white/55">.in</span>
           </div>
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
-          {links.map((l) => (
-            <a
-              key={l.id}
-              href={`#${l.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToId(l.id);
-              }}
-              className={cn(
-                "dx-hover-card rounded-full px-3 py-2 text-sm transition",
-                active === l.id
-                  ? "bg-white/10 text-white"
-                  : "text-white/70 hover:bg-white/[0.06] hover:text-white",
-              )}
-            >
-              <span className="dx-hover-text">{l.label}</span>
-            </a>
-          ))}
-        </div>
+        {/* Center: Top-docked Notch Tab (Desktop, dead-center) */}
+        <nav
+          aria-label="Primary"
+          className="relative hidden items-center gap-1 rounded-b-2xl border-x border-b border-white/12 bg-[#0a0a0d]/95 px-5 py-2.5 shadow-[0_14px_40px_rgba(0,0,0,0.65)] backdrop-blur-xl lg:absolute lg:left-1/2 lg:top-0 lg:flex lg:-translate-x-1/2"
+        >
+          {/* Left concave fillet */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            className="pointer-events-none absolute -left-4 top-0 h-4 w-4 text-[#0a0a0d]/95"
+            fill="currentColor"
+          >
+            <path d="M16 0H0c8.837 0 16 7.163 16 16V0z" />
+          </svg>
+          {/* Right concave fillet */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            className="pointer-events-none absolute -right-4 top-0 h-4 w-4 text-[#0a0a0d]/95"
+            fill="currentColor"
+          >
+            <path d="M0 0h16C7.163 0 0 7.163 0 16V0z" />
+          </svg>
 
-        <div className="flex items-center gap-2">
+          {links.map((l) => {
+            const isActive = active === l.id;
+            return (
+              <a
+                key={l.id}
+                href={`#${l.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActive(l.id);
+                  scrollToId(l.id);
+                }}
+                className={cn(
+                  "relative cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
+                  isActive
+                    ? "text-white"
+                    : "text-white/70 hover:text-white",
+                )}
+              >
+                <span className="relative z-10">{l.label}</span>
+                {isActive && (
+                  <motion.div
+                    layoutId="navbar-lamp"
+                    className="absolute inset-0 -z-0 rounded-full bg-[rgba(var(--accent-rgb),0.14)]"
+                    initial={false}
+                    transition={{
+                      type: "spring",
+                      stiffness: 300,
+                      damping: 30,
+                    }}
+                  >
+                    <div className="absolute -top-2.5 left-1/2 h-1 w-8 -translate-x-1/2 rounded-t-full bg-[var(--accent)]">
+                      <div className="absolute -left-2 -top-2 h-6 w-12 rounded-full bg-[rgba(var(--accent-rgb),0.38)] blur-md" />
+                      <div className="absolute -top-1 h-6 w-8 rounded-full bg-[rgba(var(--accent-rgb),0.35)] blur-md" />
+                      <div className="absolute left-2 top-0 h-4 w-4 rounded-full bg-[rgba(var(--accent-rgb),0.35)] blur-sm" />
+                    </div>
+                  </motion.div>
+                )}
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Right: Theme Toggle + Login/Admin + Primary CTA */}
+        <div className="flex items-center gap-2.5 py-2">
           <ThemeToggle />
 
           <Link
-            href="/events"
-            className="hidden lg:inline-flex h-9 items-center justify-center rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[var(--accent-strong)] transition-colors"
+            href="/admin/login"
+            className="hidden h-10 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] px-4 text-sm font-medium text-white/85 transition hover:border-white/20 hover:bg-white/[0.08] hover:text-white sm:inline-flex"
           >
-            Events & Tickets
+            Admin
+          </Link>
+
+          <Link
+            href="/events"
+            className="hidden h-10 items-center justify-center gap-1.5 rounded-full bg-[var(--accent)] px-5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(var(--accent-rgb),0.3)] transition hover:bg-[var(--accent-strong)] lg:inline-flex"
+          >
+            <span>Book Passes</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
 
           <button
@@ -128,6 +203,7 @@ export function Navbar() {
         </div>
       </div>
 
+      {/* Mobile Dropdown */}
       <AnimatePresence>
         {open ? (
           <motion.div
@@ -135,7 +211,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: -10, filter: "blur(10px)" }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="pointer-events-auto mx-auto mt-3 w-full max-w-6xl overflow-hidden rounded-[22px] border border-white/10 bg-black/65 p-3 shadow-[0_18px_70px_rgba(0,0,0,0.55)] backdrop-blur lg:hidden"
+            className="mx-auto mt-2 w-[calc(100%-2rem)] max-w-6xl overflow-hidden rounded-[22px] border border-white/10 bg-[#0a0a0d]/95 p-3 shadow-[0_18px_70px_rgba(0,0,0,0.65)] backdrop-blur-xl lg:hidden"
           >
             <div className="grid grid-cols-2 gap-2">
               {links.map((l) => (
@@ -147,24 +223,30 @@ export function Navbar() {
                     setOpen(false);
                     scrollToId(l.id);
                   }}
-                  className="dx-hover-card rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left text-sm text-white/80 transition hover:border-white/18 hover:bg-white/[0.06] hover:text-white"
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left text-sm text-white/80 transition hover:border-white/18 hover:bg-white/[0.06] hover:text-white"
                 >
-                  <span className="dx-hover-text">{l.label}</span>
+                  {l.label}
                 </a>
               ))}
               <Link
+                href="/admin/login"
+                onClick={() => setOpen(false)}
+                className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left text-sm text-white/80 transition hover:bg-white/[0.06] hover:text-white"
+              >
+                Admin Login
+              </Link>
+              <Link
                 href="/events"
                 onClick={() => setOpen(false)}
-                className="dx-hover-card col-span-2 rounded-2xl bg-[var(--accent)] hover:bg-[var(--accent-strong)] px-4 py-3 text-left text-sm font-semibold text-white transition-colors"
+                className="flex items-center justify-between rounded-2xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-strong)]"
               >
-                Events & Tickets
+                <span>Book Passes</span>
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </div>
+    </header>
   );
 }
-
-

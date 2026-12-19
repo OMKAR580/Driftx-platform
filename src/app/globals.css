@@ -1,6 +1,44 @@
 @import "tailwindcss";
 
-:root {
+:root,
+[data-theme="red"] {
+  color-scheme: dark;
+  --bg-0: #040405;
+  --bg-1: #070709;
+  --bg-2: #0d0d11;
+  --fg-0: #fafafa;
+  --fg-1: #a1a1aa;
+
+  --accent: #b91c1c;
+  --accent-strong: #991b1b;
+  --accent-deep: #450a0a;
+  --accent-rgb: 185, 28, 28;
+  --accent-deep-rgb: 69, 10, 10;
+  --gold: #d4af37;
+  --gold-rgb: 212, 175, 55;
+
+  --card: rgba(255, 255, 255, 0.028);
+  --card-strong: rgba(255, 255, 255, 0.055);
+  --glass: rgba(255, 255, 255, 0.04);
+  --stroke: rgba(255, 255, 255, 0.08);
+  --stroke-strong: rgba(255, 255, 255, 0.12);
+
+  --shadow: 0 20px 70px rgba(0, 0, 0, 0.85);
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.65);
+
+  --radius-lg: 16px;
+  /* slightly sharper for motorsport */
+  --radius-md: 10px;
+  --radius-sm: 6px;
+
+  --background: var(--bg-0);
+  --foreground: var(--fg-0);
+
+  --hero-gradient-from: #ef4444;
+  --hero-gradient-to: #991b1b;
+}
+
+[data-theme="green"] {
   color-scheme: dark;
   --bg-0: #07120f;
   --bg-1: #0d1f1a;
@@ -25,44 +63,11 @@
   --shadow: 0 20px 70px rgba(0, 0, 0, 0.7);
   --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.5);
 
-  --radius-lg: 16px;
-  /* slightly sharper for motorsport */
-  --radius-md: 10px;
-  --radius-sm: 6px;
-
   --background: var(--bg-0);
   --foreground: var(--fg-0);
 
   --hero-gradient-from: #4ade80;
   --hero-gradient-to: #10b981;
-}
-
-[data-theme="light"] {
-  color-scheme: light;
-  --bg-0: #f6f8f4;
-  --bg-1: #ecf2eb;
-  --bg-2: #dfe9e2;
-  --fg-0: #10211c;
-  --fg-1: #52635d;
-  --accent: #047c68;
-  --accent-strong: #035f51;
-  --accent-deep: #b9ded5;
-  --accent-rgb: 4, 124, 104;
-  --accent-deep-rgb: 185, 222, 213;
-  --gold: #b7791f;
-  --gold-rgb: 183, 121, 31;
-  --card: rgba(255, 255, 255, 0.64);
-  --card-strong: rgba(255, 255, 255, 0.82);
-  --glass: rgba(255, 255, 255, 0.72);
-  --stroke: rgba(16, 33, 28, 0.12);
-  --stroke-strong: rgba(16, 33, 28, 0.20);
-  --shadow: 0 20px 70px rgba(16, 33, 28, 0.14);
-  --shadow-soft: 0 18px 45px rgba(16, 33, 28, 0.10);
-  --background: var(--bg-0);
-  --foreground: var(--fg-0);
-
-  --hero-gradient-from: #15803d;
-  --hero-gradient-to: #047857;
 }
 
 @theme inline {
@@ -296,6 +301,7 @@ h6 {
       rgba(var(--accent-deep-rgb), 0.7) 74%,
       rgba(var(--accent-rgb), 0.88));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   transform: scale(0.985);
@@ -389,13 +395,6 @@ h6 {
     radial-gradient(900px 440px at 58% 42%, rgba(var(--accent-rgb), 0.095), transparent 64%),
     radial-gradient(520px 300px at 25% 56%, rgba(var(--gold-rgb), 0.055), transparent 70%),
     linear-gradient(180deg, #050606 0%, var(--bg-0) 48%, #050606 100%);
-}
-
-[data-theme="light"] .dx-control-room {
-  background:
-    radial-gradient(900px 440px at 58% 42%, rgba(var(--accent-rgb), 0.08), transparent 64%),
-    radial-gradient(520px 300px at 25% 56%, rgba(var(--gold-rgb), 0.07), transparent 70%),
-    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 50%, var(--bg-0) 100%);
 }
 
 .dx-hover-text {
