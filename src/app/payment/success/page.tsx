@@ -3,9 +3,10 @@ import Link from 'next/link';
 import { prisma } from '@/server/db';
 import { CheckCircle, Calendar, MapPin, Ticket } from 'lucide-react';
 import { cookies } from 'next/headers';
-import { verifyPaymentSuccessToken } from '@/lib/ticketVerification';
+import { verifyPaymentSuccessToken, signTicket } from '@/lib/ticketVerification';
 import { getDevTicketBookingByOrderId, isDevTicketMode } from '@/lib/devTicketStore';
 import { MOCK_EVENTS } from '@/components/tickets/ticketData';
+import { TicketPassActions } from '@/components/tickets/TicketPassActions';
 
 
 
@@ -45,9 +46,12 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
   }
 
   type SuccessViewData = {
+    bookingId: string;
     bookingRefId: string;
+    eventId: string;
     quantity: number;
     ticketTypeName: string;
+    zoneName: string;
     amountPaise: number;
     eventTitle: string;
     eventDate: string | Date;
@@ -75,9 +79,12 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
 
     if (booking && booking.paymentStatus === 'SUCCESS') {
       viewData = {
+        bookingId: booking.id,
         bookingRefId: booking.bookingRefId,
+        eventId: booking.eventId,
         quantity: booking.quantity,
         ticketTypeName: booking.ticketType.name,
+        zoneName: booking.zoneName,
         amountPaise: booking.amount,
         eventTitle: booking.event.title,
         eventDate: booking.event.date,
@@ -96,9 +103,12 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
     if (devBooking && devBooking.status === 'SUCCESS') {
       const mockEvent = MOCK_EVENTS.find((e) => e.id === devBooking.pricing.eventId);
       viewData = {
+        bookingId: devBooking.id,
         bookingRefId: devBooking.bookingRefId,
+        eventId: devBooking.pricing.eventId,
         quantity: devBooking.pricing.quantity,
         ticketTypeName: devBooking.pricing.ticketTypeName,
+        zoneName: devBooking.pricing.zoneName,
         amountPaise: devBooking.pricing.totalAmountPaise,
         eventTitle: devBooking.pricing.eventName,
         eventDate: mockEvent?.date ?? new Date().toISOString(),
@@ -121,6 +131,26 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
       </div>
     )
   }
+
+  const eventDateLabel = new Date(viewData.eventDate).toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+
+  const ticketToken = signTicket({
+    bookingId: viewData.bookingId,
+    bookingRef: viewData.bookingRefId,
+    eventId: viewData.eventId,
+    eventName: viewData.eventTitle,
+    attendeeName: viewData.userName,
+    ticketTypeName: viewData.ticketTypeName,
+    zoneName: viewData.zoneName,
+    quantity: viewData.quantity,
+    paymentStatus: 'PAID',
+    issuedAt: new Date().toISOString(),
+  });
 
   return (
     <div className="min-h-screen pt-32 pb-12 dx-bg">
@@ -178,6 +208,22 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
                  <div className="font-bold text-white text-lg">{viewData.userName}</div>
                  <div className="text-[var(--fg-1)]">{viewData.email} | {viewData.phone}</div>
               </div>
+
+              <TicketPassActions
+                pass={{
+                  bookingRefId: viewData.bookingRefId,
+                  eventTitle: viewData.eventTitle,
+                  eventDateLabel,
+                  eventLocation: viewData.eventLocation,
+                  attendeeName: viewData.userName,
+                  attendeeEmail: viewData.email,
+                  ticketTypeName: viewData.ticketTypeName,
+                  zoneName: viewData.zoneName,
+                  quantity: viewData.quantity,
+                  amountRupees: Math.round(viewData.amountPaise / 100),
+                  ticketToken,
+                }}
+              />
            </div>
         </div>
 

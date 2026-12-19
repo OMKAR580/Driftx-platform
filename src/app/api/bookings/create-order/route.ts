@@ -70,6 +70,11 @@ function isDatabaseConnectionError(error: unknown) {
   );
 }
 
+function isTestKeyMode() {
+  const keyId = process.env.RAZORPAY_KEY_ID ?? process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ?? "";
+  return keyId.startsWith("rzp_test_");
+}
+
 function isGatewayOrderError(error: unknown) {
   const message = JSON.stringify(error).toLowerCase();
   return (
@@ -98,7 +103,7 @@ async function createPaymentGatewayOrder({
       devGateway: false,
     };
   } catch (error) {
-    if (isProduction() || !isDevTicketMode() || !isGatewayOrderError(error)) throw error;
+    if ((!isDevTicketMode() && !isTestKeyMode()) || !isGatewayOrderError(error)) throw error;
 
     return {
       order: {
@@ -278,13 +283,11 @@ export async function POST(req: Request) {
           razorpayOrder = gatewayResult.order;
 
           if (gatewayResult.devGateway) {
-            await releasePendingBookingInventory(reserved.bookingId, "CANCELLED");
-            const devBooking = createDevTicketBooking({
-              razorpayOrderId: razorpayOrder.id,
-              attendee,
-              pricing,
+            await prisma.paymentOrder.update({
+              where: { id: reserved.paymentOrderId },
+              data: { providerOrderId: razorpayOrder.id },
             });
-            bookingId = devBooking.id;
+            bookingId = reserved.bookingId;
             usedDevStore = true;
           } else {
             await prisma.paymentOrder.update({
@@ -339,7 +342,11 @@ export async function POST(req: Request) {
     }
 
     const message = errorMessage(error);
-    const safeMessage = message.includes("not configured") ? message : "Unable to create booking order";
+    const safeMessage = message.includes("not configured")
+      ? message
+      : errorStatusCode(error) === 401
+        ? "Razorpay authentication failed. Check RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET."
+        : "Unable to create booking order";
     return NextResponse.json({ error: safeMessage }, { status: 500 });
   }
 }

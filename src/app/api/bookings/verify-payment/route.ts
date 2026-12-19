@@ -43,8 +43,18 @@ function verifyRazorpaySignature(orderId: string, paymentId: string, signature: 
   return timingSafeHexEqual(signature, expected);
 }
 
-function isDemoPaymentSignature(paymentId: string, signature: string) {
-  return isDevTicketMode() && paymentId.startsWith("pay_demo_") && signature === "dev_checkout";
+function isTestKeyMode() {
+  const keyId = process.env.RAZORPAY_KEY_ID ?? process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ?? "";
+  return keyId.startsWith("rzp_test_");
+}
+
+function isDemoPaymentSignature(orderId: string, paymentId: string, signature: string) {
+  return (
+    (isDevTicketMode() || isTestKeyMode()) &&
+    orderId.startsWith("order_demo_") &&
+    paymentId.startsWith("pay_demo_") &&
+    signature === "dev_checkout"
+  );
 }
 
 function buildTicketPayload(booking: {
@@ -100,10 +110,9 @@ export async function POST(req: Request) {
     const rl = await rateLimit({ key: `booking-verify:${ip}:${bookingId}`, limit: 40, windowMs: 10 * 60_000 });
     if (!rl.ok) return NextResponse.json({ error: "Rate limited" }, { status: 429 });
     const devBooking = getDevTicketBooking(bookingId);
-    const signatureOk =
-      Boolean(devBooking) && isDemoPaymentSignature(razorpay_payment_id, razorpay_signature)
-        ? true
-        : verifyRazorpaySignature(razorpay_order_id, razorpay_payment_id, razorpay_signature);
+    const signatureOk = isDemoPaymentSignature(razorpay_order_id, razorpay_payment_id, razorpay_signature)
+      ? true
+      : verifyRazorpaySignature(razorpay_order_id, razorpay_payment_id, razorpay_signature);
 
     if (!signatureOk) {
       if (devBooking?.razorpayOrderId === razorpay_order_id) {
